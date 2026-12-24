@@ -21,7 +21,7 @@ IEEE 754 では、有限の x に対し 0 * x = 0 が厳密に成立する。
 ## 数値検証
 
 ```
-python experiments/led/01-zero-skip/check.py
+python experiments/archive/01-zero-skip/check.py
 ```
 
 出力:
