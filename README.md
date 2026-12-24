@@ -21,6 +21,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 蛍光灯 | 水銀放電 + 蛍光体 | 輝線 + 広帯域 3 バンド | 3 値 (XYZ/RGB) では演色性が決まらない (メタメリズム) | 02, 06 |
 | LED | 青色ポンプ + 蛍光体 | 450 nm 付近の狭いポンプ + 広い蛍光体 | 非対称な蛍光体バンド 1 本で近似可。PWM は色度不変。ストークス損失 18.9% | 03, 06 |
 | ネオン | ガス放電 (Ne の輝線) | 橙赤の輝線 (主波長 616 nm) | 無限長ランバート円柱は線光源 E = πLR/d に厳密一致。点光源は不可。色は Ne 輝線の Boltzmann モデルから | 04, 05, 06 |
+| 水銀灯 | 高圧水銀放電の輝線 + 蛍光体 (赤) | 404.7/435.8/546.1/578.0 nm + 619 nm の広帯域 | 透明は青緑白 (0.295, 0.386)、蛍光体の変換率で 6900→4000 K。蒸気圧が上がるまで暗い (80% まで 4 分) | 08 |
 
 ## 省略の分類
 
@@ -43,6 +44,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 05 | [ネオン輝線](experiments/neon/05-neon-line-spectrum/note.md) | Ne I の輝線から色度と線形 RGB を出せるか | B + D | Boltzmann 重み (kT_exc = 0.2 eV) で (0.6859, 0.3140)、主波長 616 nm の橙赤。kT_exc 0.05–1 eV で主波長 607–624 nm。sRGB の外 (G = −0.24) で、白を加える写像で (4.6606, 0, 0.1275)。NIST 相対強度の直接和は白っぽい桃色で不可 |
 | 06 | [ランプ寸法と全光束](experiments/emission/06-lamp-geometry-flux/note.md) | 現実的な寸法と面輝度から全光束 Φ = π A L を出すと定格と合うか。タングステンの ε(λ) は色・輝度を変えるか | A + B | Φ = π A L は凸ランバート面で厳密 (数値差 1.41e-15)。T8 3274 lm (定格 3350, −2.3%)、LED 3280 lm (3240, +1.2%)、ネオン 148 lm/m。タングステン ε(λ) で色度差 0.00637、輝度 0.432 倍。実 60 W ワイヤは 2620 K で 870 lm、CG コイルは 2.32e6 cd/m² |
 | 07 | [ハロゲンランプ](experiments/incandescent/07-halogen-lamp/note.md) | 3000 K・石英バルブで色度・全光束・効率はどう変わるか。石英の透過窓から壁温度の条件はどう決まるか | A + B + E | 2856→3000 K で色温度 +155 K、Y_w × 1.52、K × 1.22。石英の 2 面透過率 0.933 (ソーダ石灰 0.918、06 の 0.85 より +9.7%)。806 lm のワイヤ面積は 35.33 → 21.13 mm² (0.60 倍)、L_coil は同じ 2.32e6 cd/m²。3000 K の放射は 83.4% が石英の窓 (0.2–2.5 µm) を通る |
+| 08 | [水銀灯](experiments/discharge/08-mercury-lamp/note.md) | 高圧水銀放電の輝線 + 蛍光体で色度・色温度はどうなるか。蒸気圧から立ち上がりの条件は | B + E | 透明 (0.2947, 0.3856, 参考 6924 K)。蛍光体 (YVO4:Eu 619 nm) の変換率 η_uv 0→1.2 で 6924→4017 K (η_uv=0.5 で 5252 K)。404.7 の自己吸収で色度差 0.0076。水銀の動作圧力 2–15 気圧は 671–828 K、常温 300 K は 0.31 Pa (1.5e-6 倍) |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -79,4 +81,5 @@ python experiments/neon/04-neon-tube-line-light/check.py
 python experiments/neon/05-neon-line-spectrum/check.py
 python experiments/emission/06-lamp-geometry-flux/check.py
 python experiments/incandescent/07-halogen-lamp/check.py
+python experiments/discharge/08-mercury-lamp/check.py
 ```
