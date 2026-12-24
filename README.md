@@ -17,10 +17,10 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 
 | 発光体 | 物理 | 分光の特徴 | CG モデルの要点 | 実験 |
 |---|---|---|---|---|
-| 白熱灯 | 熱放射 (黒体・灰色体)、εσT⁴ | 連続スペクトル、可視域は約 10% | 放射率は色度から消える。調光は T = T0 p^(1/4) で赤くなる | 01 |
-| 蛍光灯 | 水銀放電 + 蛍光体 | 輝線 + 広帯域 3 バンド | 3 値 (XYZ/RGB) では演色性が決まらない (メタメリズム) | 02 |
-| LED | 青色ポンプ + 蛍光体 | 450 nm 付近の狭いポンプ + 広い蛍光体 | 非対称な蛍光体バンド 1 本で近似可。PWM は色度不変。ストークス損失 18.9% | 03 |
-| ネオン | ガス放電 (Ne の輝線) | 橙赤の輝線 | 無限長ランバート円柱は線光源 E = πLR/d に厳密一致。点光源は不可 | 04 |
+| 白熱灯 | 熱放射 (黒体・灰色体)、εσT⁴ | 連続スペクトル、可視域は約 10% | 放射率は色度から消える。調光は T = T0 p^(1/4) で赤くなる | 01, 06 |
+| 蛍光灯 | 水銀放電 + 蛍光体 | 輝線 + 広帯域 3 バンド | 3 値 (XYZ/RGB) では演色性が決まらない (メタメリズム) | 02, 06 |
+| LED | 青色ポンプ + 蛍光体 | 450 nm 付近の狭いポンプ + 広い蛍光体 | 非対称な蛍光体バンド 1 本で近似可。PWM は色度不変。ストークス損失 18.9% | 03, 06 |
+| ネオン | ガス放電 (Ne の輝線) | 橙赤の輝線 (主波長 616 nm) | 無限長ランバート円柱は線光源 E = πLR/d に厳密一致。点光源は不可。色は Ne 輝線の Boltzmann モデルから | 04, 05, 06 |
 
 ## 省略の分類
 
@@ -40,6 +40,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 02 | [蛍光灯](experiments/fluorescent/02-fluorescent-metamerism/note.md) | XYZ を一致させた蛍光灯と黒体で物体色は同じか | D | 同じ XYZ (差 5.55e-17) でも平均 ΔE*ab 18.6、最大 31.6 ずれる (メタメリズム) |
 | 03 | [LED](experiments/led/03-led-phosphor-pwm/note.md) | 2 成分モデル・PWM 調光・波長シフト・ストークス損失 | E + A | 非対称バンド 1 本で RMS 2.6% (対称は 12.6%)。PWM は色度不変 (0)。+5 nm シフトで色度差 0.0056。損失 18.9% |
 | 04 | [ネオン](experiments/neon/04-neon-tube-line-light/note.md) | 円柱面光源は線光源・点光源で表せるか | A + B | 無限長ランバート円柱は E = πLR/d に厳密一致 (差 1.54e-14)。点光源は d/R = 10 で 95% 誤差。有限長は Z/d ≥ 1.69 で 5% 以内 |
+| 05 | [ネオン輝線](experiments/neon/05-neon-line-spectrum/note.md) | Ne I の輝線から色度と線形 RGB を出せるか | B + D | Boltzmann 重み (kT_exc = 0.2 eV) で (0.6859, 0.3140)、主波長 616 nm の橙赤。kT_exc 0.05–1 eV で主波長 607–624 nm。sRGB の外 (G = −0.24) で、白を加える写像で (4.6606, 0, 0.1275)。NIST 相対強度の直接和は白っぽい桃色で不可 |
+| 06 | [ランプ寸法と全光束](experiments/emission/06-lamp-geometry-flux/note.md) | 現実的な寸法と面輝度から全光束 Φ = π A L を出すと定格と合うか。タングステンの ε(λ) は色・輝度を変えるか | A + B | Φ = π A L は凸ランバート面で厳密 (数値差 1.41e-15)。T8 3274 lm (定格 3350, −2.3%)、LED 3280 lm (3240, +1.2%)、ネオン 148 lm/m。タングステン ε(λ) で色度差 0.00637、輝度 0.432 倍。実 60 W ワイヤは 2620 K で 870 lm、CG コイルは 2.32e6 cd/m² |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -61,6 +63,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 ## 進め方
 
 詳しくは [AGENTS.md](AGENTS.md)。1 ターン = 1 主題 + 思考ログ。
+未着手の発光体と次の問いは [BACKLOG.md](BACKLOG.md)。
 実験の前後に、問い・仮説・結果・次の問いを JOURNAL.md に残す。
 
 ## 実行
@@ -72,4 +75,6 @@ python experiments/incandescent/01-incandescent-blackbody/check.py
 python experiments/fluorescent/02-fluorescent-metamerism/check.py
 python experiments/led/03-led-phosphor-pwm/check.py
 python experiments/neon/04-neon-tube-line-light/check.py
+python experiments/neon/05-neon-line-spectrum/check.py
+python experiments/emission/06-lamp-geometry-flux/check.py
 ```
