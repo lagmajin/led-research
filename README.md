@@ -28,6 +28,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | ガス灯・ガスマントル | 選択放射体 (可視 ε 高・赤外 ε 低) の熱放射 + 炎の化学発光 | 連続 (黒体と同じ色度) | 可視の ε は色度を変えない (A、端で 1e-6)。K_rad 3.81 倍 (2000 K)、2.2 lm/W は燃焼熱の 36% が放射。マントルは炎の 4.75 倍 | 14 |
 | ろうそく | すすの熱放射 (黒体) | 連続 + ガスのバンド | 色 (0.55, 0.41) = 黒体 1766 K。1 cd・12.57 lm、炎 5 cm² で 8000 cd/m²、0.157 lm/W。1/f ゆらぎ (指数 −1.02、変調 12%、半値幅 0.29 s) | 15 |
 | 有機 EL (OLED) | 有機分子の広い 3 バンド (460/540/615 nm) | 広いガウス 3 本で 3000 K (ΔE*ab 3.1) | 混合比 0.13 : 0.37 : 0.50 で 3000 K、K_rad 350.9 lm/W_rad。燐光は蛍光の 4 倍。実測 7 枚で Φ=πAL の差 ≤17.2%、輝度 2500–9000 cd/m² | 16 |
+| アーク灯 | 炭素電極間のアーク。陽極クレーターは黒体 3800 K + CN/C2 バンド | 3800 K 黒体に CN 388/422 nm と C2 474/517/564 nm が重なる | クレーター 3800 K で輝度 1.81e8 cd/m² (探照灯実測の 1.3–1.5 倍)、CCT 3817 K。C2 10% で y +0.018。低輝度アーク Φ 2000–4000 lm → クレーター径 2.1–3.0 mm。高輝度 1200 cd/mm² で 3.58e5 lm | 17 |
 
 ## 省略の分類
 
@@ -59,6 +60,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 14 | [ガス灯・ガスマントル](experiments/discharge/14-gas-mantle-lamp/note.md) | 選択放射体の色度は黒体のままか。K_rad と 2.2 lm/W の内訳は | A + B + E | 可視 ε_vis 0.4–0.8 で色度差 ≤1e-6 (黒体 2000 K (0.5242, 0.4157))。ε_vis 0.6・ε_ir 0.15 で K_rad は黒体の 3.81 倍 (6.1 lm/W_rad、2000 K)、2.2 lm/W は燃焼熱の 36% が放射。2800 K で CCT 2825 K。マントルは開放炎の 4.75 倍 |
 | 15 | [ろうそく](experiments/combustion/15-candle-flame/note.md) | 炎の色は何 K の黒体か。輝度・効率は合うか。1/f ゆらぎを再現できるか | E + C | 色 (0.55, 0.41) = 黒体 1766 K (xy (0.5501, 0.4101)、McCamy 1846 K、K_rad 0.52 lm/W_rad)。1 cd = 12.57 lm、炎 5 cm² で 8000 cd/m² (実測 7750–15500)、0.157 lm/W。1/f (seed 42): 変調 RMS 0.120、指数 −1.024、半値幅 0.29 s |
 | 16 | [有機 EL (OLED)](experiments/oled/16-oled-panel/note.md) | 3 バンドのガウスで 3000 K の白を作れるか。蛍光と燐光の効率差は。パネルで Φ = πAL は合うか | A + B + E | w = 0.13 : 0.37 : 0.50 で 3000 K (xy (0.4354, 0.4010)、色度差 0.0041)、K_rad 350.9 lm/W_rad、ΔE*ab 平均 3.1。燐光 / 蛍光 = 4.0。実測 7 枚で Φ=πAL の差 ≤17.2%、輝度 2536–8976 cd/m²、効率 30–72 lm/W |
+| 17 | [アーク灯](experiments/discharge/17-arc-lamp/note.md) | 炭素アークのクレーター黒体・CN/C2 バンド・輝度と全光束 | A + B + E | 3800 K 黒体 (0.3891, 0.3828)、CCT 3817 K、輝度 1.81e8 cd/m² = 116,539 cd/in² (探照灯実測 8–9e4 の 1.29–1.46 倍)。CN 10% で 3817→3955 K、C2 10% で y 0.3828→0.4010・4462 K。低輝度アーク (2000–4000 lm) のクレーター径 2.1–3.0 mm。高輝度 (1200 cd/mm²、径 11 mm) で Φ 3.58e5 lm |
+| 18 | [ネオンの自己吸収と折れ管](experiments/neon/18-neon-self-absorption-shape/note.md) | 自己吸収 (下準位の密度差) でネオンの色はどう動くか。折れ管の配光は直管とどう違うか | A + B + E | 薄いネオン 26 線 (0.6860, 0.3140)、主波長 616 nm。κ 0→4 で 640.2 nm は 0.245 倍、585.2 nm は 0.993 倍、xy → (0.6756, 0.3244)。直管と L 字管 (Φ 188.5 lm、h 2 m): 最大相対差 7.4%、h 0.5 m で 58% |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -104,4 +107,6 @@ python experiments/discharge/13-xenon-lamp/check.py
 python experiments/discharge/14-gas-mantle-lamp/check.py
 python experiments/combustion/15-candle-flame/check.py
 python experiments/oled/16-oled-panel/check.py
+python experiments/discharge/17-arc-lamp/check.py
+python experiments/neon/18-neon-self-absorption-shape/check.py
 ```
