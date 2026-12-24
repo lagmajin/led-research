@@ -62,6 +62,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 16 | [有機 EL (OLED)](experiments/oled/16-oled-panel/note.md) | 3 バンドのガウスで 3000 K の白を作れるか。蛍光と燐光の効率差は。パネルで Φ = πAL は合うか | A + B + E | w = 0.13 : 0.37 : 0.50 で 3000 K (xy (0.4354, 0.4010)、色度差 0.0041)、K_rad 350.9 lm/W_rad、ΔE*ab 平均 3.1。燐光 / 蛍光 = 4.0。実測 7 枚で Φ=πAL の差 ≤17.2%、輝度 2536–8976 cd/m²、効率 30–72 lm/W |
 | 17 | [アーク灯](experiments/discharge/17-arc-lamp/note.md) | 炭素アークのクレーター黒体・CN/C2 バンド・輝度と全光束 | A + B + E | 3800 K 黒体 (0.3891, 0.3828)、CCT 3817 K、輝度 1.81e8 cd/m² = 116,539 cd/in² (探照灯実測 8–9e4 の 1.29–1.46 倍)。CN 10% で 3817→3955 K、C2 10% で y 0.3828→0.4010・4462 K。低輝度アーク (2000–4000 lm) のクレーター径 2.1–3.0 mm。高輝度 (1200 cd/mm²、径 11 mm) で Φ 3.58e5 lm |
 | 18 | [ネオンの自己吸収と折れ管](experiments/neon/18-neon-self-absorption-shape/note.md) | 自己吸収 (下準位の密度差) でネオンの色はどう動くか。折れ管の配光は直管とどう違うか | A + B + E | 薄いネオン 26 線 (0.6860, 0.3140)、主波長 616 nm。κ 0→4 で 640.2 nm は 0.245 倍、585.2 nm は 0.993 倍、xy → (0.6756, 0.3244)。直管と L 字管 (Φ 188.5 lm、h 2 m): 最大相対差 7.4%、h 0.5 m で 58% |
+| 19 | [Ar-Hg 混合放電と文字形状](experiments/neon/19-neon-arg-hg-shape/note.md) | 蛍光体なしの低圧 Hg 放電の色は 6000 K になるか。Ar を混ぜると色は動くか。Z 字管の配光は直管とどう違うか | A + B + E | 低圧 Hg (A_ki 比 0.42:1.14:1.00、黄色重み w_y 1.33) で CCT 5996 K、xy (0.3203, 0.3582)、K_rad 383 lm/W_rad。Ar だけは薄紫 (0.2671, 0.1033)。Ar を 3 倍まで混ぜても |Δxy| ≤ 0.0105。Z 字管 (管長 2.17 m、Φ 510 lm) の水平面配光 max/min 1.80、横の直管は ∞、縦の直管は 1 |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -109,4 +110,5 @@ python experiments/combustion/15-candle-flame/check.py
 python experiments/oled/16-oled-panel/check.py
 python experiments/discharge/17-arc-lamp/check.py
 python experiments/neon/18-neon-self-absorption-shape/check.py
+python experiments/neon/19-neon-arg-hg-shape/check.py
 ```
