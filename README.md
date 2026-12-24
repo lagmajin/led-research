@@ -24,6 +24,10 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 水銀灯 | 高圧水銀放電の輝線 + 蛍光体 (赤) | 404.7/435.8/546.1/578.0 nm + 619 nm の広帯域 | 透明は青緑白 (0.295, 0.386)、蛍光体の変換率で 6900→4000 K。蒸気圧が上がるまで暗い (80% まで 4 分) | 08 |
 | ナトリウム灯 | Na の D 線 589.0/589.6 nm。高圧は広がり + 自己吸収 | 低圧は単色 (主波長 589.2 nm)。高圧は D 帯の幅でわずかに動く | 低圧は色相が消え ΔE*ab 平均 84.8。単色の K は 527.6 lm/W_rad (限界 520)。HPS は幅 σ 0.5–8 nm・自己吸収 d 0–0.9 でも色度差 0.0069 | 09 |
 | メタルハライド灯 | 水銀放電 + 金属ハライド (In・Tl・Na・Dy) の輝線 | 水銀 4 線 + 添加物の線 (451/535/589/626 nm) | In・Tl で青緑を白へ。Na と添加物合計 a で 4500 K。赤 Dy 625.9 nm で ΔE*ab 32.9→24.4 (Ra 61→85 と同じ向き) | 12 |
+| キセノン灯 | 高圧 Xe 放電 (連続成分は 6200 K 黒体に近い) + フラッシュの RLC パルス | 可視はほぼ連続。Xe 線は近赤外 (823, 882 nm) が主 | 可視の色は黒体のまま、近赤外線は色度に効かない (差 1e-9)。可視線を足すと 6202→9159 K。フラッシュ FWHM 0.198 ms、輝度 1e8 cd/m² | 13 |
+| ガス灯・ガスマントル | 選択放射体 (可視 ε 高・赤外 ε 低) の熱放射 + 炎の化学発光 | 連続 (黒体と同じ色度) | 可視の ε は色度を変えない (A、端で 1e-6)。K_rad 3.81 倍 (2000 K)、2.2 lm/W は燃焼熱の 36% が放射。マントルは炎の 4.75 倍 | 14 |
+| ろうそく | すすの熱放射 (黒体) | 連続 + ガスのバンド | 色 (0.55, 0.41) = 黒体 1766 K。1 cd・12.57 lm、炎 5 cm² で 8000 cd/m²、0.157 lm/W。1/f ゆらぎ (指数 −1.02、変調 12%、半値幅 0.29 s) | 15 |
+| 有機 EL (OLED) | 有機分子の広い 3 バンド (460/540/615 nm) | 広いガウス 3 本で 3000 K (ΔE*ab 3.1) | 混合比 0.13 : 0.37 : 0.50 で 3000 K、K_rad 350.9 lm/W_rad。燐光は蛍光の 4 倍。実測 7 枚で Φ=πAL の差 ≤17.2%、輝度 2500–9000 cd/m² | 16 |
 
 ## 省略の分類
 
@@ -51,6 +55,10 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 10 | [蛍光灯の形態](experiments/fluorescent/10-fluorescent-forms/note.md) | 管を曲げても Φ = π A L は使えるか。直管・丸形・コンパクトで面輝度と効率はどう違うか | A + B + E | 円環の面積は Pappus で πD_mean·πd = 0.05610 m² (平均径 2 通りが一致)。T8 11254 cd/m²、丸形 30 (2050 lm) 11632 (+3.4%)。コンパクト 810 lm: D 50 mm 32828、A 60 mm 22797、G15 90 mm 10132 cd/m² (面積比 3.24 倍)。D 50 の蛍光灯は電球型 LED より L 1.44 倍、効率は LED が 1.67 倍 |
 | 11 | [LED の形態](experiments/led/11-led-forms/note.md) | 電球型・シーリング・街灯・テープで平均面輝度と効率はどう違うか。面積の仮定は何か | A + B + E | L は 2.86e3 (パネル)〜3.98e4 cd/m² (テープ 1000 lm/m) で約 14 倍。シーリング 5.4–7.4e3、街灯 1.02e4、電球型 2.28e4、テープ 1.1–4.0e4。効率 97–134 lm/W (赤テープ 35)。πAL の逆算差 1.40e-16。面積の仮定が 2 倍で L も 2 倍 |
 | 12 | [メタルハライド灯](experiments/discharge/12-metal-halide-lamp/note.md) | 水銀の輝線に In・Tl・Na を混ぜると色はどう変わるか。赤 Dy 625.9 nm で ΔE*ab は減るか | B + E | 水銀のみ (0.2947, 0.3856) に 3 線を足すと白へ。In:Tl:Na = 0.17:0.17:0.65、a = 3.85 で (0.3641, 0.3847)、4499 K、ΔE*ab 32.9。Dy 626 nm を r_dy 0→0.6 で 4499→3096 K、ΔE*ab 32.9→24.4 (単調減)。公表値 3 線 Ra 61–68 / Dy 入り Ra 85–86 と同じ向き |
+| 13 | [キセノン灯](experiments/discharge/13-xenon-lamp/note.md) | 6200 K 黒体 + Xe 線で色度はどうなるか。フラッシュの RLC パルスとアークの点光源判定 | A + B + E | 6200 K 黒体 (0.3184, 0.3285)。可視線 f 0→0.3 で 6202→9159 K、近赤外線 823/882 nm の XYZ 相対差 1.03e-9 (色度不変)。フラッシュ (C 300 µF、L 50 µH、R 0.5 Ω、V0 1000 V): E 150 J、i_pk 1209 A、FWHM 0.198 ms。アーク L = 1.00–2.30e8 cd/m²、Φ 942–5781 lm、50 m で 3.9e-5 rad |
+| 14 | [ガス灯・ガスマントル](experiments/discharge/14-gas-mantle-lamp/note.md) | 選択放射体の色度は黒体のままか。K_rad と 2.2 lm/W の内訳は | A + B + E | 可視 ε_vis 0.4–0.8 で色度差 ≤1e-6 (黒体 2000 K (0.5242, 0.4157))。ε_vis 0.6・ε_ir 0.15 で K_rad は黒体の 3.81 倍 (6.1 lm/W_rad、2000 K)、2.2 lm/W は燃焼熱の 36% が放射。2800 K で CCT 2825 K。マントルは開放炎の 4.75 倍 |
+| 15 | [ろうそく](experiments/combustion/15-candle-flame/note.md) | 炎の色は何 K の黒体か。輝度・効率は合うか。1/f ゆらぎを再現できるか | E + C | 色 (0.55, 0.41) = 黒体 1766 K (xy (0.5501, 0.4101)、McCamy 1846 K、K_rad 0.52 lm/W_rad)。1 cd = 12.57 lm、炎 5 cm² で 8000 cd/m² (実測 7750–15500)、0.157 lm/W。1/f (seed 42): 変調 RMS 0.120、指数 −1.024、半値幅 0.29 s |
+| 16 | [有機 EL (OLED)](experiments/oled/16-oled-panel/note.md) | 3 バンドのガウスで 3000 K の白を作れるか。蛍光と燐光の効率差は。パネルで Φ = πAL は合うか | A + B + E | w = 0.13 : 0.37 : 0.50 で 3000 K (xy (0.4354, 0.4010)、色度差 0.0041)、K_rad 350.9 lm/W_rad、ΔE*ab 平均 3.1。燐光 / 蛍光 = 4.0。実測 7 枚で Φ=πAL の差 ≤17.2%、輝度 2536–8976 cd/m²、効率 30–72 lm/W |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -92,4 +100,8 @@ python experiments/discharge/09-sodium-lamp/check.py
 python experiments/fluorescent/10-fluorescent-forms/check.py
 python experiments/led/11-led-forms/check.py
 python experiments/discharge/12-metal-halide-lamp/check.py
+python experiments/discharge/13-xenon-lamp/check.py
+python experiments/discharge/14-gas-mantle-lamp/check.py
+python experiments/combustion/15-candle-flame/check.py
+python experiments/oled/16-oled-panel/check.py
 ```
