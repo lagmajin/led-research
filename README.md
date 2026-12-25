@@ -73,6 +73,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 27 | [MC 照明](experiments/simulation/27-monte-carlo-lighting/note.md) | 面光源サンプリング+shadow ray の不偏性・分散コスト・半影 (C 期待値) | C + E | 円盤 F=0.5 解析 40 lux に N=4096 平均 39.99 (0.03%)、RMSE は 1/√N (slope -0.49, 比 7.0)、RMSE√N 一定。球遮蔽で可視率 0.742 の部分影 (半影)、影 E 8.00→5.77 lux |
 | 28 | [商用・位相調光ちらつき](experiments/incandescent/28-mains-flicker/note.md) | 商用 AC 100Hz と位相制御ダイマーの温度/光束リップル・FI | B + E | 50Hz/100Hz は τ=.1 で T pp22.3K・光束 3.18%・FI.005 (τ .05/.2 で 44.5/11.1K)。位相 α=0/45/90/135° で平均電力 1.00/.91/.51/.09・光束 1.00/.91/.50/.10 と単調減。FI は深調光で単調増せず実測値を報告 |
 | 29 | [重要度サンプリング](experiments/simulation/29-importance-sampling/note.md) | MC 面光源の寄与密度 pdf 逆関数サンプルで分散低減・理想重み | A + C/E | 同軸円盤で重要度重みが定数 40 (幅 7e-15) の零分散。一様 MC は平均39.97・RMSE0.462、重要度は SD/RMSE 数値誤差級で不偏。NEE/MIS/パストレーシングの理想限界 |
+| 30 | [バウンス遮蔽と GI fill](experiments/simulation/30-bounce-visibility/note.md) | 24 の 1 バウンス GI にバウンスレイ遮蔽を入れると影の fill はどう変わり、遮蔽なし近似はいつ壊れるか | A + C + B/E | 球シルエット視野率 F_block=a²/d²=.0178 で天井 fill 28.8→27.38 lux (GL+V 27.36・MC 27.35、RMSE 1/√N slope -.50)。a=.1/.2/.4/.8 で遮蔽なし 28.8 が 1.01/1.05/1.25/4.76× 過大、a/d→.6 で破綻 |
+| 31 | [円環蛍光灯の形状係数](experiments/fluorescent/31-ring-view-factor/note.md) | 丸形蛍光灯 (円環トーラス) の軸上照度・遠方異方性・直管近似の条件 | A + B/E | 軸上 E=4πLrRh/(R²+h²)^1.5 に閉じ GL と 2.8e-16。遠方 E h²→I_axis=4πRrL・異方性 4/π=1.273 (軸上 +27%)。直管則 πLr/d は近接 h/R≲.24 で 5%、横ずれは余弦 h/d_perp 補正、内側ループは回り込みで破れる |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -130,4 +132,7 @@ python experiments/simulation/25-radiosity-multibounce/check.py
 python experiments/simulation/26-render-3d/check.py
 python experiments/simulation/27-monte-carlo-lighting/check.py
 python experiments/incandescent/28-mains-flicker/check.py
+python experiments/simulation/29-importance-sampling/check.py
+python experiments/simulation/30-bounce-visibility/check.py
+python experiments/fluorescent/31-ring-view-factor/check.py
 ```
