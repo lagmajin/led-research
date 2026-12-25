@@ -64,6 +64,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 18 | [ネオンの自己吸収と折れ管](experiments/neon/18-neon-self-absorption-shape/note.md) | 自己吸収 (下準位の密度差) でネオンの色はどう動くか。折れ管の配光は直管とどう違うか | A + B + E | 薄いネオン 26 線 (0.6860, 0.3140)、主波長 616 nm。κ 0→4 で 640.2 nm は 0.245 倍、585.2 nm は 0.993 倍、xy → (0.6756, 0.3244)。直管と L 字管 (Φ 188.5 lm、h 2 m): 最大相対差 7.4%、h 0.5 m で 58% |
 | 19 | [Ar-Hg 混合放電と文字形状](experiments/neon/19-neon-arg-hg-shape/note.md) | 蛍光体なしの低圧 Hg 放電の色は 6000 K になるか。Ar を混ぜると色は動くか。Z 字管の配光は直管とどう違うか | A + B + E | 低圧 Hg (A_ki 比 0.42:1.14:1.00、黄色重み w_y 1.33) で CCT 5996 K、xy (0.3203, 0.3582)、K_rad 383 lm/W_rad。Ar だけは薄紫 (0.2671, 0.1033)。Ar を 3 倍まで混ぜても |Δxy| ≤ 0.0105。Z 字管 (管長 2.17 m、Φ 510 lm) の水平面配光 max/min 1.80、横の直管は ∞、縦の直管は 1 |
 | 20 | [3D 直接光シミュレータ](experiments/simulation/20-direct-light-3d/note.md) | 任意 3D 位置・向きの光源/受面を汎用面積積分できるか。線光源恒等・Φ=πAL・受面余弦則・点光源の近接場崩れ | A + B + E | 円柱の汎用 3D 積分は有限解析積分に 8.8e-5・線光源 πLR/d に有限長 0.479% 差 (Z/d=2.5)、回転不変 1.4e-16、余弦則 E(β)=E0cosβ (≤45°, 5e-5)。矩形パネル遠方 E=LA/d²・Φ 回復 3231/3235 lm、等方点と軸上 4 倍、近接で πL 飽和・点近似 72 倍過大。T8 3350・パネル 3235・電球 806 lm の部屋で重ね合わせ誤差 0・調光 0.300・逆二乗+余弦を確認 |
+| 21 | [遮蔽・影](experiments/simulation/21-occlusion-shadows/note.md) | 3D シミュレータに遮蔽物・影を追加し、硬い影の半径と面光源の半影を検証 | A + B + E | 点光源+球の硬い影: 影の縁 0.4025 m が相似の R_sh=0.4036 m (近似 0.4000) と一致、中心 E=0・外で逆二乗則 1e-8。面光源は小 (0.24m) でアンブラ 0.20・ペナンブラ 0.23 m、大 (1.10m) でアンブラ 0・中心可視率 0.749・ペナンブラ 0.70 m。光源拡大でアンブラ消滅・半影拡大 |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -113,4 +114,5 @@ python experiments/discharge/17-arc-lamp/check.py
 python experiments/neon/18-neon-self-absorption-shape/check.py
 python experiments/neon/19-neon-arg-hg-shape/check.py
 python experiments/simulation/20-direct-light-3d/check.py
+python experiments/simulation/21-occlusion-shadows/check.py
 ```
