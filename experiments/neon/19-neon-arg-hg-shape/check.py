@@ -164,7 +164,8 @@ L_T = 5000.0
 h = 0.4
 L_SEG = [("縦", 0.4), ("縦", 0.4), ("横", 0.4), ("横", 0.4), ("斜め", h * np.sqrt(2.0))]
 L_TOT = sum(l for _, l in L_SEG)
-PHI = np.pi * L_T * D_T * L_TOT
+# 円柱ランバート側面の全光束 Φ=πAL、側面積 A=πDℓ → Φ=π²DℓL (04 の単位長 2π²RL、10 の Φ=πAL と同じ。旧 πDℓL は π 不足)
+PHI = np.pi**2 * L_T * D_T * L_TOT
 
 
 def I_Z(theta):
@@ -205,7 +206,8 @@ assert abs(rows3[0][1] - L_TOT) < 1e-9, "Z 字の法線方向は全管長と同�
 assert abs(rows3[0][1] - rows3[0][2]) < 1e-9, "同方向の直管 (横) と同じ"
 assert rows3[-1][1] > 1.0 and rows3[-1][2] < 1e-9, "Z 字は 90° でも光るが横の直管は 0"
 assert 1.5 < rows3[0][1] / rows3[-1][1] < 2.0, "Z 字の最大 / 最小は 1.5-2"
-assert abs(PHI - np.pi * L_T * D_T * L_TOT) < 1e-9, "全光束は同じ"
+assert abs(PHI - L_TOT * 2 * np.pi**2 * (D_T / 2) * L_T) < 1e-6, "全光束は 04 の単位長光束 2π²RL × 管長と一致"
+assert 1000.0 < PHI < 2200.0, "Z 字ネオン (2.17 m, L=5000 cd/m²) の全光束は 1000-2200 lm 程度"
 assert np.max(IZ) - np.min(IZ) > 0.5, "Z 字の配光は一様でない"
 
 print()
