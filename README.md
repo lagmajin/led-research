@@ -66,6 +66,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 20 | [3D 直接光シミュレータ](experiments/simulation/20-direct-light-3d/note.md) | 任意 3D 位置・向きの光源/受面を汎用面積積分できるか。線光源恒等・Φ=πAL・受面余弦則・点光源の近接場崩れ | A + B + E | 円柱の汎用 3D 積分は有限解析積分に 8.8e-5・線光源 πLR/d に有限長 0.479% 差 (Z/d=2.5)、回転不変 1.4e-16、余弦則 E(β)=E0cosβ (≤45°, 5e-5)。矩形パネル遠方 E=LA/d²・Φ 回復 3231/3235 lm、等方点と軸上 4 倍、近接で πL 飽和・点近似 72 倍過大。T8 3350・パネル 3235・電球 806 lm の部屋で重ね合わせ誤差 0・調光 0.300・逆二乗+余弦を確認 |
 | 21 | [遮蔽・影](experiments/simulation/21-occlusion-shadows/note.md) | 3D シミュレータに遮蔽物・影を追加し、硬い影の半径と面光源の半影を検証 | A + B + E | 点光源+球の硬い影: 影の縁 0.4025 m が相似の R_sh=0.4036 m (近似 0.4000) と一致、中心 E=0・外で逆二乗則 1e-8。面光源は小 (0.24m) でアンブラ 0.20・ペナンブラ 0.23 m、大 (1.10m) でアンブラ 0・中心可視率 0.749・ペナンブラ 0.70 m。光源拡大でアンブラ消滅・半影拡大 |
 | 22 | [熱時定数と調光リップル](experiments/incandescent/22-thermal-dimming/note.md) | フィラメントの熱時定数と PWM/交流変調の温度リップル。高周波 PWM と低周波・ちらつきの違い | A + B + E | 平衡 T0 誤差 0、線形化ステップ/正弦波が解析解に 2.2e-9/2.7e-10 K で一致 (τ=0.1s, C=0.0086 J/K)。低域通過: ΔT は 0.5Hz 66.8K→50Hz 2.23K→5kHz 0.022K、高周波 1/f 則 (比 10.00)。全非線形 T⁴ で 0.5Hz pp134K・50Hz pp4.5K (比 30)、平均 T≈T0。高周波 PWM は T 一定で色度不変 (03)、低周波/位相制御はちらつきと色変化 |
+| 23 | [3D 時間シミュレーション](experiments/simulation/23-time-flicker-3d/note.md) | 3D 床面照度に PWM 調光と熱ちらつきを時間軸で接続。平均・色度不変・低/高周波リップル | A + B + E | 理想 PWM (d=0.3) の平均照度=dE0・色度比差 2.2e-16 (03 不変を空間で)。熱変調 δP=0.1P0: 0.5Hz は m 0.905-1.096・ちらつき pp19%・中央床 115-138 lux、50Hz は pp0.6%・比 30 倍。平均 m=1.0000 で時間平均照度は E0 に回帰 |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -117,4 +118,5 @@ python experiments/neon/19-neon-arg-hg-shape/check.py
 python experiments/simulation/20-direct-light-3d/check.py
 python experiments/simulation/21-occlusion-shadows/check.py
 python experiments/incandescent/22-thermal-dimming/check.py
+python experiments/simulation/23-time-flicker-3d/check.py
 ```
