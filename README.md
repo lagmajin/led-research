@@ -71,6 +71,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 25 | [複数バウンス GI](experiments/simulation/25-radiosity-multibounce/note.md) | 閉空間の相互反射を幾何級数・反復・ラジオシティ求解で検証 | A + B | 2 面 F=1 で E_tot=E_d/(1-ρ_fρ_c)、ρ=.8 で 2.78 倍・277.8 lux。部分和/反復 (k=73)/2x2 解が 1e-9 以内で一致。1 バウンス 164 < 無限 278。ρ=.3 で 1.10 倍、ρ=.9 で 5.26 倍と反射率で単調増加 |
 | 26 | [3D レンダリング](experiments/simulation/26-render-3d/note.md) | 統合した照明モデルを画像化し、照度・色・影を PPM 出力で確認 | E + A | 20/21 コアを統合し 64×64 PPM 生成。影シーンは中心 E=0・外 10.4 lux・画素 暗26/明230、部屋は最大178 lux・パネル下 (161,169,176) 冷色・電球下 (79,69,59) 暖色。PPM は生成アーティファクトで非コミット |
 | 27 | [MC 照明](experiments/simulation/27-monte-carlo-lighting/note.md) | 面光源サンプリング+shadow ray の不偏性・分散コスト・半影 (C 期待値) | C + E | 円盤 F=0.5 解析 40 lux に N=4096 平均 39.99 (0.03%)、RMSE は 1/√N (slope -0.49, 比 7.0)、RMSE√N 一定。球遮蔽で可視率 0.742 の部分影 (半影)、影 E 8.00→5.77 lux |
+| 28 | [商用・位相調光ちらつき](experiments/incandescent/28-mains-flicker/note.md) | 商用 AC 100Hz と位相制御ダイマーの温度/光束リップル・FI | B + E | 50Hz/100Hz は τ=.1 で T pp22.3K・光束 3.18%・FI.005 (τ .05/.2 で 44.5/11.1K)。位相 α=0/45/90/135° で平均電力 1.00/.91/.51/.09・光束 1.00/.91/.50/.10 と単調減。FI は深調光で単調増せず実測値を報告 |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -127,4 +128,5 @@ python experiments/simulation/24-interreflection-gi/check.py
 python experiments/simulation/25-radiosity-multibounce/check.py
 python experiments/simulation/26-render-3d/check.py
 python experiments/simulation/27-monte-carlo-lighting/check.py
+python experiments/incandescent/28-mains-flicker/check.py
 ```
