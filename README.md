@@ -77,6 +77,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 31 | [円環蛍光灯の形状係数](experiments/fluorescent/31-ring-view-factor/note.md) | 丸形蛍光灯 (円環トーラス) の軸上照度・遠方異方性・直管近似の条件 | A + B/E | 軸上 E=4πLrRh/(R²+h²)^1.5 に閉じ GL と 2.8e-16。遠方 E h²→I_axis=4πRrL・異方性 4/π=1.273 (軸上 +27%)。直管則 πLr/d は近接 h/R≲.24 で 5%、横ずれは余弦 h/d_perp 補正、内側ループは回り込みで破れる |
 | 32 | [複数バウンス MC と RR](experiments/simulation/32-path-trace-rr/note.md) | パストレーシングの複数バウンスで有限打ち切りのバイアスとロシアンルーレットの不偏性は | A + C + B/E | 閉 F=1 で E_inf=277.8 に対し K=3/10 打ち切りは 16.8%/0.74% 低バイアス (tail E_d q^(K+1)/(1-q))。RR (p=q) MC は平均 278.3・RMSE 1/√N (slope -.47)・パス長 2.78 で不偏、p=.5/.64/.9 で分散-パス長トレードオフ |
 | 33 | [LED 配光曲線](experiments/led/33-led-beam-distribution/note.md) | cosine-power ビームの光束・FWHM・製品クラスの遠方照度 | A + B/E | Φ=2πI0/(m+1)・FWHM θ=acos(2^-1/m) を GL/二分法で検証 (3.4e-15)。同じ 806 lm でも等方電球 64.1 cd に対し m=1/4/8 は 4/10/18 倍の軸上光度、ビーム 120/65.5/47.0° (遠方 E=I/d² は B/E) |
+| 34 | [MC GI 統合レンダラ](experiments/simulation/34-gi-render/note.md) | 26 の直接光レンダラに 30/32 の GI を入れると黒い影はバウンスで持ち上がるか | E + A/C | 128²・N=64 MC 天井バウンスで影中心 0→25.8、影外 10.5→37.8、GI 平均 21.1 lux。左 GI なし/右 GI あり PNG。球のバウンス遮蔽で影はわずかに暗く残り、ノイズは 1/√N (32) |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -139,4 +140,5 @@ python experiments/simulation/30-bounce-visibility/check.py
 python experiments/fluorescent/31-ring-view-factor/check.py
 python experiments/simulation/32-path-trace-rr/check.py
 python experiments/led/33-led-beam-distribution/check.py
+python experiments/simulation/34-gi-render/check.py
 ```
