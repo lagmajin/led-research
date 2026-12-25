@@ -67,6 +67,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 21 | [遮蔽・影](experiments/simulation/21-occlusion-shadows/note.md) | 3D シミュレータに遮蔽物・影を追加し、硬い影の半径と面光源の半影を検証 | A + B + E | 点光源+球の硬い影: 影の縁 0.4025 m が相似の R_sh=0.4036 m (近似 0.4000) と一致、中心 E=0・外で逆二乗則 1e-8。面光源は小 (0.24m) でアンブラ 0.20・ペナンブラ 0.23 m、大 (1.10m) でアンブラ 0・中心可視率 0.749・ペナンブラ 0.70 m。光源拡大でアンブラ消滅・半影拡大 |
 | 22 | [熱時定数と調光リップル](experiments/incandescent/22-thermal-dimming/note.md) | フィラメントの熱時定数と PWM/交流変調の温度リップル。高周波 PWM と低周波・ちらつきの違い | A + B + E | 平衡 T0 誤差 0、線形化ステップ/正弦波が解析解に 2.2e-9/2.7e-10 K で一致 (τ=0.1s, C=0.0086 J/K)。低域通過: ΔT は 0.5Hz 66.8K→50Hz 2.23K→5kHz 0.022K、高周波 1/f 則 (比 10.00)。全非線形 T⁴ で 0.5Hz pp134K・50Hz pp4.5K (比 30)、平均 T≈T0。高周波 PWM は T 一定で色度不変 (03)、低周波/位相制御はちらつきと色変化 |
 | 23 | [3D 時間シミュレーション](experiments/simulation/23-time-flicker-3d/note.md) | 3D 床面照度に PWM 調光と熱ちらつきを時間軸で接続。平均・色度不変・低/高周波リップル | A + B + E | 理想 PWM (d=0.3) の平均照度=dE0・色度比差 2.2e-16 (03 不変を空間で)。熱変調 δP=0.1P0: 0.5Hz は m 0.905-1.096・ちらつき pp19%・中央床 115-138 lux、50Hz は pp0.6%・比 30 倍。平均 m=1.0000 で時間平均照度は E0 に回帰 |
+| 24 | [相互反射 GI](experiments/simulation/24-interreflection-gi/note.md) | 1 バウンス拡散反射で影を持ち上げ色滲みを再現。バウンス視野率の解析検証 | A + B + E | バウンス円盤 F=R²/(R²+h²) が数値と 1e-15 で一致、E_b=ρE_dF・F→1 で ρE_d。色付き ρ=(.8,.3,.2) の RGB 比が ρ と一致する色滲み。21 の黒い影 (直接 0) に天井 1 バウンス 28.8 lux (ρE_dcFc) が fill |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -119,4 +120,5 @@ python experiments/simulation/20-direct-light-3d/check.py
 python experiments/simulation/21-occlusion-shadows/check.py
 python experiments/incandescent/22-thermal-dimming/check.py
 python experiments/simulation/23-time-flicker-3d/check.py
+python experiments/simulation/24-interreflection-gi/check.py
 ```
