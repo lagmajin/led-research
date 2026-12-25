@@ -75,6 +75,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 29 | [重要度サンプリング](experiments/simulation/29-importance-sampling/note.md) | MC 面光源の寄与密度 pdf 逆関数サンプルで分散低減・理想重み | A + C/E | 同軸円盤で重要度重みが定数 40 (幅 7e-15) の零分散。一様 MC は平均39.97・RMSE0.462、重要度は SD/RMSE 数値誤差級で不偏。NEE/MIS/パストレーシングの理想限界 |
 | 30 | [バウンス遮蔽と GI fill](experiments/simulation/30-bounce-visibility/note.md) | 24 の 1 バウンス GI にバウンスレイ遮蔽を入れると影の fill はどう変わり、遮蔽なし近似はいつ壊れるか | A + C + B/E | 球シルエット視野率 F_block=a²/d²=.0178 で天井 fill 28.8→27.38 lux (GL+V 27.36・MC 27.35、RMSE 1/√N slope -.50)。a=.1/.2/.4/.8 で遮蔽なし 28.8 が 1.01/1.05/1.25/4.76× 過大、a/d→.6 で破綻 |
 | 31 | [円環蛍光灯の形状係数](experiments/fluorescent/31-ring-view-factor/note.md) | 丸形蛍光灯 (円環トーラス) の軸上照度・遠方異方性・直管近似の条件 | A + B/E | 軸上 E=4πLrRh/(R²+h²)^1.5 に閉じ GL と 2.8e-16。遠方 E h²→I_axis=4πRrL・異方性 4/π=1.273 (軸上 +27%)。直管則 πLr/d は近接 h/R≲.24 で 5%、横ずれは余弦 h/d_perp 補正、内側ループは回り込みで破れる |
+| 32 | [複数バウンス MC と RR](experiments/simulation/32-path-trace-rr/note.md) | パストレーシングの複数バウンスで有限打ち切りのバイアスとロシアンルーレットの不偏性は | A + C + B/E | 閉 F=1 で E_inf=277.8 に対し K=3/10 打ち切りは 16.8%/0.74% 低バイアス (tail E_d q^(K+1)/(1-q))。RR (p=q) MC は平均 278.3・RMSE 1/√N (slope -.47)・パス長 2.78 で不偏、p=.5/.64/.9 で分散-パス長トレードオフ |
+| 33 | [LED 配光曲線](experiments/led/33-led-beam-distribution/note.md) | cosine-power ビームの光束・FWHM・製品クラスの遠方照度 | A + B/E | Φ=2πI0/(m+1)・FWHM θ=acos(2^-1/m) を GL/二分法で検証 (3.4e-15)。同じ 806 lm でも等方電球 64.1 cd に対し m=1/4/8 は 4/10/18 倍の軸上光度、ビーム 120/65.5/47.0° (遠方 E=I/d² は B/E) |
 
 ## 旧方針の実験 (アーカイブ)
 
@@ -135,4 +137,6 @@ python experiments/incandescent/28-mains-flicker/check.py
 python experiments/simulation/29-importance-sampling/check.py
 python experiments/simulation/30-bounce-visibility/check.py
 python experiments/fluorescent/31-ring-view-factor/check.py
+python experiments/simulation/32-path-trace-rr/check.py
+python experiments/led/33-led-beam-distribution/check.py
 ```
