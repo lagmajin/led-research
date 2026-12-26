@@ -1,0 +1,54 @@
+{
+  "outdoor87/wood_floor_worn_diff_2k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_floor_worn/wood_floor_worn_diff_2k.jpg",
+    "aff7c4037c3d4d900d2702d9f676ea86338099e98f69fc91b3e3c5de9f488cbf"
+  ],
+  "outdoor87/wood_floor_worn_rough_2k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_floor_worn/wood_floor_worn_rough_2k.jpg",
+    "05bd5421169324f2d5103370f416f09aaf96a93fce70df2b32524cfd424feadb"
+  ],
+  "outdoor87/wood_floor_worn_nor_gl_2k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_floor_worn/wood_floor_worn_nor_gl_2k.jpg",
+    "f9b32fe92b13b4a1de3041408f5cc2fd8d9f6caae1a2dbfea780e141982760e0"
+  ],
+  "shop90/croissant/scene.gltf": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/croissant/croissant_1k.gltf",
+    "b6e1eb36f776e6b79500c51b57c0e29cd17598c2d8a20d0ec0513955a6cc3a2f"
+  ],
+  "shop90/croissant/textures/croissant_nor_gl_1k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/croissant/croissant_nor_gl_1k.jpg",
+    "9706598c6aa7ec3f2311f3ab20eba3a2c2ea7dd1099a27ec269c19c8bd0411cf"
+  ],
+  "shop90/croissant/textures/croissant_diff_1k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/croissant/croissant_diff_1k.jpg",
+    "0eb9b98058f96f3c4f08f78c0a0b3cd6951edd24f9ca8347ff167e2d740d9405"
+  ],
+  "shop90/croissant/croissant.bin": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/croissant/croissant.bin",
+    "d770a5ab7e3bcf3572343d74c7941e87eda87349fe414dd4ab206fa5e1e1524a"
+  ],
+  "shop90/croissant/textures/croissant_arm_1k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/croissant/croissant_arm_1k.jpg",
+    "5184d5ac5874484b541b1f6249d400db83da129e7c72fe497f91d1dea2bd8708"
+  ],
+  "shop90/binder_notebook/scene.gltf": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/binder_notebook/binder_notebook_1k.gltf",
+    "714596552fad383ae3ca76d42038b03a20b6864d6ef5bc6d12620ac21fef1b1e"
+  ],
+  "shop90/binder_notebook/textures/binder_notebook_nor_gl_1k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/binder_notebook/binder_notebook_nor_gl_1k.jpg",
+    "24b18d9792c3816337d7d09b30aed400a887747ea6beb04b23612b6e1210a29e"
+  ],
+  "shop90/binder_notebook/textures/binder_notebook_diff_1k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/binder_notebook/binder_notebook_diff_1k.jpg",
+    "8591cce815138bd737c252dc12a4d9bf41bceb499ace7dbfef0725e64dadda2d"
+  ],
+  "shop90/binder_notebook/textures/binder_notebook_arm_1k.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/binder_notebook/binder_notebook_arm_1k.jpg",
+    "c0bc38cd13e5ada9552c3a9b60f88c36acf9e672011d97d066a6c0148f01898a"
+  ],
+  "shop90/binder_notebook/binder_notebook.bin": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/binder_notebook/binder_notebook.bin",
+    "68e28e6fac708a6e172230c42debd990e48819566fa07f222415467b1034b9c0"
+  ]
+}

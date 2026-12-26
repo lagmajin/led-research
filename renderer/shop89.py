@@ -5,7 +5,7 @@ import trimesh
 import numpy as np
 
 
-def build(scene, out, T, box, material):
+def build(scene, out, T, box, material, glass=False):
     for key in list(scene):
         if key.startswith("bay") and key.split("_")[0] in (
             "bay3",
@@ -115,6 +115,16 @@ def build(scene, out, T, box, material):
             bsdf = dict(type="roughplastic", alpha=0.19, diffuse_reflectance=color)
             if mat.doubleSided:
                 bsdf = dict(type="twosided", bsdf=bsdf)
+            if glass and "glass" in mat.name:
+                tint = (
+                    [0.53, 0.81, 0.42] if "green" in mat.name else [0.96, 0.985, 0.99]
+                )
+                bsdf = dict(
+                    type="dielectric",
+                    int_ior=1.52,
+                    ext_ior=1.0,
+                    specular_transmittance=dict(type="rgb", value=tint),
+                )
             scene[prefix] = dict(
                 type="shapegroup",
                 shape=dict(type="obj", filename=str(obj.resolve()), bsdf=bsdf),
