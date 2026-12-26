@@ -108,6 +108,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 52 | [蛍光灯の温度別実測 SPD](experiments/fluorescent/52-measured-temperature-spd/note.md) | 温度別分光照度の少数条件から未使用温度の色度・照度を予測できるか | A + E | 4 本の蛍光管の実測: 5/20/35 °C で作った分光補間の未使用 5 条件最大誤差は照度 5.769%、Δu′v′ 0.000629 |
 | 52 | [白熱体の帯域配分](experiments/incandescent/52-temperature-band-allocation/note.md) | 調光時に全帯域を一律に暗くできるか | A + E | 仮定黒体 2400 K で灰色近似の帯域最大誤差 116.4190%。3 温度表の対数補間は 2550 K で最大 4.069511% |
 
+| 56 | [分光格子と標本数](experiments/simulation/56-spectral-convergence/note.md) | 実測格子・1 nm・10 nm と 48/128/512 標本はどう違うか | A + C + E | 共通 512 光路の XYZ ノルム差は 1 nm で 0.00084326、10 nm で 0.07927140 |
+| 56 | [二輝線の分光格子](experiments/neon/56-two-line-resolution/note.md) | 狭い 2 線の積分は格子位置でどう変わるか | A + E | 仮定 σ=0.12 nm、間隔 0.6 nm で 1 nm 標本の最大誤差 85.388930% |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
