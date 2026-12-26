@@ -135,6 +135,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 65 | [眼の縦色収差](experiments/vision/65-eye-effect/note.md) | 波長で焦点が違うと瞳孔径に応じて幾何ぼけはどう変わるか | A + E | 文献の屈折力差と4 mm瞳孔の仮定で角直径25.714345845分角 |
 | 66 | [角度外挿・48回反射・GPU FHD](experiments/simulation/66-wide-angle-fhd/note.md) | 測定点保留で広角を評価し深い反射とノイズを抑えられるか | A + C + D + E | 32回は48回より画面平均Yが0.027750%低く、GPU FHDの標本4倍でノイズ推定約半分 |
 
+| 66 | [網膜像の移動と時間積分](experiments/vision/66-eye-effect/note.md) | 仮定した時間窓を少数時刻で評価してよいか | A + B + C + D + E | 矩形窓の反例で解析値0に対し4中点は−1 |
+| 67 | [同一試料広角・96回反射とFHD収束](experiments/simulation/67-same-sample-fhd96/note.md) | 同一試料の角度外挿と48回以降・FHD標本を検証できるか | A + B + C + D + E | 96回基準で48回の画面平均差0.000666%、材料表の整合性は未解決 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):

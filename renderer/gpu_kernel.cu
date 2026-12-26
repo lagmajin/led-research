@@ -37,8 +37,11 @@ __device__ float profile(V wi,const float*ies,int nv,int nh,float maxv){
  float gx=clip(gamma*2,0,nv-1),cx=clip(phi/22.5f,0,nh-1);int j=min((int)gx,nv-2),i=min((int)cx,nh-2);float g=gx-j,c=cx-i;
  return ((1-c)*((1-g)*ies[i*nv+j]+g*ies[i*nv+j+1])+c*((1-g)*ies[(i+1)*nv+j]+g*ies[(i+1)*nv+j+1]))/maxv;
 }
-extern "C" __global__ void render(float*out,int W,int H,int S,int K,unsigned seed,float length,float width,const float*ies,int nv,int nh,float maxv,float scale,const float*table,int nw,const float*spd_cdf,const float*xyz,const float*rho,const int*wi0,const float*wf,int ns,int rr_start,float rr_prob,int jitter,int pixel_offset,int pixel_end){
+extern "C" __global__ void render(float*out,float*tailout,int tail_after,int W,int H,int S,int K,unsigned seed,float length,float width,const float*ies,int nv,int nh,float maxv,float scale,const float*table,int nw,const float*spd_cdf,const float*xyz,const float*rho,const int*wi0,const float*wf,int ns,int rr_start,float rr_prob,int jitter,int pixel_offset,int pixel_end){
  int pixel=pixel_offset+blockIdx.x*blockDim.x+threadIdx.x;if(pixel>=pixel_end||pixel>=W*H)return;int px=pixel%W,py=pixel/W;V camera=v(0,-7,3.2f),target=v(0,0,1.45f),forward=unit(sub(target,camera)),right=unit(cross(forward,v(0,0,1))),up=cross(right,forward);float X=0,Y=0,Z=0;
+#ifdef COLLECT_TAIL
+ float TX=0,TY=0,TZ=0;
+#endif
  for(int sample=0;sample<S;sample++){
   unsigned state=mixbits(seed^mixbits((unsigned)pixel+1)^mixbits((unsigned)sample+0x9e3779b9u));if(!state)state=1;
   float xx=((float)px+(jitter?rnd(state):.5f)-W*.5f)/(H*.5f);float yy=(H*.5f-((float)py+(jitter?rnd(state):.5f)))/(H*.5f);V d=unit(add(forward,add(mul(right,xx*.62f),mul(up,yy*.62f))));float entry=(-3-camera.y)/d.y;V op=add(camera,mul(d,entry));if(!(entry>0&&fabsf(op.x)<3&&op.z>0&&op.z<4))continue;
@@ -51,6 +54,9 @@ extern "C" __global__ void render(float*out,int W,int H,int S,int K,unsigned see
    int measured=h.id==0||h.id==2;int mat=(h.id==3?3:(h.id==2?2:1));if(h.id==0)mat=0;
    float f=measured?brdf(local(wo,h.n),local(in,h.n),il,fw,table,nw):rho[mat*ns+wave]*0.3183098861837907f;
    float weight=through*visible*cost*strength/(distance*distance)*f;X+=wX*weight;Y+=wY*weight;Z+=wZ*weight;
+#ifdef COLLECT_TAIL
+   if(depth>tail_after){TX+=wX*weight;TY+=wY*weight;TZ+=wZ*weight;}
+#endif
    if(depth==K)break;
    if(depth>=rr_start){if(rnd(state)>=rr_prob)break;through/=rr_prob;}
    float r=rnd(state),phi=6.283185307179586f*rnd(state),sn=sqrtf(r),co=sqrtf(1-r);V t,b;basis(h.n,t,b);d=add(mul(h.n,co),add(mul(t,sn*cosf(phi)),mul(b,sn*sinf(phi))));
@@ -59,4 +65,7 @@ extern "C" __global__ void render(float*out,int W,int H,int S,int K,unsigned see
   }
  }
  out[3*pixel]=X/S;out[3*pixel+1]=Y/S;out[3*pixel+2]=Z/S;
+#ifdef COLLECT_TAIL
+ tailout[3*pixel]=TX/S;tailout[3*pixel+1]=TY/S;tailout[3*pixel+2]=TZ/S;
+#endif
 }

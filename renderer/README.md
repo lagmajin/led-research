@@ -74,3 +74,19 @@ python renderer/check_gpu.py
 ```
 
 GPU 版はこの AcuVivid IES・同じ矩形寸法・実測 BRDF 室内に限定。波長は層化抽選、画素内位置は乱数、深い反射は継続確率で補正する。線形 XYZ/RGB と、グレアのオン・オフ画像を保存。CPU の48回・GPU 版の照合、疑似外挿と実測別材質の反例、反射回数・ノイズの比較は[実験66](../experiments/simulation/66-wide-angle-fhd/note.md)を参照。グレアは従来通り仮定した表示フィルタで、眼の実測モデルではない。光源の絶対輝度や BRDF の真の未測定角度は未校正。
+
+## 96回までの収束と材料データの確認
+
+同一試料について、出射約72°の独立実測は未確認。入射側の測定を相反性で交換する条件付き検査と、分光表から計算した AM1.5G 域内平均を公開広帯域表と比較した結果には、原因未確認の差がある。画像は公開分光表を入力にした試算であり、材質の実物との一致は確立していない。[実験67](../experiments/simulation/67-same-sample-fhd96/note.md)を参照。
+
+```sh
+python renderer/fetch_isfh_comparison.py
+python renderer/check_reciprocity_wide.py
+python renderer/check_spectral_consistency.py
+python renderer/check_convergence_96.py --run
+python renderer/render_gpu.py --width 1920 --height 1080 --samples 4096 --bounces 96 --seed 650 --roulette-start 12 --output renderer/output-fhd96-4096-seed650
+python renderer/render_gpu.py --width 1920 --height 1080 --samples 256 --bounces 96 --seed 670 --roulette-start 48 --roulette-prob 0.95 --tail-after 48 --save-tail --output renderer/output-fhd-tail96-seed670
+python renderer/check_gpu_tail.py --run
+```
+
+`--save-tail` は指定深さの後の XYZ 寄与を別保存する。小さい差を float32 の総画像同士の引き算で求めると丸めが支配的な場合がある。画素ごと・標本数の検証を再現するには実験ノートに記した複数 seed が必要。
