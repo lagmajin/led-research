@@ -124,3 +124,20 @@ python renderer/check_display_clipping.py
 ```
 
 露出比較の viewer は、同一の線形 RGB から露出4と8の画像を作る。これは光路を再計算せず、物理光量・材質の校正にもならない。実測表の条件付き診断とFHDの画素・標本収束は[実験68](../experiments/simulation/68-material-cause-fhd160/note.md)。
+
+## 実測オフィスを GPU 分光描画
+
+[IEA SHC Task 70 Reference Office (Lab 518)](https://zenodo.org/records/20344638) の CAD、同室で測定した11種の分光反射率、器具形状と代表的な 840 蛍光灯スペクトルを使用する（CC BY 4.0）。反射率は380–730 nm、光源は380–780 nm・5 nm刻み。描画は両者の共通範囲380–730 nmとし、反射率を補間する。材質は Lambert 拡散、器具も Lambert 面光源、窓・昼光は省略。付属 LDT 配光は未適用である。出力は絶対照度や実写との校正を行っていない。
+
+```sh
+python -m pip install numpy mitsuba rhino3dm
+python renderer/office_fetch.py
+python renderer/office_render.py --width 1920 --height 1080 --spp 2048 --depth 24 --seed 42 --output renderer/output-task70-office
+python renderer/view_display.py --input renderer/output-task70-office/room_linear.npy --output renderer/output-task70-office/display --exposure 20
+python renderer/check_office.py
+python renderer/check_display_transform.py
+```
+
+Mitsuba 3 の CUDA 分光パストレーサーを使用し、既存 CuPy カーネルとは別の描画経路。`view_display.py` の viewer からクリップ／明部圧縮と仮のグレアを切り替えられる。既存のデータが異なる場合、取得スクリプトは上書きを拒否する。別試料の測定分光 BRDF の焼き込みは `python renderer/rgl_bake.py`、詳細は [rgl_data.md](rgl_data.md)。これはこのオフィスの材質に使ったことを意味しない。
+
+詳細な出典・制約と4パスの再現手順は [office_README.md](office_README.md)。
