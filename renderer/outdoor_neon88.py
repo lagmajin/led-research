@@ -25,6 +25,9 @@ p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width heigh
 p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
 p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
 p.add_argument('--mix98',action='store_true')
+p.add_argument('--shelf100',choices=['fold','focus','independent'],help='Angled shelf diffusers, optionally add 4 stratified (focus) or independent spp per 4 base spp on the shelf')
+p.add_argument('--control100', action='store_true')
+p.add_argument('--study100',action='store_true')
 p.add_argument('--proposal99',action='store_true')
 p.add_argument('--probe99',action='store_true')
 p.add_argument('--wide99',action='store_true')
@@ -174,7 +177,8 @@ if a.counter:
 if a.bottles:
  scene['sensor']['to_world']=T.look_at(origin=[-2.22,2.48,1.43],target=[-2.99,3.49,1.292],up=[0,0,1])
  scene['sensor']['fov']=40.
-if (a.proposal99 or a.wide99 or a.probe99) and not (a.design98 and a.counter and not a.cached93 and not a.mix98 and not a.guide93 and not a.spatial94):p.error('99 requires --design98 --counter without other guides or mix')
+if a.control100: a.study100=True
+if (a.shelf100 or a.study100 or a.proposal99 or a.wide99 or a.probe99) and not (a.design98 and a.counter and not a.cached93 and not a.mix98 and not a.guide93 and not a.spatial94):p.error('99/100 requires --design98 --counter without other guides or mix')
 if a.design98:
  from design98 import fixtures
  fixtures(scene,T,box,wide=a.wide99)
@@ -206,6 +210,20 @@ if a.guide93:
  from guide93 import run
  run(mi,scene,a)
  sys.exit(0)
+if a.shelf100:
+ if a.study100 or a.wide99 or a.lens or a.bottles or a.bench or (a.width,a.height)!=(1920,1080):p.error('shelf100 requires standard FHD counter')
+ from reflect100 import fold,crop_sensor,fixed
+ fold(scene,T)
+ a.proposal99=True
+ if a.shelf100 in ('focus','independent'):
+  if a.batch not in (0,4) or a.spp<=0 or a.spp%4 or a.spp*a.passes>=4000000:p.error('focus uses 4 spp batches, fewer than 4M base samples')
+  a.batch=4
+  shelf_crop=crop_sensor(mi,scene,"independent" if a.shelf100=="independent" else "stratified")
+if a.study100:
+ if a.wide99 or a.lens or a.probe99 or a.bottles or (a.width,a.height)!=(1920,1080):p.error('100 requires standard FHD counter')
+ from reflect100 import run
+ run(mi,scene,a,T)
+ sys.exit(0)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
 if a.cached93:
  from guide93 import cached
@@ -235,9 +253,14 @@ if a.bench:
  benchmark(mi,s,a)
  sys.exit(0)
 for i in range(a.passes):
- start=time.perf_counter();img=render(mi,s,a,i);times.append(time.perf_counter()-start);assert np.isfinite(img).all();np.save(a.output/f'pass-{a.seed+i}.npy',img);print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
+ start=time.perf_counter()
+ img=fixed(mi,s,a,i,shelf_crop) if a.shelf100 in ("focus","independent") else render(mi,s,a,i)
+ times.append(time.perf_counter()-start)
+ assert np.isfinite(img).all()
+ np.save(a.output/f'pass-{a.seed+i}.npy',img)
+ print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
  if a.passes==1:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
-(a.output/'profile.json').write_text(json.dumps({'batch':a.batch,'lens':a.lens,'opal':a.opal,'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
+(a.output/'profile.json').write_text(json.dumps({'shelf100':a.shelf100,'batch':a.batch,'lens':a.lens,'opal':a.opal,'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
 
 if 'thread95' in globals():
  stop95.set()
