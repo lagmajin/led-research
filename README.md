@@ -105,6 +105,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 51 | [LED の波長別熱変化](experiments/led/51-spectral-thermal-bands/note.md) | 二温度の波長別変化を灰色・単一温度にまとめられるか | A + E | 仮定例 Tj=100 °C、Tp=66.25 °C: Tp=Tj で Y −5.7971%、灰色補正で Δu′v′ 0.004110。実測未検証 |
 | 51 | [蛍光灯の輝線比](experiments/fluorescent/51-line-ratio-color/note.md) | 放射束一定で輝線配分を変えると色度・光束は変わるか | A + E | 仮定例 1 W 固定で 546 nm 線配分 25→75%: 422.110893→428.468473 lm |
 
+| 52 | [蛍光灯の温度別実測 SPD](experiments/fluorescent/52-measured-temperature-spd/note.md) | 温度別分光照度の少数条件から未使用温度の色度・照度を予測できるか | A + E | 4 本の蛍光管の実測: 5/20/35 °C で作った分光補間の未使用 5 条件最大誤差は照度 5.769%、Δu′v′ 0.000629 |
+| 52 | [白熱体の帯域配分](experiments/incandescent/52-temperature-band-allocation/note.md) | 調光時に全帯域を一律に暗くできるか | A + E | 仮定黒体 2400 K で灰色近似の帯域最大誤差 116.4190%。3 温度表の対数補間は 2550 K で最大 4.069511% |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
