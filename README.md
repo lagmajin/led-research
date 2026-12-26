@@ -93,6 +93,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 
 | 45 | [輝線の有限波長窓](experiments/neon/45-line-pressure/note.md) | 圧力で広がる輝線をデルタ線にすると窓内光量はどうずれるか | A + E | 仮定した半値半幅 0.1 nm・窓半幅 0.2 nm ではローレンツ窓内割合 0.70483276、デルタ線は 41.878% 過大 |
 
+| 46 | [OLED の角度依存スペクトル](experiments/oled/46-angle-cosine/note.md) | 半球の分光積分が同じでも方向による色と光束は変わるか | A + E | 仮定 2 バンドで 60° の xy 距離 0.042831、正面基準ランバートの光束は 0.919486 倍 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
