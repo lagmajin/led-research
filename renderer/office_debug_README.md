@@ -18,4 +18,6 @@ python renderer/office_debug_export.py
 
 標本数256の例は暗部でノイズが目立つ。光源ごとに描き直すので全パス取得は1パスより時間がかかる。拡散と残りの加算、光源の加算、材質の検証条件と限界は [実験ノート](../experiments/simulation/80-emitter-debug/note.md)を参照。
 
-試作の Python/Dr.Jit インテグレーターは通常の組み込みパストレーサーより遅い場合がある。RTX 4070 Ti・FHD・256 spp・卓上灯の2回平均では描画・配列化が通常6.24秒、拡散15.71秒だった（成分は異なり、少数試行・順次計測）。
+旧版の Python/Dr.Jit インテグレーターは通常の組み込みパストレーサーより遅い場合がある。RTX 4070 Ti・FHD・256 spp・卓上灯の2回平均では描画・配列化が通常6.24秒、拡散15.71秒だった（成分は異なり、少数試行・順次計測）。
+
+現在の既定実装は第一面の処理を分離した `split`。旧版は `--debug-implementation legacy` で選択できる。少数試行の速度と有限精度の比較は [office_pbr81_README.md](office_pbr81_README.md) を参照。

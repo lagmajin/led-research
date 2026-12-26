@@ -200,3 +200,7 @@ CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価す�
 ## 発光体別デバッグパス
 
 拡散反射と残りの分離、光源単位の選択は [office_debug_README.md](office_debug_README.md)。
+
+## 拡散デバッグの高速化とPBR材質
+
+[office_pbr81_README.md](office_pbr81_README.md) を参照。

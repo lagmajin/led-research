@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 81 | [デバッグGPU高速化とPBR材質](experiments/simulation/81-debug-speed/note.md) | 第一反射を分けるとBSDF呼び出しと実時間は減るか | A + B + E | FHDで4〜6%短縮の小規模測定、丸め差と素材の粗さ・金属度を検証 |
+| 81 | [局所順応と露出](experiments/vision/81-eye-effect/note.md) | 局所正規化は全画面倍率で置き換えられるか | A + B + D + E | 仮想モデルでは局所利得が異なり、定数露出倍のフィルター結果は共有可能 |
 | 80 | [発光体別の拡散デバッグ](experiments/simulation/80-emitter-debug/note.md) | 光源別かつ第一面の拡散反射を足し戻せるか | A + B + C + E | 個別光源と第一面のBSDF成分を分け、有限標本の合成と時間を検証 |
 | 80 | [仮想順応と輝度履歴](experiments/vision/80-eye-effect/note.md) | 同じ平均輝度なら順応状態も同じか | A + B + D + E | 仮想単一時定数モデルでは履歴の順序で状態が変わる |
 | 79 | [GPU標本化とCPUキャッシュ](experiments/simulation/79-gpu-efficiency/note.md) | 同じ標本数のノイズと形状変換の再利用はどう変わるか | B + C + E | FHDで多重ジッターの画素別標準誤差、CPU準備と描画時間を別々に測定 |

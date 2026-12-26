@@ -4,7 +4,7 @@ import argparse,sys,time,json
 import numpy as np
 import office_realistic as office
 import mitsuba as mi
-p=argparse.ArgumentParser();p.add_argument('--lamp',choices=('fluorescent','neon'),required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--spp',type=int,default=512);p.add_argument('--depth',type=int,default=24);p.add_argument('--seed',type=int,default=750);p.add_argument('--output',type=Path,required=True);p.add_argument('--geometry-cache',action='store_true');p.add_argument('--prepare-only',action='store_true');p.add_argument('--cc0-chair',action='store_true');p.add_argument('--sampler',choices=('independent','ldsampler','multijitter'),default='independent');p.add_argument('--passes',type=int,default=1);p.add_argument('--debug-diffuse',action='store_true');p.add_argument('--debug-remainder',action='store_true');p.add_argument('--emitter',choices=('all','tube00','tube01','tube10','tube11','desk'),default='all');p.add_argument('--lights',choices=('both','ceiling','desk'),default='both');p.add_argument('--lamp-facing',choices=('toward','away'),default='toward');p.add_argument('--desk-ratio',type=float,default=.15);p.add_argument('--uniform',action='store_true');p.add_argument('--cc0-monitor',action='store_true');p.add_argument('--glass',action='store_true');p.add_argument('--cc0-sofa',action='store_true');p.add_argument('--filter',choices=('box','gaussian'),default='box');p.add_argument('--camera',choices=('office','lounge'),default='office');p.add_argument('--segments',type=int,default=8);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--lamp',choices=('fluorescent','neon'),required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--spp',type=int,default=512);p.add_argument('--depth',type=int,default=24);p.add_argument('--seed',type=int,default=750);p.add_argument('--output',type=Path,required=True);p.add_argument('--asset-pbr',action='store_true');p.add_argument('--geometry-cache',action='store_true');p.add_argument('--prepare-only',action='store_true');p.add_argument('--cc0-chair',action='store_true');p.add_argument('--sampler',choices=('independent','ldsampler','multijitter'),default='independent');p.add_argument('--passes',type=int,default=1);p.add_argument('--debug-implementation',choices=('legacy','split'),default='split');p.add_argument('--debug-diffuse',action='store_true');p.add_argument('--debug-remainder',action='store_true');p.add_argument('--emitter',choices=('all','tube00','tube01','tube10','tube11','desk'),default='all');p.add_argument('--lights',choices=('both','ceiling','desk'),default='both');p.add_argument('--lamp-facing',choices=('toward','away'),default='toward');p.add_argument('--desk-ratio',type=float,default=.15);p.add_argument('--uniform',action='store_true');p.add_argument('--cc0-monitor',action='store_true');p.add_argument('--glass',action='store_true');p.add_argument('--cc0-sofa',action='store_true');p.add_argument('--filter',choices=('box','gaussian'),default='box');p.add_argument('--camera',choices=('office','lounge'),default='office');p.add_argument('--segments',type=int,default=8);a=p.parse_args()
 a.cc0_monitor=True;a.cc0_sofa=True;a.glass=True;a.filter='gaussian'
 if min(a.width,a.height,a.spp,a.segments,a.passes)<1 or a.depth<2 or not np.isfinite(a.desk_ratio) or a.desk_ratio<=0:p.error('invalid render settings')
 if a.debug_diffuse and a.debug_remainder:p.error('choose only one debug pass')
@@ -36,8 +36,13 @@ spec={'type':'regular','wavelength_min':380.,'wavelength_max':730.,'values':', '
 camera=(([5.5,19.4,19.75],[2.7,21.2,19.7]) if a.camera=='office' else ([3.0,22.35,19.35],[3.65,23.4,18.65]))
 scene={'type':'scene','integrator':{'type':'path','max_depth':a.depth,'rr_depth':5},'sensor':{'type':'perspective','to_world':mi.ScalarTransform4f.look_at(origin=camera[0],target=camera[1],up=[0,0,1]),'fov':75.,'sampler':{'type':a.sampler,'sample_count':a.spp},'film':{'type':'hdrfilm','width':a.width,'height':a.height,'pixel_format':'rgb','rfilter':({'type':'box'} if a.filter=='box' else {'type':'gaussian','stddev':.6})}}}
 if a.debug_diffuse or a.debug_remainder:
- import office_debug_integrator
- office_debug_integrator.register();scene['integrator']['type']='debug_diffuse_first';scene['integrator']['remainder']=a.debug_remainder
+ if a.debug_implementation=='legacy':
+  import office_debug_integrator
+  office_debug_integrator.register();scene['integrator']['type']='debug_diffuse_first'
+ else:
+  import office_debug_split
+  office_debug_split.register();scene['integrator']['type']='debug_diffuse_split'
+ scene['integrator']['remainder']=a.debug_remainder
 for name in ['ceiling','chairs','couch','cupboard','desk_legs','desk','door','floor','walls','monitors','frame']:
  if name=='couch' and a.cc0_sofa:continue
  reflectance=office.spectrum(office.DATA/('T70_office_'+name+'.csv'),.9 if name in ('floor','desk') else 1.)
@@ -55,9 +60,15 @@ if a.glass:
  scene['glazing']={'type':'ply','filename':str(meshdir/'window.ply'),'bsdf':{'type':'thindielectric','int_ior':1.52,'ext_ior':1.0}}
  print('window glass: ideal thin dielectric, assumed ior 1.52; no thickness/absorption',flush=True)
 # CC0 objects retain geometry and base-color only; no claim of measured spectra.
+if a.asset_pbr:
+ import office_pbr_assets
+ pbr=office_pbr_assets.prepare(a.output/'pbr-maps')
 for key,alpha in [('desk',.2),('table',.2),('monitor',.2),('lamp_body',.25)]:
  mesh,tex=extra[key]
- scene['extra_'+key]={'type':'ply','filename':str(mesh),'bsdf':{'type':'twosided','material':{'type':'roughplastic','alpha':alpha,'diffuse_reflectance':{'type':'bitmap','filename':str(tex)}}}}
+ material={'type':'roughplastic','alpha':alpha,'diffuse_reflectance':{'type':'bitmap','filename':str(tex)}}
+ if a.asset_pbr and key in pbr:
+  rough,metal=pbr[key];material={'type':'principled','base_color':{'type':'bitmap','filename':str(tex)},'roughness':{'type':'bitmap','filename':str(rough),'raw':True},'metallic':({'type':'bitmap','filename':str(metal),'raw':True} if metal else 0.)}
+ scene['extra_'+key]={'type':'ply','filename':str(mesh),'bsdf':{'type':'twosided','material':material}}
 # CIE illuminant A is a calculated representative tungsten SPD, not this lamp's measurement.
 import hashlib,urllib.request
 cie=base/'local-data/CIE_std_illum_A_1nm.csv';url='https://files.cie.co.at/Publications-datasets/CIE_std_illum_A_1nm.csv'
@@ -104,5 +115,5 @@ for i in range(a.passes):
  if a.passes==1:
   from eye import write_png,encode
   write_png(a.output/'preview.png',encode(np.maximum(img,0),20.))
-(a.output/'profile.json').write_text(json.dumps({'preprocess_seconds':preprocess_seconds,'scene_setup_seconds':scene_setup_seconds,'render_seconds':pass_seconds,'width':a.width,'height':a.height,'spp':a.spp,'sampler':a.sampler,'lights':a.lights,'emitter':a.emitter,'debug_diffuse':a.debug_diffuse,'debug_remainder':a.debug_remainder,'cc0_chair':a.cc0_chair,'cache':a.geometry_cache,'cache_hit':cache_hit if a.geometry_cache else False},indent=2),encoding='utf8')
+(a.output/'profile.json').write_text(json.dumps({'preprocess_seconds':preprocess_seconds,'scene_setup_seconds':scene_setup_seconds,'render_seconds':pass_seconds,'width':a.width,'height':a.height,'spp':a.spp,'sampler':a.sampler,'lights':a.lights,'emitter':a.emitter,'asset_pbr':a.asset_pbr,'debug_implementation':a.debug_implementation,'debug_diffuse':a.debug_diffuse,'debug_remainder':a.debug_remainder,'cc0_chair':a.cc0_chair,'cache':a.geometry_cache,'cache_hit':cache_hit if a.geometry_cache else False},indent=2),encoding='utf8')
 print('saved',a.output,flush=True)
