@@ -82,6 +82,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 38 | [LED PWM と接合温度](experiments/led/38-led-pwm-thermal/note.md) | 平均発熱で接合温度の時間変動を省けるか | A + E | 一次熱回路の周期平均は 6 K、0.5/100/1000 Hz のリップルは 19.9504/0.4199/0.0420 K。発光色は未検証 |
 | 02 | [発光円柱の自己吸収](experiments/neon/02-neon-optical-depth/note.md) | 円柱の弦長を無視した一様輝度の誤差は | B + E | 中心光学深さ 1 で中心輝度の一様化は横積分を 18.920% 過大評価 |
 
+| 39 | [蛍光体の残光](experiments/fluorescent/39-phosphor-afterglow/note.md) | 一次残光は周期励起の平均と瞬時波形をどう変えるか | A + E | 仮定 τ=0.01 s、d=0.25 で平均 0.150000 W は不変、1→1000 Hz の相対リップルは 4.000000→0.074988 |
+| 40 | [LED 接合温度と発光色](experiments/led/40-junction-color/note.md) | 接合温度と PWM は発光色・明るさをどう変えるか | A + B + E | 仮定モデルで 25→85 °C の Y 比 0.906718、Δu′v′ 0.001715。0.5 Hz PWM では 31 °C 固定比 Y −1.726192% |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
