@@ -114,6 +114,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 57 | [公式 CIE と多重反射](experiments/simulation/57-cie-multibounce/note.md) | 公式等色関数・独立標本で反射次数とノイズはどう収束するか | A + C + E | 仮定箱で 4/8 回は 12 回の床平均 Y 比 −8.197825/−0.976041%；独立 1024 標本の Y 差 RMSE 0.00376269 |
 | 57 | [輝線の観測窓](experiments/neon/57-spectral-cutoff/note.md) | 長波長窓外の放射束と光束欠落はどの程度違うか | A + E | 仮定 4 輝線で 700 nm までの光束欠落 0.163732% |
 
+| 58 | [実測材質と 24 回反射](experiments/simulation/58-measured-surfaces/note.md) | 実測した床・壁で 13 回以降の色の回り込みはどの程度か | A + C + E | 仮定箱で 12/16/20 回の床平均 Y は 24 回より 0.321850/0.059781/0.009816% 低い |
+| 58 | [周波数と波長の密度](experiments/neon/58-line-bin-integral/note.md) | 輝線の波長変換でヤコビアンを省くと帯域の放射束はどう変わるか | A + E | 仮定 σν/ν₀=0.05 の長波長側割合は 0.500000、ヤコビアン省略で 0.539995 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
