@@ -85,6 +85,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 39 | [蛍光体の残光](experiments/fluorescent/39-phosphor-afterglow/note.md) | 一次残光は周期励起の平均と瞬時波形をどう変えるか | A + E | 仮定 τ=0.01 s、d=0.25 で平均 0.150000 W は不変、1→1000 Hz の相対リップルは 4.000000→0.074988 |
 | 40 | [LED 接合温度と発光色](experiments/led/40-junction-color/note.md) | 接合温度と PWM は発光色・明るさをどう変えるか | A + B + E | 仮定モデルで 25→85 °C の Y 比 0.906718、Δu′v′ 0.001715。0.5 Hz PWM では 31 °C 固定比 Y −1.726192% |
 
+| 41 | [フィラメントの温度依存抵抗](experiments/incandescent/41-filament-resistance/note.md) | 抵抗の温度依存が調光時の熱平衡をどう変えるか | B + E | 仮定モデルで電圧半分の Y は抵抗連成 0.064926、固定抵抗 0.024774、固定抵抗誤差 −61.842% |
+| 42 | [LED 実測と二温度](experiments/led/42-measured-two-temperature/note.md) | 実測光束とモデルの差、接合・蛍光体温度の差は | D + B + E | 放熱板 80 °C で予測 101.549 lm・観測 98 lm。別研究の等温仮定は蛍光体温度を 15.9〜25.5 K 過大評価 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
