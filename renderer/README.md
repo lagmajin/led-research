@@ -141,3 +141,26 @@ python renderer/check_display_transform.py
 Mitsuba 3 の CUDA 分光パストレーサーを使用し、既存 CuPy カーネルとは別の描画経路。`view_display.py` の viewer からクリップ／明部圧縮と仮のグレアを切り替えられる。既存のデータが異なる場合、取得スクリプトは上書きを拒否する。別試料の測定分光 BRDF の焼き込みは `python renderer/rgl_bake.py`、詳細は [rgl_data.md](rgl_data.md)。これはこのオフィスの材質に使ったことを意味しない。
 
 詳細な出典・制約と4パスの再現手順は [office_README.md](office_README.md)。
+
+## 測定配光・光沢と窓からの昼光
+
+[Task 70 参照データ](https://doi.org/10.5281/zenodo.20344638)（CC BY 4.0）の照明器具形状・LDT 測光配光、同室11材質の測定分光反射率と窓形状を使用。配光は C0/C90 の表を各方向へ補間して面光源へ適用する。C0の設置方位、発光面の位置別輝度、波長別配光は仮定で、絶対光束は未校正。角度ごとの検証と制限は [office_light.md](office_light.md)。
+
+机と床の光沢は roughplastic（粗さ0.15、拡散成分には測定反射率の0.9倍）という仮定で、同一試料の BRDF 実測ではない。窓は均一なD65天空×Task70窓の OPTICS 計算透過率を発する面とし、窓ガラスの反射・方向依存、外景、直射日光は省略。天空と器具の相対強度0.04も仮定。詳細は [office_window_README.md](office_window_README.md) と [実験70](../experiments/simulation/70-photometry-daylight/note.md)。
+
+```powershell
+python renderer/office_fetch.py
+# すでに取得したアーカイブを使う場合:
+# python renderer/office_fetch.py --archive C:/path/to/Models.zip
+python renderer/office_light_check.py
+python renderer/office_window_check.py
+foreach ($seed in 100..115) {
+  python renderer/office_realistic.py --width 1920 --height 1080 --spp 2048 --depth 24 --seed $seed --output "renderer/output-office-v2-seed$seed"
+}
+$passes = foreach ($seed in 100..115) { "renderer/output-office-v2-seed$seed/room_linear.npy" }
+python renderer/office_converge.py @passes --output renderer/output-office-v2-32768 --exposure 35
+python renderer/view_display.py --input renderer/output-office-v2-32768/room_linear.npy --output renderer/output-office-v2-32768/display35 --exposure 35
+python experiments/simulation/70-photometry-daylight/check.py
+```
+
+16パスを線形で合成し、独立な半分ずつの差を確認する。`--no-gloss` は机・床を拡散面に切り替え、`--daylight-scale` は仮の昼光の強度を指定する。Mitsubaがカスタム光源のためエミッターツリーを無効化したという警告を出す場合がある。一般の光源標本化は動作するが、性能上の影響は未測定。

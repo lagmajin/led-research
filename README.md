@@ -141,6 +141,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 67 | [標準観測者とメタメリズム](experiments/vision/67-eye-effect/note.md) | 2°で同じXYZの2光源は10°でも一致するか | A + C + D | 合成光源は2°で一致、10°のu′v′距離0.030027793 |
 | 68 | [材料表の差・160回反射とFHD](experiments/simulation/68-material-cause-fhd160/note.md) | 表の差の条件と96回以降・標本収束・表示クリップを調べる | A + B + C + D + E | 条件付き下限に75行、96–160回はFHD平均0.00000001479509994322%、露出で上限超過が変化 |
 | 69 | [実測オフィスと表示変換](experiments/simulation/69-measured-office-display/note.md) | 実測室を分光描画し表示明部と標本差を調べる | A + D + E | 室内反射率と形状を使用、配光・実写校正は未適用 |
+| 70 | [実測配光と窓の昼光](experiments/simulation/70-photometry-daylight/note.md) | 実測配光と窓の透過・光沢を含む室内を描けるか | A + C + E | 面光源に配光を適用、窓と光沢は近似しFHDの標本差を検査 |
+| 69 | [光子数のゆらぎと背景・光幕](experiments/vision/69-eye-effect/note.md) | 光幕は平均差を変えずに計数SNRを変えるか | A + C + D + E | 理想計数モデルでは B=400、S=40 で V=0→400 のSNRは1.380131→0.987730 |
 | 68 | [瞳孔内の入射位置と視感効率](experiments/vision/68-eye-effect/note.md) | 瞳孔面積比で視感効率を表せるか | A + B + C + D + E | 仮定モデルでは直径4→8 mmの実効比2.280253158 |
 
 ## 旧方針の実験 (アーカイブ)
