@@ -88,6 +88,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 41 | [フィラメントの温度依存抵抗](experiments/incandescent/41-filament-resistance/note.md) | 抵抗の温度依存が調光時の熱平衡をどう変えるか | B + E | 仮定モデルで電圧半分の Y は抵抗連成 0.064926、固定抵抗 0.024774、固定抵抗誤差 −61.842% |
 | 42 | [LED 実測と二温度](experiments/led/42-measured-two-temperature/note.md) | 実測光束とモデルの差、接合・蛍光体温度の差は | D + B + E | 放熱板 80 °C で予測 101.549 lm・観測 98 lm。別研究の等温仮定は蛍光体温度を 15.9〜25.5 K 過大評価 |
 
+| 43 | [放電の衝突消光](experiments/discharge/43-discharge-lifetime/note.md) | 圧力に伴う非放射失活は放射分岐比をどれだけ変えるか | B + E | 仮定例で 0.5 bar の放射分岐比 0.508717、消光を無視すると光子率 96.57% 過大 |
+| 44 | [LED 同一個体の二温度検証](experiments/led/44-matched-junction-test/note.md) | 接合温度を揃えた DC とパルスの実測放射束差を二温度モデルで説明できるか | D + B + E | 同一 LED の実測差 +4.1/+4.2%。モデルは +4.1% に適合できるが、蛍光体温度差は単独で特定できない |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
