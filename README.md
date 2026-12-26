@@ -126,6 +126,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 62 | [明暗順応と分光感度](experiments/vision/62-eye-effect/note.md) | 同じ明所応答で暗所応答も一致するか | A + D + E | 合成 460 nm と 610 nm の暗所応答比 215.31888534 |
 | 63 | [面配光とワニス反射](experiments/simulation/63-profile-ward/note.md) | 面光源の配光と測定にフィットした異方性反射を組み合わせられるか | B + C + E | 合成配光の総量 12.566370614、混合標本は半球積分と一致 |
 
+| 63 | [順応状態の時間刻み](experiments/vision/63-eye-adaptation/note.md) | 仮定した一次順応を刻みに依らず更新できるか | A + D + E | 解析更新は区分一定で合成可能、Euler は90秒刻みで負値 |
+| 64 | [実測配光と同一試料の分光 BRDF](experiments/simulation/64-measured-spectral-brdf/note.md) | 実測配光と方向・波長別反射で多重反射を描けるか | C + E | 波長抽選は和に一致、550 nm 最近傍誤差の95百分位 0.0842 sr⁻¹ |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):

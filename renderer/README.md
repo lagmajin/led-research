@@ -34,3 +34,15 @@ python renderer/view.py --input renderer/output/room_linear.npy --glare both --a
 `python renderer/check.py` で散乱率 0 の恒等、`python renderer/check_area.py` で光源の積分と部分遮蔽、`python renderer/check_material.py` で GGX の相反性と混合標本の一致を確認する。
 
 追加検証: `python renderer/check_photometry.py`、`python renderer/check_ward.py`。Ward の原著: [Measuring and Modeling Anisotropic Reflection](https://home.cis.rit.edu/~cnspci/references/ward1992.pdf)。
+
+## 実測配光と同一試料の分光 BRDF
+
+`python renderer/fetch_artcolor.py` でメーカー公開の IES を `renderer/local-data/` に保存する。再配布条件が不明なため IES は同梱しない。ハッシュが変わった場合は取得を中止する。続いて次を実行。
+
+```sh
+python renderer/render_measured.py --width 256 --height 192 --samples 256 --bounces 6 --light area --light-length 1.0 --light-width 0.12 --profile renderer/local-data/artcolor.ies --output renderer/output-spectral-measured
+```
+
+床と左壁には同一の薄青色仕上げ材の波長・方向別実測 BRDF を使い、光路ごとに波長を1つ抽選する。直接光のみの `direct_only.png` と線形データも保存する。[実験ノート](../experiments/simulation/64-measured-spectral-brdf/note.md)に測定・補間・検証条件を記す。IES はメーカーが測定を説明する LED テープだが、独立試験所は未確認。光源 SPD は別の蛍光管で、LED の色や絶対光束は一致しない。BRDF はワニスではなく、測定外の角度は最近傍値の延長であり、再現誤差や色を保証できない。
+
+`--profile` に対応する IES を使う際は、Type C・TILT=NONE・鉛直0–180°・水平0–360°の全格子だけを受け付ける。対称表などの他形式は未対応。`python renderer/check_measured.py` は合成 IES と波長抽選、実測 BRDF の最近傍誤差を検査し、ローカルの IES があれば配光積分も検査する。

@@ -38,7 +38,7 @@ if args.profile is None:
  def ies(v): return np.ones(len(v))
 else:
  try:
-  photometric=photometry.Eulumdat(args.profile);ies=photometric.shape
+  photometric=(photometry.IESFullTypeC(args.profile) if args.profile.suffix.lower()=='.ies' else photometry.Eulumdat(args.profile));ies=photometric.shape
  except (OSError,ValueError,IndexError) as exc:
   parser.error('この配光形式を読めません: '+str(exc))
 cos_cap=np.cos(np.radians(85.));profile_scale=4.0
