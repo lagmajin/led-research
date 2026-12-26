@@ -196,3 +196,7 @@ CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価す�
 ## CPUキャッシュと標本化
 
 複合照明のCPU準備とGPUノイズ、CC0椅子は [office_optimized79_README.md](office_optimized79_README.md) を参照。
+
+## 発光体別デバッグパス
+
+拡散反射と残りの分離、光源単位の選択は [office_debug_README.md](office_debug_README.md)。

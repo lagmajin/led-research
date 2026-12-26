@@ -4,9 +4,11 @@ import argparse,sys,time,json
 import numpy as np
 import office_realistic as office
 import mitsuba as mi
-p=argparse.ArgumentParser();p.add_argument('--lamp',choices=('fluorescent','neon'),required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--spp',type=int,default=512);p.add_argument('--depth',type=int,default=24);p.add_argument('--seed',type=int,default=750);p.add_argument('--output',type=Path,required=True);p.add_argument('--geometry-cache',action='store_true');p.add_argument('--prepare-only',action='store_true');p.add_argument('--cc0-chair',action='store_true');p.add_argument('--sampler',choices=('independent','ldsampler','multijitter'),default='independent');p.add_argument('--passes',type=int,default=1);p.add_argument('--lights',choices=('both','ceiling','desk'),default='both');p.add_argument('--lamp-facing',choices=('toward','away'),default='toward');p.add_argument('--desk-ratio',type=float,default=.15);p.add_argument('--uniform',action='store_true');p.add_argument('--cc0-monitor',action='store_true');p.add_argument('--glass',action='store_true');p.add_argument('--cc0-sofa',action='store_true');p.add_argument('--filter',choices=('box','gaussian'),default='box');p.add_argument('--camera',choices=('office','lounge'),default='office');p.add_argument('--segments',type=int,default=8);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--lamp',choices=('fluorescent','neon'),required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--spp',type=int,default=512);p.add_argument('--depth',type=int,default=24);p.add_argument('--seed',type=int,default=750);p.add_argument('--output',type=Path,required=True);p.add_argument('--geometry-cache',action='store_true');p.add_argument('--prepare-only',action='store_true');p.add_argument('--cc0-chair',action='store_true');p.add_argument('--sampler',choices=('independent','ldsampler','multijitter'),default='independent');p.add_argument('--passes',type=int,default=1);p.add_argument('--debug-diffuse',action='store_true');p.add_argument('--debug-remainder',action='store_true');p.add_argument('--emitter',choices=('all','tube00','tube01','tube10','tube11','desk'),default='all');p.add_argument('--lights',choices=('both','ceiling','desk'),default='both');p.add_argument('--lamp-facing',choices=('toward','away'),default='toward');p.add_argument('--desk-ratio',type=float,default=.15);p.add_argument('--uniform',action='store_true');p.add_argument('--cc0-monitor',action='store_true');p.add_argument('--glass',action='store_true');p.add_argument('--cc0-sofa',action='store_true');p.add_argument('--filter',choices=('box','gaussian'),default='box');p.add_argument('--camera',choices=('office','lounge'),default='office');p.add_argument('--segments',type=int,default=8);a=p.parse_args()
 a.cc0_monitor=True;a.cc0_sofa=True;a.glass=True;a.filter='gaussian'
 if min(a.width,a.height,a.spp,a.segments,a.passes)<1 or a.depth<2 or not np.isfinite(a.desk_ratio) or a.desk_ratio<=0:p.error('invalid render settings')
+if a.debug_diffuse and a.debug_remainder:p.error('choose only one debug pass')
+if (a.emitter=='desk' and a.lights=='ceiling') or (a.emitter.startswith('tube') and a.lights=='desk'):p.error('selected emitter is disabled by --lights')
 preprocess_start=time.perf_counter();a.output.mkdir(parents=True,exist_ok=True);mi.set_variant('cuda_ad_spectral')
 if mi.load_dict({'type':a.sampler,'sample_count':a.spp}).sample_count()!=a.spp:p.error('sampler changes the requested sample count; choose a supported spp')
 if a.geometry_cache:
@@ -33,6 +35,9 @@ w=np.arange(380.,731.);y=np.interp(w,cmf[:,0],cmf[:,2]);v=np.interp(w,source[:,0
 spec={'type':'regular','wavelength_min':380.,'wavelength_max':730.,'values':', '.join(str(float(x)) for x in v)}
 camera=(([5.5,19.4,19.75],[2.7,21.2,19.7]) if a.camera=='office' else ([3.0,22.35,19.35],[3.65,23.4,18.65]))
 scene={'type':'scene','integrator':{'type':'path','max_depth':a.depth,'rr_depth':5},'sensor':{'type':'perspective','to_world':mi.ScalarTransform4f.look_at(origin=camera[0],target=camera[1],up=[0,0,1]),'fov':75.,'sampler':{'type':a.sampler,'sample_count':a.spp},'film':{'type':'hdrfilm','width':a.width,'height':a.height,'pixel_format':'rgb','rfilter':({'type':'box'} if a.filter=='box' else {'type':'gaussian','stddev':.6})}}}
+if a.debug_diffuse or a.debug_remainder:
+ import office_debug_integrator
+ office_debug_integrator.register();scene['integrator']['type']='debug_diffuse_first';scene['integrator']['remainder']=a.debug_remainder
 for name in ['ceiling','chairs','couch','cupboard','desk_legs','desk','door','floor','walls','monitors','frame']:
  if name=='couch' and a.cc0_sofa:continue
  reflectance=office.spectrum(office.DATA/('T70_office_'+name+'.csv'),.9 if name in ('floor','desk') else 1.)
@@ -62,7 +67,7 @@ A=np.loadtxt(cie,delimiter=',');warm=np.interp(w,A[:,0],A[:,1]);tube_area=4*2*np
 warm*=np.trapezoid(v*y,w)/np.trapezoid(warm*y,w)*(a.desk_ratio*tube_area/extra['emitter_area'])
 warm_spec={'type':'regular','wavelength_min':380.,'wavelength_max':730.,'values':', '.join(str(float(z)) for z in warm)}
 lamp_mesh,_=extra['lamp_emitter'];lamp={'type':'ply','filename':str(lamp_mesh),'bsdf':{'type':'diffuse','reflectance':{'type':'uniform','value':0.}}}
-if a.lights in ('both','desk'):lamp['emitter']={'type':'area','radiance':warm_spec}
+if a.lights in ('both','desk') and a.emitter in ('all','desk'):lamp['emitter']={'type':'area','radiance':warm_spec}
 scene['desk_lamp_emitter']=lamp
 print('light selection',a.lights,'desk emitted photopic / tubes',a.desk_ratio,'luminous mesh area',extra['emitter_area'],flush=True)
 # Assumed opaque end sections and axial brightness variation; not a measurement.
@@ -79,7 +84,7 @@ for ix,x in enumerate((2.19,4.39)):
    p0=y0+end+active*j/a.segments;p1=y0+end+active*(j+1)/a.segments
    segment_spec=dict(spec);segment_spec['values']=', '.join(str(float(z*weight)) for z in v)
    tube={'type':'cylinder','p0':[x,p0,20.86],'p1':[x,p1,20.86],'radius':radius,'bsdf':{'type':'diffuse','reflectance':{'type':'uniform','value':0.}}}
-   if a.lights in ('both','ceiling'):tube['emitter']={'type':'area','radiance':segment_spec}
+   if a.lights in ('both','ceiling') and a.emitter in ('all',f'tube{ix}{iy}'):tube['emitter']={'type':'area','radiance':segment_spec}
    scene[f'tube{ix}{iy}segment{j}']=tube
   for k,(lo,hi) in enumerate(((y0,y0+end),(y0+length-end,y0+length))):
    scene[f'end{ix}{iy}{k}']={'type':'cylinder','p0':[x,lo,20.86],'p1':[x,hi,20.86],'radius':radius,'bsdf':{'type':'diffuse','reflectance':{'type':'uniform','value':.08}}}
@@ -95,8 +100,9 @@ pass_seconds=[]
 for i in range(a.passes):
  seed=a.seed+i;t=time.perf_counter();img=np.asarray(mi.render(s,seed=seed,spp=a.spp));elapsed=time.perf_counter()-t;pass_seconds.append(elapsed);assert np.isfinite(img).all();print('seed',seed,'render_seconds',elapsed,'meanRGB',img.mean(axis=(0,1)),flush=True)
  out=a.output/('room_linear.npy' if a.passes==1 else f'pass-{seed}.npy');np.save(out,img)
+ if a.debug_diffuse or a.debug_remainder:mi.Bitmap(np.asarray(img,dtype=np.float32)).write(str(out.with_suffix('.exr')))
  if a.passes==1:
   from eye import write_png,encode
   write_png(a.output/'preview.png',encode(np.maximum(img,0),20.))
-(a.output/'profile.json').write_text(json.dumps({'preprocess_seconds':preprocess_seconds,'scene_setup_seconds':scene_setup_seconds,'render_seconds':pass_seconds,'width':a.width,'height':a.height,'spp':a.spp,'sampler':a.sampler,'lights':a.lights,'cc0_chair':a.cc0_chair,'cache':a.geometry_cache,'cache_hit':cache_hit if a.geometry_cache else False},indent=2),encoding='utf8')
+(a.output/'profile.json').write_text(json.dumps({'preprocess_seconds':preprocess_seconds,'scene_setup_seconds':scene_setup_seconds,'render_seconds':pass_seconds,'width':a.width,'height':a.height,'spp':a.spp,'sampler':a.sampler,'lights':a.lights,'emitter':a.emitter,'debug_diffuse':a.debug_diffuse,'debug_remainder':a.debug_remainder,'cc0_chair':a.cc0_chair,'cache':a.geometry_cache,'cache_hit':cache_hit if a.geometry_cache else False},indent=2),encoding='utf8')
 print('saved',a.output,flush=True)
