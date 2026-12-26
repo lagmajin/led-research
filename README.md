@@ -142,6 +142,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 68 | [材料表の差・160回反射とFHD](experiments/simulation/68-material-cause-fhd160/note.md) | 表の差の条件と96回以降・標本収束・表示クリップを調べる | A + B + C + D + E | 条件付き下限に75行、96–160回はFHD平均0.00000001479509994322%、露出で上限超過が変化 |
 | 69 | [実測オフィスと表示変換](experiments/simulation/69-measured-office-display/note.md) | 実測室を分光描画し表示明部と標本差を調べる | A + D + E | 室内反射率と形状を使用、配光・実写校正は未適用 |
 | 70 | [実測配光と窓の昼光](experiments/simulation/70-photometry-daylight/note.md) | 実測配光と窓の透過・光沢を含む室内を描けるか | A + C + E | 面光源に配光を適用、窓と光沢は近似しFHDの標本差を検査 |
+| 71 | [方向依存窓透過と実測BRDF](experiments/simulation/71-directional-window-brdf/note.md) | 窓透過・直射・BRDFと実写・照度の条件は揃うか | A + C + D + E | 窓の計算角度表と別試料BRDFを適用、実写・照度の定量比較は未成立 |
+| 70 | [両眼の信号と共有雑音](experiments/vision/70-eye-effect/note.md) | 両眼の感度は常に√2倍になるか | A + B + C + D + E | 相関0.5の理想例で感度比1.154700538 |
 | 69 | [光子数のゆらぎと背景・光幕](experiments/vision/69-eye-effect/note.md) | 光幕は平均差を変えずに計数SNRを変えるか | A + C + D + E | 理想計数モデルでは B=400、S=40 で V=0→400 のSNRは1.380131→0.987730 |
 | 68 | [瞳孔内の入射位置と視感効率](experiments/vision/68-eye-effect/note.md) | 瞳孔面積比で視感効率を表せるか | A + B + C + D + E | 仮定モデルでは直径4→8 mmの実効比2.280253158 |
 

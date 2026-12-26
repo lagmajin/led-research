@@ -164,3 +164,7 @@ python experiments/simulation/70-photometry-daylight/check.py
 ```
 
 16パスを線形で合成し、独立な半分ずつの差を確認する。`--no-gloss` は机・床を拡散面に切り替え、`--daylight-scale` は仮の昼光の強度を指定する。Mitsubaがカスタム光源のためエミッターツリーを無効化したという警告を出す場合がある。一般の光源標本化は動作するが、性能上の影響は未測定。
+
+## 方向別窓透過・直射・実測BRDF
+
+Task 70 窓の可視方向透過を分光透過と分離可能と仮定し、D65天空と仮の太陽方向を使用。壁には RGL 別試料の測定BRDFを置く。絶対照度や実写と同一の条件は得られていない。実測BRDFの法線方向評価には再現性の未解決点がある。実行手順・出典・近似は [office_v3_README.md](office_v3_README.md)、実写との比較条件は [office_validation.md](office_validation.md)、角度表とGPU検査は [office_directional_window_README.md](office_directional_window_README.md)。
