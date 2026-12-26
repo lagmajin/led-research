@@ -25,6 +25,9 @@ p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width heigh
 p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
 p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
 p.add_argument('--mix98',action='store_true')
+p.add_argument('--proposal99',action='store_true')
+p.add_argument('--probe99',action='store_true')
+p.add_argument('--wide99',action='store_true')
 p.add_argument('--design98',action='store_true')
 a=p.parse_args()
 if (a.mix98 or a.design98) and not a.globe98:p.error('requires --globe98')
@@ -171,9 +174,10 @@ if a.counter:
 if a.bottles:
  scene['sensor']['to_world']=T.look_at(origin=[-2.22,2.48,1.43],target=[-2.99,3.49,1.292],up=[0,0,1])
  scene['sensor']['fov']=40.
+if (a.proposal99 or a.wide99 or a.probe99) and not (a.design98 and a.counter and not a.cached93 and not a.mix98 and not a.guide93 and not a.spatial94):p.error('99 requires --design98 --counter without other guides or mix')
 if a.design98:
  from design98 import fixtures
- fixtures(scene,T,box)
+ fixtures(scene,T,box,wide=a.wide99)
 if a.opal:
  from opal92 import apply
  panels=a.panels94
@@ -206,6 +210,13 @@ t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=
 if a.cached93:
  from guide93 import cached
  cached(mi,s,a.output)
+if a.probe99:
+ from glints99 import probe
+ probe(mi,s,a.output)
+ sys.exit(0)
+if a.proposal99:
+ from proposal99 import apply as guide99
+ guide99(mi,s,a.output)
 from batch92 import render,benchmark
 if a.globe95 and a.globe95!='prepare' and sys.platform=='win32':
  from vram95 import monitor

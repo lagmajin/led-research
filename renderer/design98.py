@@ -49,7 +49,7 @@ def adapt(x, k=3800):
     ).T.astype("f")
 
 
-def fixtures(scene, T, box):
+def fixtures(scene, T, box, wide=False):
     def area(name, pose, k, power, weight, shape="rectangle"):
         scene[name] = dict(
             type=shape,
@@ -104,15 +104,21 @@ def fixtures(scene, T, box):
             )
         box(f"lip{i}", [-1.4, 4.476, z + 0.005], [2.39, 0.013, 0.027], 0.07, 0.12)
     for i, x in enumerate([-3.78, -2.17, -0.53, 0.97]):
-        box(f"upright{i}", [x, 4.457, 1.56], [0.016, 0.019, 0.785], 0.07, 0.12)
+        box(
+            f"upright{i}",
+            [x, 4.457, 1.56],
+            [0.056 if wide else 0.016, 0.019, 0.785],
+            0.07,
+            0.12,
+        )
         for j, z in enumerate([1.06, 1.57, 2.08]):
             area(
                 f"stripPost{i}_{j}",
                 T.translate([x, 4.479, z])
                 @ T.rotate([1, 0, 0], -90)
-                @ T.scale([0.010, 0.196, 1]),
+                @ T.scale([0.05 if wide else 0.010, 0.196, 1]),
                 3500,
-                0.025,
+                0.005 if wide else 0.025,
                 0.175,
             )
     for i, y in enumerate([0.95, 2.38, 3.81]):

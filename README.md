@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 99 | [棚の縦光源と抽選](experiments/simulation/99-glints/note.md) | 店舗の壁と瓶でノイズを減らせるか | B + C | 固定抽選の変更で壁62.20%、全体53.68%低減 |
+| 99 | [小さな反射の縮小](experiments/vision/99-glints/note.md) | トーン変換順で順位が変わるか | A + B + D + E | 仮想例で4/9以下なら反転 |
 | 98 | [乳白球の三次元散乱](experiments/simulation/98-shell/note.md) | 分光輸送の係数を学習できるか | B + C + D + E | 光源生成27.54倍、面RMS .002887。最速はLUT |
 | 98 | [散乱幅と順応](experiments/vision/98-spectral/note.md) | 順応範囲で符号が変わるか | A + D + E | 仮想応答の符号が反転 |
 | 97 | [連続輝度とTensor Core](experiments/simulation/97-continuous/note.md) | 32段化と推論負荷を減らせるか | B + C + E | ニューラル表面RMSが95.98%低下、店舗用推論はFP32比3.79倍 |
