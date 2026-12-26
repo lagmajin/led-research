@@ -111,6 +111,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 56 | [分光格子と標本数](experiments/simulation/56-spectral-convergence/note.md) | 実測格子・1 nm・10 nm と 48/128/512 標本はどう違うか | A + C + E | 共通 512 光路の XYZ ノルム差は 1 nm で 0.00084326、10 nm で 0.07927140 |
 | 56 | [二輝線の分光格子](experiments/neon/56-two-line-resolution/note.md) | 狭い 2 線の積分は格子位置でどう変わるか | A + E | 仮定 σ=0.12 nm、間隔 0.6 nm で 1 nm 標本の最大誤差 85.388930% |
 
+| 57 | [公式 CIE と多重反射](experiments/simulation/57-cie-multibounce/note.md) | 公式等色関数・独立標本で反射次数とノイズはどう収束するか | A + C + E | 仮定箱で 4/8 回は 12 回の床平均 Y 比 −8.197825/−0.976041%；独立 1024 標本の Y 差 RMSE 0.00376269 |
+| 57 | [輝線の観測窓](experiments/neon/57-spectral-cutoff/note.md) | 長波長窓外の放射束と光束欠落はどの程度違うか | A + E | 仮定 4 輝線で 700 nm までの光束欠落 0.163732% |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
