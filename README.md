@@ -117,6 +117,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 58 | [実測材質と 24 回反射](experiments/simulation/58-measured-surfaces/note.md) | 実測した床・壁で 13 回以降の色の回り込みはどの程度か | A + C + E | 仮定箱で 12/16/20 回の床平均 Y は 24 回より 0.321850/0.059781/0.009816% 低い |
 | 58 | [周波数と波長の密度](experiments/neon/58-line-bin-integral/note.md) | 輝線の波長変換でヤコビアンを省くと帯域の放射束はどう変わるか | A + E | 仮定 σν/ν₀=0.05 の長波長側割合は 0.500000、ヤコビアン省略で 0.539995 |
 
+| 60 | [面光源と視覚グレア](experiments/vision/60-ocular-glare/note.md) | 同じ眼面照度で点光源の近似は面光源の光幕輝度をどれだけ変えるか | A + E | CIE 式の仮定例で中心 2°・半径 1° の点近似は −20.7134% |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
