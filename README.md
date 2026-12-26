@@ -100,6 +100,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 
 | 49 | [炎の有限光学深さ](experiments/combustion/49-flame-optical-depth/note.md) | 波長依存の吸収を薄い炎・灰色で近似すると輝度と色はどうずれるか | B + E | 仮定 τ550=1 で薄近似の Y は 1.545549 倍、同 Y の灰色体との xy 距離 0.009105 |
 
+| 50 | [近接輝線と分光分解能](experiments/discharge/50-line-blending/note.md) | 二輝線の分離は器械関数でどう変わるか | A + B + E | 等強度・間隔 0.6 nm なら二極大の臨界 FWHM 0.706446 nm。0.70 nm では谷がピークの 0.999749 倍 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
