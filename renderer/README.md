@@ -45,4 +45,18 @@ python renderer/render_measured.py --width 256 --height 192 --samples 256 --boun
 
 床と左壁には同一の薄青色仕上げ材の波長・方向別実測 BRDF を使い、光路ごとに波長を1つ抽選する。直接光のみの `direct_only.png` と線形データも保存する。[実験ノート](../experiments/simulation/64-measured-spectral-brdf/note.md)に測定・補間・検証条件を記す。IES はメーカーが測定を説明する LED テープだが、独立試験所は未確認。光源 SPD は別の蛍光管で、LED の色や絶対光束は一致しない。BRDF はワニスではなく、測定外の角度は最近傍値の延長であり、再現誤差や色を保証できない。
 
-`--profile` に対応する IES を使う際は、Type C・TILT=NONE・鉛直0–180°・水平0–360°の全格子だけを受け付ける。対称表などの他形式は未対応。`python renderer/check_measured.py` は合成 IES と波長抽選、実測 BRDF の最近傍誤差を検査し、ローカルの IES があれば配光積分も検査する。
+`--profile` に対応する IES を使う際は、Type C・TILT=NONE・鉛直0–180°・水平0–360°の全格子か水平0–90°の四分対称表を受け付ける。その他の対称表や形式は未対応。`python renderer/check_measured.py` は合成 IES と波長抽選、実測 BRDF の最近傍誤差を検査し、ローカルの IES があれば配光積分も検査する。
+
+## 同じ LED 試験の SPD と配光、BRDF 補間
+
+次のコマンドはメーカー公開の同一試験番号に対応する IES と SPDX を取得し、ハッシュを検証してローカルに置く。ファイルの再配布条件が確認できていないためリポジトリには同梱しない。
+
+```sh
+python renderer/fetch_acuvivid.py
+python renderer/check_acuvivid.py
+python renderer/render_measured.py --width 192 --height 144 --samples 256 --bounces 24 --save-depths --light area --light-length 0.29845 --light-width 0.0127 --profile renderer/local-data/acuvivid.ies --spd-file renderer/local-data/acuvivid.csv --output renderer/output-acuvivid-final
+python renderer/check_interpolation.py
+python renderer/check_convergence.py --run
+```
+
+`--spd-file` はヘッダーなしの波長 nm、値の2列 CSV。SPD と IES は同じ型番・試験番号に対応するが、測光と分光は別装置で測定した。画像は光束を 4π に相対正規化し、同一形状の面配光を全波長に仮定する。実測面の輝度分布と絶対輝度は再現していない。BRDF は12点の逆距離重みを格子に保存し、三線形補間で滑らかにつなぐ。`--brdf-interpolation nearest` で旧近傍法を選べる。検証・角度外挿・24反射以降の限界は[実験65](../experiments/simulation/65-same-led-interpolation/note.md)を参照。

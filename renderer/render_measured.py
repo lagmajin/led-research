@@ -12,6 +12,9 @@ root=Path(__file__).resolve().parent.parent / 'experiments'
 parser=argparse.ArgumentParser(description='分光の室内レンダラー')
 parser.add_argument('--width',type=int,default=384);parser.add_argument('--height',type=int,default=288)
 parser.add_argument('--samples',type=int,default=256);parser.add_argument('--bounces',type=int,default=6)
+parser.add_argument('--brdf-interpolation',choices=['idw','nearest'],default='idw')
+parser.add_argument('--spd-file',type=Path,help='2列 CSV: wavelength nm, relative spectral power')
+parser.add_argument('--save-depths',action='store_true',help='反射深さ別 XYZ を保存')
 parser.add_argument('--seed',type=int,default=20261226);parser.add_argument('--profile',type=Path,help='対応する EULUMDAT ファイル')
 parser.add_argument('--glare',choices=['on','off','both'],default='both');parser.add_argument('--gloss',type=float,default=.04)
 parser.add_argument('--material',choices=['measured'],default='measured');parser.add_argument('--roughness',type=float,default=.4)
@@ -19,14 +22,23 @@ parser.add_argument('--light',choices=['area','point'],default=None);parser.add_
 parser.add_argument('--exposure',type=float,default=8.);parser.add_argument('--output',type=Path,default=root.parent/'renderer'/'output')
 args=parser.parse_args()
 if args.light is None: args.light = 'point' if args.profile else 'area'
-if min(args.width,args.height,args.samples)<1 or args.seed<0 or not 0<=args.bounces<=12 or not 0<=args.gloss<=1 or not np.isfinite(args.exposure) or args.exposure<=0: parser.error('画像寸法・標本数・露出は正、反射回数は 0–12、光沢は 0–1 にしてください')
+if min(args.width,args.height,args.samples)<1 or args.seed<0 or not 0<=args.bounces<=24 or not 0<=args.gloss<=1 or not np.isfinite(args.exposure) or args.exposure<=0: parser.error('画像寸法・標本数・露出は正、反射回数は 0–24、光沢は 0–1 にしてください')
 if not np.isfinite(args.light_length) or not np.isfinite(args.light_width) or args.light_length<=0 or args.light_width<=0 or args.light_length>5.8 or args.light_width>5.8: parser.error('発光面の長さ・幅は 0 より大きく 5.8 以下にしてください')
 if not .05<=args.roughness<=1: parser.error('粗さは 0.05–1 にしてください')
 here=args.output;here.mkdir(parents=True,exist_ok=True)
 if args.material!='measured': parser.error('use renderer/render.py for other materials')
-src=np.loadtxt(root/'fluorescent/52-measured-temperature-spd/osram_18w_840_temperature.csv',delimiter=',',skiprows=1);s=(src[:,0]>=380)&(src[:,0]<=780);w=src[s,0];spd=src[s,4]
+if args.spd_file:
+ src=np.loadtxt(args.spd_file,delimiter=',',comments='#',ndmin=2)
+ if src.shape[1]!=2 or len(src)<2 or not np.isfinite(src).all() or np.any(src[:,1]<0) or np.any(np.diff(src[:,0])<=0) or src[:,0][0]>400 or src[:,0][-1]<750: parser.error('SPD は波長 nm と非負値の2列で、昇順かつ 400–750 nm を含めてください')
+ s=(src[:,0]>=380)&(src[:,0]<=780);w=src[s,0];spd=src[s,1]
+else:
+ src=np.loadtxt(root/'fluorescent/52-measured-temperature-spd/osram_18w_840_temperature.csv',delimiter=',',skiprows=1);s=(src[:,0]>=380)&(src[:,0]<=780);w=src[s,0];spd=src[s,4]
+if len(w)<2 or np.sum(spd)<=0: parser.error('有効な SPD サンプルが不足しています')
 cmfdata=np.loadtxt(root/'simulation/57-cie-multibounce/CIE_xyz_1931_2deg.csv',delimiter=',');cmf=np.stack([np.interp(w,cmfdata[:,0],cmfdata[:,i]) for i in (1,2,3)],axis=1)
-q=np.empty(len(w));q[1:-1]=(w[2:]-w[:-2])/2;q[0]=(w[1]-w[0])/2;q[-1]=(w[-1]-w[-2])/2;spd/=np.sum(spd*cmf[:,1]*q)
+q=np.empty(len(w));q[1:-1]=(w[2:]-w[:-2])/2;q[0]=(w[1]-w[0])/2;q[-1]=(w[-1]-w[-2])/2
+photopic=np.sum(spd*cmf[:,1]*q)
+if not np.isfinite(photopic) or photopic<=0: parser.error('SPD の視感度重み付き積分は正にしてください')
+spd/=photopic
 tub=np.loadtxt(root/'simulation/58-measured-surfaces/tu_berlin_reflectance.csv',delimiter=';',skiprows=1,usecols=(0,7,24,12,16));rho=np.array([np.interp(w,tub[:,0],tub[:,i]) for i in range(1,5)])
 if args.material=='ward':
  # Ward's varnished plywood measurements were achromatic. Use the independent
@@ -64,8 +76,10 @@ def hit(p,d):
 # Sample wavelengths from the measured source radiant spectrum, restricted to
 # the 400–750 nm range where the selected measured BRDF is available.
 mask=(w>=400)&(w<=750); support=np.flatnonzero(mask);weights=spd[support]*q[support]
-weight_sum=weights.sum(); probabilities=weights/weight_sum
-spectral=measured_brdf.MeasuredBRDF(root/'simulation/64-measured-spectral-brdf/render_light_blue.csv')
+weight_sum=weights.sum()
+if not np.isfinite(weight_sum) or weight_sum<=0: parser.error('SPD は 400–750 nm の範囲に正の値が必要です')
+probabilities=weights/weight_sum
+spectral=measured_brdf.MeasuredBRDF(root/'simulation/64-measured-spectral-brdf/render_light_blue.csv',method=args.brdf_interpolation)
 print('photopic_fraction_retained',float(np.sum(spd[mask]*q[mask]*cmf[mask,1])))
 
 def local(v,n):
@@ -117,6 +131,7 @@ for start in range(0,total,batch):
   through*=f*np.pi
   p,n,ids=hit(p+1e-5*n,d);alive &= ids!=7;wo=-d
 print('visible primary floor rays',floor_hits,'sphere rays',sphere_hits,'profile',str(args.profile) if args.profile else 'isotropic')
+if args.save_depths: np.save(here/'depth_xyz.npy',out.reshape(K+1,H,W,3))
 cum=np.cumsum(out,axis=0)
 print('depth mean_Y',[(k,float(cum[k,:,1].mean())) for k in sorted(set([0,min(1,K),K]))])
 assert np.isfinite(out).all() and np.all(out>=0)

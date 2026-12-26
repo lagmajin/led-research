@@ -129,6 +129,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 63 | [順応状態の時間刻み](experiments/vision/63-eye-adaptation/note.md) | 仮定した一次順応を刻みに依らず更新できるか | A + D + E | 解析更新は区分一定で合成可能、Euler は90秒刻みで負値 |
 | 64 | [実測配光と同一試料の分光 BRDF](experiments/simulation/64-measured-spectral-brdf/note.md) | 実測配光と方向・波長別反射で多重反射を描けるか | C + E | 波長抽選は和に一致、550 nm 最近傍誤差の95百分位 0.0842 sr⁻¹ |
 
+| 64 | [等価光幕とコントラスト](experiments/vision/64-eye-threshold/note.md) | 一様な光幕でコントラストはどう変わるか | A + B + D + E | 背景5・対象5.2で光幕5なら Weber 比は0.04から0.02 |
+| 65 | [同一LEDと分光BRDF補間](experiments/simulation/65-same-led-interpolation/note.md) | 同一試験の配光・SPDと角度補間、多重反射の打切りを検証できるか | A + C + E | 550 nm 保留誤差0.026063813→0.016273389、20回は24回比−0.321993% |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):

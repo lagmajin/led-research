@@ -42,7 +42,7 @@ def area_strength(profile,wi,scale,cap_degrees=85.):
     return scale*profile(wi)*mu/np.maximum(mu,cap)
 
 class IESFullTypeC:
-    """LM-63 Type C, full 0..360 azimuth and 0..180 polar grid only."""
+    """LM-63 Type C, full 0..360 or quarter-symmetric 0..90 azimuth."""
     def __init__(self,path):
         raw=Path(path).read_text(encoding='utf-8-sig')
         if 'TILT=NONE' not in raw: raise ValueError('only TILT=NONE supported')
@@ -52,11 +52,13 @@ class IESFullTypeC:
         if typ!=1 or nv<2 or nh<2 or len(t)!=13+nv+nh+nv*nh: raise ValueError('unsupported IES Type C dimensions')
         self.vertical=t[13:13+nv];self.horizontal=t[13+nv:13+nv+nh]
         self.values=t[13+nv+nh:].reshape(nh,nv)*factor
-        if not (np.isclose(self.vertical[0],0) and np.isclose(self.vertical[-1],180) and np.isclose(self.horizontal[0],0) and np.isclose(self.horizontal[-1],360) and np.all(np.diff(self.vertical)>0) and np.all(np.diff(self.horizontal)>0) and np.isfinite(self.values).all() and np.all(self.values>=0) and self.values.max()>0): raise ValueError('unsupported IES angular coverage or invalid intensity')
+        if not (np.isclose(self.vertical[0],0) and np.isclose(self.vertical[-1],180) and np.isclose(self.horizontal[0],0) and (np.isclose(self.horizontal[-1],360) or np.isclose(self.horizontal[-1],90)) and np.all(np.diff(self.vertical)>0) and np.all(np.diff(self.horizontal)>0) and np.isfinite(self.values).all() and np.all(self.values>=0) and self.values.max()>0): raise ValueError('unsupported IES angular coverage or invalid intensity')
         self.maximum=self.values.max()
+        self.quarter=np.isclose(self.horizontal[-1],90)
     def shape(self,v):
         g=np.degrees(np.arccos(np.clip(v[:,2],-1,1)))
         c=np.mod(np.degrees(np.arctan2(-v[:,1],-v[:,0])),360)
+        if self.quarter: c=np.minimum(np.mod(c,180),180-np.mod(c,180))
         i=np.clip(np.searchsorted(self.horizontal,c,side='right')-1,0,len(self.horizontal)-2)
         j=np.clip(np.searchsorted(self.vertical,g,side='right')-1,0,len(self.vertical)-2)
         a=(c-self.horizontal[i])/(self.horizontal[i+1]-self.horizontal[i]);b=(g-self.vertical[j])/(self.vertical[j+1]-self.vertical[j])
