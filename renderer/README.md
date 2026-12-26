@@ -10,9 +10,9 @@
 python renderer/render.py --width 384 --height 288 --samples 256 --bounces 6 --light area --light-length 1.2 --light-width 0.15 --material ggx --gloss 0.04 --roughness 0.4 --glare both
 ```
 
-`renderer/output/` に線形画像 `room_linear.npy`、グレアのオン・オフ画像と比較画像、切替画面 `viewer.html` を出力する。`--glare on` または `off` なら指定した画像だけを出す。`--output` で出力先、`--seed` で乱数を変更できる。`--bounces` は 0–12、`--gloss` は 0–1 の範囲。`--material ggx` では `--gloss` は中性鏡面の F₀、`--roughness` は 0.05–1 の知覚的粗さで α=roughness²。従来の近似は `--material phong`。`--light area` は天井にある下向きの一様な Lambert 矩形面で、長さ・幅の単位は m。面の大きさは仮定であり、実在する蛍光管の寸法・配光の実測ではない。
+`renderer/output/` に線形画像 `room_linear.npy`、グレアのオン・オフ画像と比較画像、切替画面 `viewer.html` を出力する。`--glare on` または `off` なら指定した画像だけを出す。`--output` で出力先、`--seed` で乱数を変更できる。`--bounces` は 0–12、`--gloss` は 0–1 の範囲。`--material ggx` では `--gloss` は中性鏡面の F₀、`--roughness` は 0.05–1 の知覚的粗さで α=roughness²。従来の近似は `--material phong`。`--material ward` は Ward 1992 のワニス塗装合板の実測にフィットした無彩色 BRDF 係数を床に使う（ρd=0.33、ρs=0.025、αx=0.04、αy=0.11）。波長色は別の木材試料の測定値を光源下で Y=0.33 に調整して併用する仮定で、同一試料の分光 BRDF ではない。このモードでは gloss と roughness は使わない。`--light area` は天井にある下向きの一様な Lambert 矩形面で、長さ・幅の単位は m。面の大きさは仮定であり、実在する蛍光管の寸法・配光の実測ではない。
 
-`--light point` を指定すると従来の点光源に戻る。`--profile` のみを指定した場合も互換性のため点光源を選ぶ。配光を指定しなければ全方向に一定。対応する角度配置の EULUMDAT を持っている場合は `--light point --profile path/to/fixture.ldt` とする。現在対応するのは 4 象限対称、C 方向 100 点・3.6° 刻み、γ 方向 0–114°・1° 刻み、照明器具 1 個の特定形式だけ。非対応ファイルは拒否する。表の範囲外の γ>114° は 0 と仮定し、強度は最大で正規化する。面光源と配光表の同時指定は、面上の輝度分布を推定できないため未対応。入力の権利と測定条件は利用者が確認する。器具と SPD が別データなら組み合わせは仮想であり、絶対光束や実在する器具を再現したものではない。
+`--light point` を指定すると従来の点光源に戻る。`--profile` のみを指定した場合も互換性のため点光源を選ぶ。配光を指定しなければ全方向に一定。対応する角度配置の EULUMDAT を持っている場合は `--light point --profile path/to/fixture.ldt` とする。現在対応するのは 4 象限対称、C 方向 100 点・3.6° 刻み、γ 方向 0–114°・1° 刻み、照明器具 1 個の特定形式だけ。非対応ファイルは拒否する。表の範囲外の γ>114° は 0 と仮定し、強度は最大で正規化する。`--light area --profile path/to/fixture.ldt` では面上の輝度を一様と仮定し、遠方配光から方向別の輝度を再構成する。85°を超える方向は発散を避けるため余弦の分母を固定し、下向き半球の総光束を既存の相対値 4π に規格化する。これは近接場や器具の実際の輝度分布の測定ではなく、上向き配光も再現しない。入力の権利と測定条件は利用者が確認する。器具と SPD が別データなら組み合わせは仮想であり、絶対光束や実在する器具を再現したものではない。
 
 ## 散乱だけを切り替える
 
@@ -32,3 +32,5 @@ python renderer/view.py --input renderer/output/room_linear.npy --glare both --a
 - サブエージェントが行った独立した [CIE 視覚モデルの研究](../experiments/vision/60-ocular-glare/note.md)は等価光幕輝度を扱う。描画画像には絶対輝度と視角の校正がないため、現時点では表示用フィルタをそのモデルと同一視しない。
 
 `python renderer/check.py` で散乱率 0 の恒等、`python renderer/check_area.py` で光源の積分と部分遮蔽、`python renderer/check_material.py` で GGX の相反性と混合標本の一致を確認する。
+
+追加検証: `python renderer/check_photometry.py`、`python renderer/check_ward.py`。Ward の原著: [Measuring and Modeling Anisotropic Reflection](https://home.cis.rit.edu/~cnspci/references/ward1992.pdf)。

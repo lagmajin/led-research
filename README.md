@@ -123,6 +123,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 61 | [瞳孔回折と画素](experiments/vision/61-glare-extended/note.md) | 理想瞳孔の点像は画素中心 1 点で表せるか | A + E | 555 nm・4 mm の暗環半径 0.581767 分角、仮定 60°/1080 で 0.174530 画素 |
 | 62 | [実測反射率と GGX 光沢](experiments/simulation/62-ggx-material/note.md) | 仮定した GGX と拡散の混合サンプリングは積分に一致するか | A + C + E | 40 万方向の直接積分 0.56717164、独立混合標本 0.56773428 |
 
+| 62 | [明暗順応と分光感度](experiments/vision/62-eye-effect/note.md) | 同じ明所応答で暗所応答も一致するか | A + D + E | 合成 460 nm と 610 nm の暗所応答比 215.31888534 |
+| 63 | [面配光とワニス反射](experiments/simulation/63-profile-ward/note.md) | 面光源の配光と測定にフィットした異方性反射を組み合わせられるか | B + C + E | 合成配光の総量 12.566370614、混合標本は半球積分と一致 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
