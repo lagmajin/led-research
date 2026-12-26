@@ -102,6 +102,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 
 | 50 | [近接輝線と分光分解能](experiments/discharge/50-line-blending/note.md) | 二輝線の分離は器械関数でどう変わるか | A + B + E | 等強度・間隔 0.6 nm なら二極大の臨界 FWHM 0.706446 nm。0.70 nm では谷がピークの 0.999749 倍 |
 
+| 51 | [LED の波長別熱変化](experiments/led/51-spectral-thermal-bands/note.md) | 二温度の波長別変化を灰色・単一温度にまとめられるか | A + E | 仮定例 Tj=100 °C、Tp=66.25 °C: Tp=Tj で Y −5.7971%、灰色補正で Δu′v′ 0.004110。実測未検証 |
+| 51 | [蛍光灯の輝線比](experiments/fluorescent/51-line-ratio-color/note.md) | 放射束一定で輝線配分を変えると色度・光束は変わるか | A + E | 仮定例 1 W 固定で 546 nm 線配分 25→75%: 422.110893→428.468473 lm |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
