@@ -53,7 +53,7 @@ def apply(scene, T, out, panels=False):
     sampling = weights * 0.45
     texture = None
     if isinstance(panels, tuple) and len(panels) == 5:
-        if panels[4]==98:
+        if panels[4] == 98:
             from globe98 import build
         else:
             from globe97 import build
@@ -98,6 +98,15 @@ def apply(scene, T, out, panels=False):
     for key, obj in scene.items():
         if key.startswith(("cup", "plate")):
             obj["bsdf"].update(alpha=0.045, int_ior=1.50)
+        if key.startswith("strip") and key[5:].isdigit():
+            obj["emitter"]["sampling_weight"] = 3.0
+        if key.startswith("pool") and key[4:].isdigit():
+            obj["emitter"]["sampling_weight"] = 1.3
+    finish_assets(scene, out)
+
+
+def finish_assets(scene, out):
+    for key, obj in scene.items():
         if key.startswith(("asset0_", "asset3_")) and obj.get("type") == "shapegroup":
             bsdf = obj["shape"]["bsdf"]
             while "bsdf" in bsdf:
@@ -118,7 +127,3 @@ def apply(scene, T, out, panels=False):
                     ),
                     clearcoat_gloss=0.68,
                 )
-        if key.startswith("strip") and key[5:].isdigit():
-            obj["emitter"]["sampling_weight"] = 3.0
-        if key.startswith("pool") and key[4:].isdigit():
-            obj["emitter"]["sampling_weight"] = 1.3

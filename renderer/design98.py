@@ -149,6 +149,10 @@ def fixtures(scene, T, box, wide=False):
         2.2,
     )
     scene["bartop"]["bsdf"].update(alpha=0.075, int_ior=1.52)
+    finish_labels(scene)
+
+
+def finish_labels(scene):
     # The glTF labels use a paper-like rough finish.
     for key, obj in scene.items():
         if (

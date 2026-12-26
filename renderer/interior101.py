@@ -43,44 +43,45 @@ def shoulder(x, mid):
     )
 
 
-stats = {}
-for name, yaw in scenes.items():
-    p = (
-        out / (name + ".exr")
-        if yaw is not None
-        else root / "output100-final/compare/fold.exr"
-    )
-    if not p.exists() and yaw is not None:
-        urlretrieve(
-            f"https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/{name}_4k.exr", p
+if __name__ == "__main__":
+    stats = {}
+    for name, yaw in scenes.items():
+        p = (
+            out / (name + ".exr")
+            if yaw is not None
+            else root / "output100-final/compare/fold.exr"
         )
-    a = np.array(
-        mi.Bitmap(str(p)).convert(
-            mi.Bitmap.PixelFormat.RGB, mi.Struct.Type.Float32, False
+        if not p.exists() and yaw is not None:
+            urlretrieve(
+                f"https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/{name}_4k.exr", p
+            )
+        a = np.array(
+            mi.Bitmap(str(p)).convert(
+                mi.Bitmap.PixelFormat.RGB, mi.Struct.Type.Float32, False
+            )
         )
+        x = np.maximum(project(a, yaw) if yaw is not None else adapt(a), 0)
+        assert np.isfinite(x).all()
+        x = x / np.median(lum(x))
+        current = show(x * 0.00016)
+        mid = float(np.median(lum(current)))
+        alt = shoulder(x, mid)
+        assert np.allclose(lum(alt), lum(x) / (lum(x) + (1 - mid) / mid), atol=2e-6)
+        row = dict(hash=hashlib.sha256(p.read_bytes()).hexdigest(), yaw=yaw)
+        for mode, z in [("linear", x), ("current", current), ("alt", alt)]:
+            row[mode] = np.percentile(lum(z), [5, 50, 95, 99.9]).tolist()
+            if mode != "linear":
+                im = Image.fromarray(encode(z, 1))
+                im.save(out / f"{name}-{mode}.png")
+                im.resize((580, 326)).save(out / f"{name}-{mode}-sm.png")
+        stats[name] = row
+    (out / "measurements.json").write_text(json.dumps(stats, indent=2))
+    (out / "index.html").write_text(
+        """<!doctype html><meta charset=utf-8><title>101 実写とCG</title>
+    <style>body{text-align:center;background:#161719;color:white;font:16px system-ui}button,a{color:white;background:#34373a;border:0;padding:.7em;margin:4px;font:inherit}button.on{background:#166658}img{display:block;margin:1em auto;max-height:76vh;max-width:100%}</style>
+    <div><button>Warm Bar</button><button>Comfy Café</button><button>Warm Restaurant Night</button><button>CG 店舗</button></div>
+    <button>現行</button><button>輝度基準</button><a id=source>配布元</a>
+    <img id=photo alt="室内の比較"><p>画像クリックで表示変換切替。横画角74°、露出は画面の中央値で正規化。実写はCC0のHDRIから投影。異なる室内の比較。</p>
+    <script>let i=0,j=0;const b=document.querySelectorAll('button');function draw(){let n=['warm_bar','comfy_cafe','warm_restaurant_night','fold'][i];photo.src=n+(j?'-alt.png':'-current.png');source.href=i===3?'../output100-final/compare/index.html':'https://polyhaven.com/a/'+n;b.forEach((v,k)=>v.classList.toggle('on',k===i||k===4+j))}b.forEach((v,k)=>v.onclick=()=>{if(k<4)i=k;else j=k-4;draw()});photo.onclick=()=>{j=1-j;draw()};draw()</script>""",
+        encoding="utf8",
     )
-    x = np.maximum(project(a, yaw) if yaw is not None else adapt(a), 0)
-    assert np.isfinite(x).all()
-    x = x / np.median(lum(x))
-    current = show(x * 0.00016)
-    mid = float(np.median(lum(current)))
-    alt = shoulder(x, mid)
-    assert np.allclose(lum(alt), lum(x) / (lum(x) + (1 - mid) / mid), atol=2e-6)
-    row = dict(hash=hashlib.sha256(p.read_bytes()).hexdigest(), yaw=yaw)
-    for mode, z in [("linear", x), ("current", current), ("alt", alt)]:
-        row[mode] = np.percentile(lum(z), [5, 50, 95, 99.9]).tolist()
-        if mode != "linear":
-            im = Image.fromarray(encode(z, 1))
-            im.save(out / f"{name}-{mode}.png")
-            im.resize((580, 326)).save(out / f"{name}-{mode}-sm.png")
-    stats[name] = row
-(out / "measurements.json").write_text(json.dumps(stats, indent=2))
-(out / "index.html").write_text(
-    """<!doctype html><meta charset=utf-8><title>101 実写とCG</title>
-<style>body{text-align:center;background:#161719;color:white;font:16px system-ui}button,a{color:white;background:#34373a;border:0;padding:.7em;margin:4px;font:inherit}button.on{background:#166658}img{display:block;margin:1em auto;max-height:76vh;max-width:100%}</style>
-<div><button>Warm Bar</button><button>Comfy Café</button><button>Warm Restaurant Night</button><button>CG 店舗</button></div>
-<button>現行</button><button>輝度基準</button><a id=source>配布元</a>
-<img id=photo alt="室内の比較"><p>画像クリックで表示変換切替。横画角74°、露出は画面の中央値で正規化。実写はCC0のHDRIから投影。異なる室内の比較。</p>
-<script>let i=0,j=0;const b=document.querySelectorAll('button');function draw(){let n=['warm_bar','comfy_cafe','warm_restaurant_night','fold'][i];photo.src=n+(j?'-alt.png':'-current.png');source.href=i===3?'../output100-final/compare/index.html':'https://polyhaven.com/a/'+n;b.forEach((v,k)=>v.classList.toggle('on',k===i||k===4+j))}b.forEach((v,k)=>v.onclick=()=>{if(k<4)i=k;else j=k-4;draw()});photo.onclick=()=>{j=1-j;draw()};draw()</script>""",
-    encoding="utf8",
-)

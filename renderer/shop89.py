@@ -95,6 +95,10 @@ def build(scene, out, T, box, material, glass=False, filled=False):
         ],
         [(x, 2.63, 0.12, 0, 1) for x in (-3.13, -2.17, -1.23, -0.25)],
     ]
+    add_assets(scene, out, T, groups, glass, filled)
+
+
+def add_assets(scene, out, T, groups, glass=True, filled=True):
     for index, positions in enumerate(groups):
         model = trimesh.load_scene(ROOT / ASSETS[index] / "scene.gltf")
         offset = model.bounds.mean(0)
