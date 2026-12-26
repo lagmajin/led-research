@@ -146,6 +146,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 72 | [実測照度とBRDF初期化](experiments/simulation/72-measured-illuminance/note.md) | 同条件に近い照度比較と法線方向の揺れを調べる | A + C + D + E | 5測定帯を仮定付き比較し、未初期化を隔離修正 |
 | 73 | [実測配光と49点照度](experiments/simulation/73-cie171-49/note.md) | 実測配光で49点を再現しBRDF法線残差を説明できるか | A + C + E | 49点全て測定帯内、中点RMSE 8.689603 lx、法線残差は遮蔽域と一致 |
 | 74 | [蛍光灯とネオンの分光比較](experiments/simulation/74-lamp-comparison/note.md) | 実測由来の両スペクトルで多重反射の色は変わるか | A + C + D + E | 代用配光のFHDで直接項を除く割合51.470578%・53.761598%、同一試料配光は未確認 |
+| 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
+| 75 | [管の等価光幕](experiments/vision/75-eye-effect/note.md) | 長い光源を中心点で置けるか | A + B + E | 仮定例で中心点の誤差は向きにより+20.423777%・−73.051295% |
+| 75 | [白熱体の時間平均](experiments/incandescent/75-thermal/note.md) | 平均温度の黒体は平均スペクトルに一致するか | A + D + E | 3000±300 Kの仮想例で平均Yは定温比+13.749171403% |
 | 74 | [ネオン輝線の区間保存](experiments/neon/74-neon/note.md) | 区間放射束の保存で反射後の色も保存できるか | A + D + E | 仮想の狭い吸収で1 nm近似の反射後Yは+178.452624% |
 | 74 | [一定輝度の色変動](experiments/vision/74-eye-effect/note.md) | Y一定なら色度変動を省けるか | A + B + D + E | 仮想応答の1 Hzで色度xの振幅幅0.199610122、Y変調ゼロ |
 | 72 | [瞳孔と焦点ずれ](experiments/vision/72-eye-effect/note.md) | 瞳径と焦点ずれは点像をどう変えるか | A + C + E | 理想瞳0.25 Dで80%半径は3 mm 83.760913、8 mm 176.299022 arcsec |

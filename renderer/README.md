@@ -176,3 +176,7 @@ Task 70 窓の可視方向透過を分光透過と分離可能と仮定し、D65
 ## 実測配光の49点照度
 
 CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価する。元LDT・検証用ワークブックはライセンス不明のため同梱せず、取得元を固定する。再現と近似条件は [office_cie171_49_README.md](office_cie171_49_README.md)、法線BRDFの遮蔽域は [office_brdf_residual_README.md](office_brdf_residual_README.md)。
+
+## 円筒管の蛍光灯とネオン
+
+仮定のランバート円筒によるFHD比較と独立標本の検証は [office_tube_README.md](office_tube_README.md)。同一管の角度配光は未取得。
