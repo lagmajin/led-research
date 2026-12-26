@@ -2,13 +2,18 @@
 
 from view92 import root, show, mi, np, json, Image, encode
 from model95 import modes
+import sys
 
-p = root / "output95-compare"
+version = 96 if "--96" in sys.argv else 95
+passes = 3 if version == 96 else 2
+seed = 160001 if version == 96 else 150001
+
+p = root / f"output{version}-compare"
 p.mkdir(exist_ok=True)
 r = {}
 for k in modes:
-    d = root / ("output95-" + k)
-    x = np.mean([np.load(d / f"pass-{150001 + i}.npy") for i in range(2)], 0)
+    d = root / (f"output{version}-" + k)
+    x = np.mean([np.load(d / f"pass-{seed + i}.npy") for i in range(passes)], 0)
     assert x.shape == (1080, 1920, 3) and np.isfinite(x).all()
     if k == "full":
         ref = x
@@ -24,7 +29,19 @@ for k in modes:
     save("-error", abs(show(x) - show(ref)) * 100)
     mi.Bitmap(x).write(str(p / (k + ".exr")))
     read = lambda name: json.loads((d / (name + ".json")).read_text())
-    v = read("bake95")
+    v = read(f"bake{version}")
+    if version == 96:
+        from model96 import reference
+
+        with np.load(d / "field96.npz") as f:
+            areas, y, lab = f["areas"], f["y"], f["labels"]
+            r0 = reference(f["u"], f["q"])
+            v["fluxPercent"] = float((areas @ y / (areas @ r0) - 1) * 100)
+            v["fieldRMSE"] = float(np.sqrt(np.average((y - r0) ** 2, weights=areas)))
+            grouped = np.bincount(lab, areas * y) / np.bincount(lab, areas)
+            v["groupedRMSE"] = float(
+                np.sqrt(np.average((grouped[lab] - r0) ** 2, weights=areas))
+            )
     v.update(read("memory95"))
     v["times"] = read("profile")["render_s"]
     v["linear"] = float(np.sqrt(np.mean((x - ref) ** 2, dtype=float)))
@@ -54,3 +71,17 @@ set(0)
 </script></html>""",
     encoding="utf8",
 )
+
+if version == 96:
+    page = p / "index.html"
+    q = r["full"]["config"]
+    assert all(v["config"] == q for v in r.values())
+    info = f"{'楕円' if q[0] else '矩形'}板 {q[1]:g}枚　{q[2]:g} × {q[3]:g} mm　乳白層 {q[7]:g} mm　S = {q[8]:g} /mm　K = {q[9]:g} /mm"
+
+    page.write_text(
+        page.read_text(encoding="utf8")
+        .replace("95　", "96　")
+        .replace("32 spp", "48 spp")
+        .replace('<button data-m="full">', f'<p>{info}</p><button data-m="full">'),
+        encoding="utf8",
+    )

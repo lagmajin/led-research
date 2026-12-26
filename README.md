@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 96 | [多次元の発光板と乳白層](experiments/simulation/96-volume/note.md) | 形状と散乱が変わるとどの近似が有利か | B + C + E | 未学習128条件でニューラルの表面RMS 0.000336。大規模GPU評価はLUT最速 |
+| 96 | [複数灯の順応](experiments/vision/96-adaptation/note.md) | 補正位相を共用できるか | A + D + E | 仮想順応輝度の分散は灯間の相関にも依存 |
 | 95 | [乳白球と内部発光板](experiments/simulation/95-globe/note.md) | 4方式でGPU時間と誤差はどう変わるか | A + C + E | 固定器具の大規模評価はLUT優位、4位相平均の最大差1.83e−6 |
 | 95 | [内部発光板の見分け](experiments/vision/95-globe/note.md) | 球の投影径と明暗差の関係は | A + D + E | 仮想ぼけで2枚の明暗差は縮小 |
 | 94 | [初回交点と光源抽選](experiments/simulation/94-spatial/note.md) | 空間別に学習すると得か | C + D + E | RGBノイズは64 sppで1.04%減、36秒枠で4.60%増。別途2枚の内部発光板を比較 |

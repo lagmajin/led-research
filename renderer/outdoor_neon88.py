@@ -20,7 +20,15 @@ p.add_argument('--spatial94',choices=['train','bench','render'])
 p.add_argument('--panels94',action='store_true')
 p.add_argument('--globe95',choices=['prepare','full','lut','neural','corrected'])
 p.add_argument('--phase95',type=int,choices=range(4))
+p.add_argument('--globe96',choices=['full','lut','neural','corrected'])
+p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width height depth z spacing thickness S K (mm units)')
 a=p.parse_args()
+if a.globe96 and a.globe95:p.error('choose one globe model')
+if a.fixture96 and not a.globe96:p.error('--fixture96 requires --globe96')
+if a.globe96:
+ from model96 import shop,validate
+ q96=validate(a.fixture96 if a.fixture96 else shop)
+ a.globe95=a.globe96
 if a.globe95:
  a.panels94=True
  if a.phase95 is None:a.phase95=int(np.random.default_rng().integers(4)) if a.globe95=="corrected" else 0
@@ -154,7 +162,7 @@ if a.bottles:
  scene['sensor']['fov']=40.
 if a.opal:
  from opal92 import apply
- apply(scene,T,a.output,panels=(a.globe95,a.phase95,a.output) if a.globe95 else a.panels94)
+ apply(scene,T,a.output,panels=(a.globe96,a.phase95,a.output,q96) if a.globe96 else (a.globe95,a.phase95,a.output) if a.globe95 else a.panels94)
 if a.lens:
  # 36 mm sensor width, focal length derived from the horizontal field of view.
  radius=.036/(2*np.tan(np.radians(scene['sensor']['fov'])/2))/(2*2.8)

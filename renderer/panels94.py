@@ -29,10 +29,15 @@ def split(rings, old, center, model=None):
     u /= np.linalg.norm(u, axis=1)[:, None]
     power = sum(a[0].area * w for a, w in zip(rings, old))
     if model:
-        from model95 import project
+        if len(model) == 4:
+            from model96 import project
 
-        mode, phase, out = model
-        result = project(u, g.area_faces, power, mode, phase, out)
+            result = project(u, g.area_faces, *model)
+        else:
+            from model95 import project
+
+            mode, phase, out = model
+            result = project(u, g.area_faces, power, mode, phase, out)
         if result is None:
             raise SystemExit(0)
         label, y, scale, ref = result
