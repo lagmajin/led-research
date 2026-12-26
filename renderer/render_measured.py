@@ -22,7 +22,7 @@ parser.add_argument('--light',choices=['area','point'],default=None);parser.add_
 parser.add_argument('--exposure',type=float,default=8.);parser.add_argument('--output',type=Path,default=root.parent/'renderer'/'output')
 args=parser.parse_args()
 if args.light is None: args.light = 'point' if args.profile else 'area'
-if min(args.width,args.height,args.samples)<1 or args.seed<0 or not 0<=args.bounces<=96 or not 0<=args.gloss<=1 or not np.isfinite(args.exposure) or args.exposure<=0: parser.error('画像寸法・標本数・露出は正、反射回数は 0–96、光沢は 0–1 にしてください')
+if min(args.width,args.height,args.samples)<1 or args.seed<0 or not 0<=args.bounces<=160 or not 0<=args.gloss<=1 or not np.isfinite(args.exposure) or args.exposure<=0: parser.error('画像寸法・標本数・露出は正、反射回数は 0–160、光沢は 0–1 にしてください')
 if not np.isfinite(args.light_length) or not np.isfinite(args.light_width) or args.light_length<=0 or args.light_width<=0 or args.light_length>5.8 or args.light_width>5.8: parser.error('発光面の長さ・幅は 0 より大きく 5.8 以下にしてください')
 if not .05<=args.roughness<=1: parser.error('粗さは 0.05–1 にしてください')
 here=args.output;here.mkdir(parents=True,exist_ok=True)

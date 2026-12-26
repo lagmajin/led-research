@@ -90,3 +90,37 @@ python renderer/check_gpu_tail.py --run
 ```
 
 `--save-tail` は指定深さの後の XYZ 寄与を別保存する。小さい差を float32 の総画像同士の引き算で求めると丸めが支配的な場合がある。画素ごと・標本数の検証を再現するには実験ノートに記した複数 seed が必要。
+
+## 160回・FHD と露出比較
+
+最大160回まで指定できる。`--tail-after 96 --save-tail` は97回目以降のみを別の `tail_xyz.npy` に保存し、小さな寄与が総画像の float32 引き算で消える問題を避ける。
+
+```sh
+python renderer/render_gpu.py --width 1920 --height 1080 --samples 8192 --bounces 160 --seed 650 --roulette-start 12 --output renderer/output-fhd160-8192-seed650
+python renderer/view.py --input renderer/output-fhd160-8192-seed650/room_linear.npy --exposure 4 --glare both --output renderer/output-fhd160-8192-exp4
+python renderer/fetch_isfh_comparison.py
+python renderer/fetch_isfh_history.py
+python renderer/check_broadband_hypotheses.py
+python renderer/check_all_materials_consistency.py
+python renderer/check_isfh_history.py
+python renderer/check_convergence_160.py --run
+```
+
+線形画像は共通で、露出だけを変えれば光路を再計算せずにハイライトを確認できる。現行の分光・広帯域表には条件付きで整合しない行があり、公式の波長範囲・版や処理は未確認。元表が誤りと断定せず、材質の実物一致も保証しない。反射と画素の有限標本比較、測定条件は[実験68](../experiments/simulation/68-material-cause-fhd160/note.md)に記載する。
+
+## 材料表の検証と表示上の白飛び
+
+実験68では、全域 AM1.5G と域外反射が非負という条件の下で、同じ試料の分光表の寄与が広帯域表を超える行を確認した。公開履歴では分光ファイルだけが改版されているが、旧ファイルの実体と公式の積分範囲は未確認。結果は条件付きであり、元データの誤りと断定しない。
+
+```sh
+python renderer/fetch_isfh_comparison.py
+python renderer/fetch_isfh_history.py
+python renderer/check_broadband_hypotheses.py
+python renderer/check_all_materials_consistency.py
+python renderer/check_isfh_history.py
+python renderer/render_gpu.py --width 1920 --height 1080 --samples 8192 --bounces 160 --seed 650 --roulette-start 12 --output renderer/output-fhd160-8192-seed650
+python renderer/exposure_compare.py --input renderer/output-fhd160-8192-seed650/room_linear.npy --output renderer/output-fhd160-exposure
+python renderer/check_display_clipping.py
+```
+
+露出比較の viewer は、同一の線形 RGB から露出4と8の画像を作る。これは光路を再計算せず、物理光量・材質の校正にもならない。実測表の条件付き診断とFHDの画素・標本収束は[実験68](../experiments/simulation/68-material-cause-fhd160/note.md)。

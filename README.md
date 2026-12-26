@@ -138,6 +138,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 66 | [網膜像の移動と時間積分](experiments/vision/66-eye-effect/note.md) | 仮定した時間窓を少数時刻で評価してよいか | A + B + C + D + E | 矩形窓の反例で解析値0に対し4中点は−1 |
 | 67 | [同一試料広角・96回反射とFHD収束](experiments/simulation/67-same-sample-fhd96/note.md) | 同一試料の角度外挿と48回以降・FHD標本を検証できるか | A + B + C + D + E | 96回基準で48回の画面平均差0.000666%、材料表の整合性は未解決 |
 
+| 67 | [標準観測者とメタメリズム](experiments/vision/67-eye-effect/note.md) | 2°で同じXYZの2光源は10°でも一致するか | A + C + D | 合成光源は2°で一致、10°のu′v′距離0.030027793 |
+| 68 | [材料表の差・160回反射とFHD](experiments/simulation/68-material-cause-fhd160/note.md) | 表の差の条件と96回以降・標本収束・表示クリップを調べる | A + B + C + D + E | 条件付き下限に75行、96–160回はFHD平均0.00000001479509994322%、露出で上限超過が変化 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
