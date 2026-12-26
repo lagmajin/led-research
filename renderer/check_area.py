@@ -4,6 +4,10 @@ import area
 rng=np.random.default_rng(61);length=1.2;width=.15;center=np.array([0.,0.,3.99]);a=area.radiance(length,width)
 flux=np.pi*length*width*a
 assert np.isclose(flux,4*np.pi)
+origins=np.array([[0.,0.,0.],[2.,0.,0.],[0.,0.,4.1]])
+directions=np.array([[0.,0.,1.],[0.,0.,1.],[0.,0.,-1.]])
+distances=area.intersection(origins,directions,center,length,width)
+assert np.isfinite(distances[0]) and np.isinf(distances[1:]).all()
 # Direct illuminance at (0,0,0) by independent quadrature and MC area samples.
 x=np.linspace(-length/2,length/2,801);y=np.linspace(-width/2,width/2,201);xx,yy=np.meshgrid(x,y);h=center[2]
 f=4*h*h/(xx*xx+yy*yy+h*h)**2

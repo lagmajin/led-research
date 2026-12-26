@@ -16,7 +16,7 @@
 矩形の点 q に対し受点 p の寄与は `L f(p) V cosθ_p cosθ_q / r² dA`。一様面積 PDF は `1/A` なので、積分の Monte Carlo 近似はサンプル平均に `A` を掛ければ不偏（仮定した形状と BRDF の下）。有限の面上で可視性 V が部分的に 0 なら、同じ受点でも一部の光路だけ遮られ、半影になる。
 
 ## 数値検証
-`python experiments/simulation/61-area-emitter/check.py`。相対単位で、発光面の検証には 200,000 サンプル、固定 seed 61 を使う。
+`python experiments/simulation/61-area-emitter/check.py`。相対単位で、発光面の検証には 200,000 サンプル、固定 seed 61 を使う。部分遮蔽の数値例は球の中心を床上 1.15 m、半径 0.65 m とした独立条件であり、完成画像の床に接する球とは位置が異なる。
 
 | 項目 | 出力値 |
 |---|---:|

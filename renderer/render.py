@@ -40,7 +40,7 @@ else:
  def ies(v):
   gamma=np.degrees(np.arccos(np.clip(v[:,2],-1,1)));phi=np.mod(np.degrees(np.arctan2(-v[:,1],-v[:,0])),180);phi=np.minimum(phi,180-phi);f=phi/3.6;i=np.minimum(f.astype(int),24);a=f-i;g=np.minimum(gamma,114);j=np.minimum(g.astype(int),113);t=g-j
   val=(1-a)*((1-t)*cd[i,j]+t*cd[i,j+1])+a*((1-t)*cd[i+1,j]+t*cd[i+1,j+1]);return np.where(gamma<=114,val/np.max(cd),0)
-W,H=args.width,args.height;S=args.samples;K=args.bounces;rng=np.random.default_rng(args.seed);L=np.array([0.,0.,3.99 if args.light=="area" else 3.85]);C=np.array([0.,0.,1.15]);R=.65
+W,H=args.width,args.height;S=args.samples;K=args.bounces;rng=np.random.default_rng(args.seed);L=np.array([0.,0.,3.99 if args.light=="area" else 3.85]);C=np.array([0.,0.,.65]);R=.65
 norms=np.array([[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]],float)
 def sphere(p,d):
  oc=p-C;b=np.sum(oc*d,axis=1);h=b*b-np.sum(oc*oc,axis=1)+R*R;t=-b-np.sqrt(np.maximum(h,0));return np.where((h>=0)&(t>1e-5),t,np.inf)

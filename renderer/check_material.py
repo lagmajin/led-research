@@ -11,4 +11,22 @@ assert abs(estimate-reference)<5*np.sqrt(referr**2+err**2)
 assert 0<reference<1 and np.all(np.isfinite(vals))
 print(f'ggx_reciprocity_max={reciprocity:.9f}')
 print(f'hemisphere_uniform={reference:.8f} stderr={referr:.8f} mixture={estimate:.8f} stderr={err:.8f}')
+# Energy plausibility for a bright diffuse substrate at three views; this is
+# a finite set of checks, not a proof over all roughness/reflectance values.
+for degree in [0,45,75,85]:
+    view=np.tile([np.sin(np.radians(degree)),0.,np.cos(np.radians(degree))],(N,1))
+    k,sp,_=material.evaluate(n,view,wi,.04,.4)
+    e=(.9*k/np.pi+sp)*wi[:,2]*2*np.pi
+    energy=e.mean();se=e.std(ddof=1)/np.sqrt(N)
+    assert energy+5*se<1
+    print(f'view_deg={degree} bright_substrate_energy={energy:.8f} stderr={se:.8f}')
+# Failed earlier approximation: one half-vector Fresnel factor for diffuse.
+view=np.tile([np.sin(np.radians(85)),0.,np.cos(np.radians(85))],(N,1))
+h=wi+view;h/=np.linalg.norm(h,axis=1)[:,None];oh=np.maximum(np.sum(view*h,axis=1),0)
+fhalf=.04+.96*(1-oh)**5
+_,sp,_=material.evaluate(n,view,wi,.04,.4)
+legacy=(.9*(1-fhalf)/np.pi+sp)*wi[:,2]*2*np.pi
+oldmean=legacy.mean();oldse=legacy.std(ddof=1)/np.sqrt(N)
+print(f'legacy_85deg_energy={oldmean:.8f} stderr={oldse:.8f}')
+assert oldmean-5*oldse>1
 print('assert: passed')

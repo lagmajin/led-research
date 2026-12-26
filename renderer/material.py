@@ -19,7 +19,9 @@ def evaluate(n, wo, wi, f0, roughness):
     valid=(ni>0)&(no>0)&(oh>0)&(norm>1e-12)
     spec=np.where(valid,fresnel*D*g1(ni)*g1(no)/np.maximum(4*ni*no,1e-30),0.)
     pdf=np.where(valid,D*nh/np.maximum(4*oh,1e-30),0.)
-    return np.where(valid,1-fresnel,0.),spec,pdf
+    fi=f0+(1-f0)*(1-ni)**5
+    fo=f0+(1-f0)*(1-no)**5
+    return np.where(valid,(1-fi)*(1-fo),0.),spec,pdf
 
 
 def sample_directions(n,wo,u,v,roughness):

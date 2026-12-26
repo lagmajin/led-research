@@ -27,7 +27,7 @@ python renderer/view.py --input renderer/output/room_linear.npy --glare both --a
 ## 物理と限界
 
 - 壁・床には [TU Berlin の反射率](../experiments/simulation/58-measured-surfaces/DATA-LICENSE.md)、色変換には [CIE 1931 2° 表](../experiments/simulation/57-cie-multibounce/CIE-DATA-LICENSE.md)、光源には[蛍光灯 SPD](../experiments/fluorescent/52-measured-temperature-spd/DATA-LICENSE.md)を使用。波長刻みは光源の約 0.42–0.48 nm の不等間隔。
-- 球は WC9 と同じ仮想拡散材。床は単一散乱の GGX、Smith の遮蔽、Schlick Fresnel と測定した分光反射率を組み合わせる近似。床の測定値は拡散単体の反射率でも角度分解 BRDF でもなく、光沢 F₀ と粗さは仮定である。複数入射角のエネルギー保存と実測への一致は未検証。
+- 球は床に接しており、WC9 と同じ仮想拡散材。床は単一散乱の GGX、Smith の遮蔽、入射・出射にそれぞれ作用する Schlick Fresnel と測定した分光反射率を組み合わせる近似。床の測定値は拡散単体の反射率でも角度分解 BRDF でもなく、光沢 F₀ と粗さは仮定である。一部の視線角では半球積分を検査済みだが、全パラメータでのエネルギー保存と実測への一致は未検証。
 - 前壁はカメラには表示せず、光輸送では存在する。面光源は一様な下向き Lambert 放射で器具の構造を省略。等方点光源と同じ相対総放射量に規格化し、面積が変われば輝度も変わる。直接照明を面でサンプルし、次の経路が発光面へ当たった場合は二重加算しない。有限の間接反射・標本数、sRGB 外のクリップ、画面外の光を省く誤差がある。
 - サブエージェントが行った独立した [CIE 視覚モデルの研究](../experiments/vision/60-ocular-glare/note.md)は等価光幕輝度を扱う。描画画像には絶対輝度と視角の校正がないため、現時点では表示用フィルタをそのモデルと同一視しない。
 

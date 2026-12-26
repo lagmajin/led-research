@@ -121,7 +121,7 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 
 | 61 | [有限の発光面と半影](experiments/simulation/61-area-emitter/note.md) | 有限の面で光源本体と部分遮蔽をどう描くか | A + C + E | 仮定面で総量 12.566370614、20 万標本の部分可視率 0.605525 |
 | 61 | [瞳孔回折と画素](experiments/vision/61-glare-extended/note.md) | 理想瞳孔の点像は画素中心 1 点で表せるか | A + E | 555 nm・4 mm の暗環半径 0.581767 分角、仮定 60°/1080 で 0.174530 画素 |
-| 62 | [実測反射率と GGX 光沢](experiments/simulation/62-ggx-material/note.md) | 仮定した GGX と拡散の混合サンプリングは積分に一致するか | A + C + E | 40 万方向の直接積分 0.61667740、独立混合標本 0.61722960 |
+| 62 | [実測反射率と GGX 光沢](experiments/simulation/62-ggx-material/note.md) | 仮定した GGX と拡散の混合サンプリングは積分に一致するか | A + C + E | 40 万方向の直接積分 0.56717164、独立混合標本 0.56773428 |
 
 ## 旧方針の実験 (アーカイブ)
 
