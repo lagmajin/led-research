@@ -16,4 +16,8 @@ for k in [0,2,4,6,8,12,16,20,24]:
 cxyz=np.cumsum(arr.mean(axis=(2,3)),axis=1)
 for k in (8,12,16,20,24):
  xyz=cxyz[:,k,:].mean(axis=0);xy=xyz[:2]/xyz.sum();print(f'depth={k:2d} mean_x={xy[0]:.9f} mean_y={xy[1]:.9f}')
+per_pixel=np.cumsum(arr.mean(axis=0),axis=0);ref=per_pixel[24,:,:,1];mask=ref>0.001
+for k in (12,16,20):
+ ratio=(ref[mask]-per_pixel[k,:,:,1][mask])/ref[mask]
+ print(f'pixel_depth={k} count={len(ratio)} median_percent={100*np.median(ratio):.9f} p95_percent={100*np.quantile(ratio,.95):.9f} max_percent={100*np.max(ratio):.9f}')
 print('assert: passed')
