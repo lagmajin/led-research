@@ -91,6 +91,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 43 | [放電の衝突消光](experiments/discharge/43-discharge-lifetime/note.md) | 圧力に伴う非放射失活は放射分岐比をどれだけ変えるか | B + E | 仮定例で 0.5 bar の放射分岐比 0.508717、消光を無視すると光子率 96.57% 過大 |
 | 44 | [LED 同一個体の二温度検証](experiments/led/44-matched-junction-test/note.md) | 接合温度を揃えた DC とパルスの実測放射束差を二温度モデルで説明できるか | D + B + E | 同一 LED の実測差 +4.1/+4.2%。モデルは +4.1% に適合できるが、蛍光体温度差は単独で特定できない |
 
+| 45 | [輝線の有限波長窓](experiments/neon/45-line-pressure/note.md) | 圧力で広がる輝線をデルタ線にすると窓内光量はどうずれるか | A + E | 仮定した半値半幅 0.1 nm・窓半幅 0.2 nm ではローレンツ窓内割合 0.70483276、デルタ線は 41.878% 過大 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
