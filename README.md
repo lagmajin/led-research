@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 85 | [実測パネルと複合照明の収束](experiments/simulation/85-panel-convergence/note.md) | 同一器具の近接照度と有限面を比較できるか | A + C + E | 別器具の測定24点に対し仮定の有限面と点を比較し、複合光を独立seedで収束検査 |
+| 85 | [発光円盤の仮想散乱](experiments/vision/85-eye-light/note.md) | 視線上の広がりある光を点で置けるか | A + C + D + E | 有限の仮想核では中心応答を点近似が過大評価する反例 |
 | 84 | [近接場と実写測光・複合照明](experiments/simulation/84-nearfield-mixed/note.md) | 遠方配光から近接照度と実写の照度を検証できるか | A + C + D + E | 同じ遠方配光でも面内分布で近接照度が変化、別室HDR・照度計の実測ペアを検証 |
 | 84 | [画素の立体角と眼前照度](experiments/vision/84-adaptation/note.md) | 広視野画素を等立体角に扱えるか | A + C + D + E | 緯度経度の重みを落とすと均一輝度例で眼前照度を約19%過小評価 |
 | 83 | [実測LED配光と既存オフィス](experiments/simulation/83-measured-office/note.md) | 同じ光束でも配光は照度を変えるか | A + C + E | 同一LEDのIESとSPDを家具付き室内へ適用し、机上49点を等光束Lambertと比較 |
