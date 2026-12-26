@@ -98,6 +98,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 47 | [蛍光体の再吸収](experiments/fluorescent/47-phosphor-reabsorption/note.md) | 再吸収と失活を省くと光子脱出率はどうずれるか | A + E | 仮定 r=0.6・再放射効率 0.8 の脱出率 0.769231、省略誤差 +30.000% |
 | 48 | [公開された LED の色度と光束](experiments/led/48-published-color-check/note.md) | 温度別の分光モデルと同一 LED の実測色・光束は合うか | A + E | 340 K の実測 90.1 lm 対著者モデル 89.5 lm、Δu′v′ 0.003257。蛍光体温度は未確認 |
 
+| 49 | [炎の有限光学深さ](experiments/combustion/49-flame-optical-depth/note.md) | 波長依存の吸収を薄い炎・灰色で近似すると輝度と色はどうずれるか | B + E | 仮定 τ550=1 で薄近似の Y は 1.545549 倍、同 Y の灰色体との xy 距離 0.009105 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
