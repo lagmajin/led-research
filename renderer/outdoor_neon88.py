@@ -10,7 +10,14 @@ p.add_argument('--bar',action='store_true')
 p.add_argument('--cycles',type=float,default=1.)
 for flag in ('artisan','straight','bright-ends','bottles'):
  p.add_argument('--'+flag,action='store_true')
+p.add_argument('--batch',type=int,default=0)
+p.add_argument('--bench',action='store_true')
+p.add_argument('--lens',action='store_true')
+p.add_argument('--opal', action='store_true')
 a=p.parse_args()
+if a.batch and (a.batch<0 or a.spp%a.batch):p.error('batch must divide spp')
+
+if a.opal:a.artisan=True
 if a.artisan:
  if a.cycles!=1.:p.error('--cycles is for the separate moving-striation experiment')
  a.bar=True
@@ -133,8 +140,19 @@ if a.counter:
 if a.bottles:
  scene['sensor']['to_world']=T.look_at(origin=[-2.22,2.48,1.43],target=[-2.99,3.49,1.292],up=[0,0,1])
  scene['sensor']['fov']=40.
+if a.opal:
+ from opal92 import apply
+ apply(scene,T,a.output)
+if a.lens:
+ # 36 mm sensor width, focal length derived from the horizontal field of view.
+ radius=.036/(2*np.tan(np.radians(scene['sensor']['fov'])/2))/(2*2.8)
+ scene['sensor'].update(type='thinlens',aperture_radius=float(radius),focus_distance=1.8)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
+from batch92 import render,benchmark
+if a.bench:
+ benchmark(mi,s,a)
+ sys.exit(0)
 for i in range(a.passes):
- start=time.perf_counter();img=np.asarray(mi.render(s,seed=a.seed+i,spp=a.spp));times.append(time.perf_counter()-start);assert np.isfinite(img).all();np.save(a.output/f'pass-{a.seed+i}.npy',img);print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
+ start=time.perf_counter();img=render(mi,s,a,i);times.append(time.perf_counter()-start);assert np.isfinite(img).all();np.save(a.output/f'pass-{a.seed+i}.npy',img);print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
  if a.passes==1:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
-(a.output/'profile.json').write_text(json.dumps({'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
+(a.output/'profile.json').write_text(json.dumps({'batch':a.batch,'lens':a.lens,'opal':a.opal,'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')

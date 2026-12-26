@@ -178,6 +178,8 @@ def furniture(g, out, prefix, color):
         base_color=color,
         roughness=dict(type="bitmap", raw=True, filename=str(path.resolve())),
     )
+    metal = out / (prefix + "-metal.png")
+    mat.metallicRoughnessTexture.getchannel("B").save(metal)
     if mat.normalTexture is not None:
         path = out / (prefix + "-normal.png")
         mat.normalTexture.convert("RGB").save(path)
