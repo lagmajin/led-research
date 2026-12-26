@@ -144,6 +144,10 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 70 | [実測配光と窓の昼光](experiments/simulation/70-photometry-daylight/note.md) | 実測配光と窓の透過・光沢を含む室内を描けるか | A + C + E | 面光源に配光を適用、窓と光沢は近似しFHDの標本差を検査 |
 | 71 | [方向依存窓透過と実測BRDF](experiments/simulation/71-directional-window-brdf/note.md) | 窓透過・直射・BRDFと実写・照度の条件は揃うか | A + C + D + E | 窓の計算角度表と別試料BRDFを適用、実写・照度の定量比較は未成立 |
 | 72 | [実測照度とBRDF初期化](experiments/simulation/72-measured-illuminance/note.md) | 同条件に近い照度比較と法線方向の揺れを調べる | A + C + D + E | 5測定帯を仮定付き比較し、未初期化を隔離修正 |
+| 73 | [実測配光と49点照度](experiments/simulation/73-cie171-49/note.md) | 実測配光で49点を再現しBRDF法線残差を説明できるか | A + C + E | 49点全て測定帯内、中点RMSE 8.689603 lx、法線残差は遮蔽域と一致 |
+| 72 | [瞳孔と焦点ずれ](experiments/vision/72-eye-effect/note.md) | 瞳径と焦点ずれは点像をどう変えるか | A + C + E | 理想瞳0.25 Dで80%半径は3 mm 83.760913、8 mm 176.299022 arcsec |
+| 73 | [蛍光体の光子と光束](experiments/fluorescent/73-fluorescent-study/note.md) | 光子配分と発光エネルギー・光束はどう違うか | A + E | 仮定の青寄り・暖色寄りで放射0.442104・0.383404 W、光束95.124767・161.047927 lm |
+| 73 | [ネオンの不均一励起](experiments/neon/73-neon-study/note.md) | 励起条件の平均で線比を再現できるか | D + E | 仮の2領域で640/585 nm線比は一様平均比−49.578% |
 | 71 | [中心周辺と空間周波数](experiments/vision/71-eye-effect/note.md) | 一様光幕は中心周辺応答と正規化にどう作用するか | A + B + D + E | 仮定した一様光幕は線形応答で消えるが正規化振幅を変える |
 | 70 | [両眼の信号と共有雑音](experiments/vision/70-eye-effect/note.md) | 両眼の感度は常に√2倍になるか | A + B + C + D + E | 相関0.5の理想例で感度比1.154700538 |
 | 69 | [光子数のゆらぎと背景・光幕](experiments/vision/69-eye-effect/note.md) | 光幕は平均差を変えずに計数SNRを変えるか | A + C + D + E | 理想計数モデルでは B=400、S=40 で V=0→400 のSNRは1.380131→0.987730 |

@@ -172,3 +172,7 @@ Task 70 窓の可視方向透過を分光透過と分離可能と仮定し、D65
 ## 実測照度比較とBRDF初期化の修正
 
 実測に基づく別の照度試験室の測定帯との近似比較、RGL 測定点での直接光レンダリング、Mitsuba 3.10 の BRDF プラグインの隔離修正と再描画は [office_validation72.md](office_validation72.md)。実写・天空・照度が同じ条件で揃う再現用データは未確認。
+
+## 実測配光の49点照度
+
+CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価する。元LDT・検証用ワークブックはライセンス不明のため同梱せず、取得元を固定する。再現と近似条件は [office_cie171_49_README.md](office_cie171_49_README.md)、法線BRDFの遮蔽域は [office_brdf_residual_README.md](office_brdf_residual_README.md)。

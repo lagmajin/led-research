@@ -29,3 +29,9 @@
 ## 6. 小規模での現実的な検査: CIE 171 4.1
 
 [公開された Radiance の検証資料](https://content.gitbook.com/content/fKJnzF2TwHA3APPbiCpF/blobs/bxotm0zgXgVtLVOBOx7w/CIE171_Testing.pdf) は、実測に基づく照度許容範囲、部屋の寸法、測定点の配置を報告する。ただし画像・同時の天空を備えた校正室ではなく、光源配光などの条件が再現できなければ実測と**厳密一致するモデル**にはならない。公開値の出典と基準を明示し、条件が不足した場合は仮定つきの照度検査として報告する。
+
+## 7. Laval PanDORA: 実写HDR・SfM、照度と天空は条件不足
+
+[Laval PanDORA HDR Dataset](https://lvsn.github.io/pandora/dataset/index.html) は14の実室、195枚のHDRパノラマ、カメラ設定とSfM再構成を公開する。配布条件は公式ページから直接取得し出典を示すこと、再配布禁止。公開説明では同時刻の独立した室内照度、絶対校正済み天空、実寸法・材質・器具の実測配光が同一シーンに揃うことを確認できない。HDRとSfMは有望だが、要求の照度・天空と形状の独立検証データとしては未確認。
+
+[関連する Laval Photometric Indoor HDR](https://lvsn.github.io/beyondthepixel/) は測光校正済みパノラマと一部サンプルを公開し、平面照度の推定にも使う。しかしそれだけで天空の同時計測、室の実測材質とランプ配光が揃うとはいえない。上記 PanDORA と別のデータとして扱う。
