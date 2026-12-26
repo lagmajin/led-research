@@ -79,6 +79,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 33 | [LED 配光曲線](experiments/led/33-led-beam-distribution/note.md) | cosine-power ビームの光束・FWHM・製品クラスの遠方照度 | A + B/E | Φ=2πI0/(m+1)・FWHM θ=acos(2^-1/m) を GL/二分法で検証 (3.4e-15)。同じ 806 lm でも等方電球 64.1 cd に対し m=1/4/8 は 4/10/18 倍の軸上光度、ビーム 120/65.5/47.0° (遠方 E=I/d² は B/E) |
 | 34 | [MC GI 統合レンダラ](experiments/simulation/34-gi-render/note.md) | 26 の直接光レンダラに 30/32 の GI を入れると黒い影はバウンスで持ち上がるか | E + A/C | 128²・N=64 MC 天井バウンスで影中心 0→25.8、影外 10.5→37.8、GI 平均 21.1 lux。左 GI なし/右 GI あり PNG。球のバウンス遮蔽で影はわずかに暗く残り、ノイズは 1/√N (32) |
 
+| 38 | [LED PWM と接合温度](experiments/led/38-led-pwm-thermal/note.md) | 平均発熱で接合温度の時間変動を省けるか | A + E | 一次熱回路の周期平均は 6 K、0.5/100/1000 Hz のリップルは 19.9504/0.4199/0.0420 K。発光色は未検証 |
+| 02 | [発光円柱の自己吸収](experiments/neon/02-neon-optical-depth/note.md) | 円柱の弦長を無視した一様輝度の誤差は | B + E | 中心光学深さ 1 で中心輝度の一様化は横積分を 18.920% 過大評価 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):
