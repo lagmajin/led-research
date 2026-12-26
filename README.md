@@ -149,6 +149,10 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 86 | [HDR紙面と照度測定](experiments/simulation/86-hdr-paper/note.md) | 測定照度を入力した紙面描画は複数視点の実写輝度と合うか | A + B + C + D + E | 教室の紙面34点のHDRと照度計を照合、全室再現ではない |
+| 86 | [画角外の光と仮想散乱](experiments/vision/86-eye-response/note.md) | 光源を切り出してから散乱を適用できるか | A + B + C + D + E | 画角外の光源が画角内へ散乱する反例、人眼実測ではない |
+| 86 | [一灯の経年と照度](experiments/led/86-aging-variation/note.md) | 全光束倍率と直線補間で経年時の一点照度を予測できるか | B + D + E | 一器具の球測光とスポット時系列で比較、個体差分布は未検証 |
+| 86 | [屋外ネオンサイン試作](renderer/outdoor_neon86_README.md) | 公開相対SPDと仮定の管で屋外の反射を描けるか | C + E | 別シーンでFHD描画、器具・路面・絶対光束は仮定 |
 | 85 | [実測パネルと複合照明の収束](experiments/simulation/85-panel-convergence/note.md) | 同一器具の近接照度と有限面を比較できるか | A + C + E | 別器具の測定24点に対し仮定の有限面と点を比較し、複合光を独立seedで収束検査 |
 | 85 | [発光円盤の仮想散乱](experiments/vision/85-eye-light/note.md) | 視線上の広がりある光を点で置けるか | A + C + D + E | 有限の仮想核では中心応答を点近似が過大評価する反例 |
 | 84 | [近接場と実写測光・複合照明](experiments/simulation/84-nearfield-mixed/note.md) | 遠方配光から近接照度と実写の照度を検証できるか | A + C + D + E | 同じ遠方配光でも面内分布で近接照度が変化、別室HDR・照度計の実測ペアを検証 |
