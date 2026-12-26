@@ -2,6 +2,13 @@ import cupy as cp
 import json, numpy as np
 from model96 import GPU, root, modes, reference, validation, shop, sphere
 
+import sys
+
+version = 97 if "--97" in sys.argv else 96
+if version == 97:
+    from gpu97 import GPU
+
+    modes = (*modes, "fp32", "corrected32")
 configs, points = validation()
 r = np.array([reference(points, q) for q in configs])
 fine = np.array([reference(points, q, 18) for q in configs])
@@ -44,7 +51,10 @@ for name in modes:
     )
     print(name, results[name], flush=True)
 rng = np.random.default_rng(196)
-for n, reps, q in [(11016, 50, shop[None]), (1048576, 5, configs)]:
+for n, reps, q in [
+    (33024 if version == 97 else 11016, 50, shop[None]),
+    (1048576, 5, configs),
+]:
     x = cp.asarray(
         sphere(n) if len(q) == 1 else np.tile(sphere(n // len(q)), (len(q), 1)),
         dtype="f",
@@ -67,4 +77,6 @@ for n, reps, q in [(11016, 50, shop[None]), (1048576, 5, configs)]:
             results[name][str(n)].append(cp.cuda.get_elapsed_time(t0, t1) / reps)
     for name in modes:
         print(n, name, np.percentile(results[name][str(n)], [25, 50, 75]))
-(root / "output96-full" / "gpu.json").write_text(json.dumps(results, indent=2))
+(
+    root / ("output97-vfull" if version == 97 else "output96-full") / "gpu.json"
+).write_text(json.dumps(results, indent=2))

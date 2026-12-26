@@ -4,15 +4,15 @@ from view92 import root, show, mi, np, json, Image, encode
 from model95 import modes
 import sys
 
-version = 96 if "--96" in sys.argv else 95
-passes = 3 if version == 96 else 2
-seed = 160001 if version == 96 else 150001
+version = 97 if "--97" in sys.argv else 96 if "--96" in sys.argv else 95
+passes = 3 if version >= 96 else 2
+seed = 170001 if version == 97 else 160001 if version == 96 else 150001
 
 p = root / f"output{version}-compare"
 p.mkdir(exist_ok=True)
 r = {}
 for k in modes:
-    d = root / (f"output{version}-" + k)
+    d = root / (f"output{version}-" + ("v" if version == 97 else "") + k)
     x = np.mean([np.load(d / f"pass-{seed + i}.npy") for i in range(passes)], 0)
     assert x.shape == (1080, 1920, 3) and np.isfinite(x).all()
     if k == "full":
@@ -72,7 +72,7 @@ set(0)
     encoding="utf8",
 )
 
-if version == 96:
+if version >= 96:
     page = p / "index.html"
     q = r["full"]["config"]
     assert all(v["config"] == q for v in r.values())
@@ -80,7 +80,7 @@ if version == 96:
 
     page.write_text(
         page.read_text(encoding="utf8")
-        .replace("95　", "96　")
+        .replace("95　", f"{version}　")
         .replace("32 spp", "48 spp")
         .replace('<button data-m="full">', f'<p>{info}</p><button data-m="full">'),
         encoding="utf8",

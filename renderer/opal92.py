@@ -18,9 +18,11 @@ def apply(scene, T, out, panels=False):
     assert np.isclose(weights.mean(), 1)
     # Merge equal bands across fixtures, so the number of emitters is independent of fixture count.
     rings = [[] for _ in weights]
+    centers = []
     for i in range(6):
         bulb = scene.pop(f"bulb{i}")
         center = np.array(bulb["center"])
+        centers.append(center)
         if i == 0:
             first_center = center.copy()
         scene[f"socket{i}"] = dict(
@@ -49,7 +51,14 @@ def apply(scene, T, out, panels=False):
             g.apply_translation(center)
             rings[k].append(g)
     sampling = weights * 0.45
-    if panels:
+    texture = None
+    if isinstance(panels, tuple) and len(panels) == 5:
+        from globe97 import build
+
+        rings, weights, sampling, texture = build(
+            rings, centers, bulb["emitter"]["radiance"], panels[:4]
+        )
+    elif panels:
         from panels94 import split
 
         rings, weights, sampling = split(
@@ -70,7 +79,9 @@ def apply(scene, T, out, panels=False):
             ),
             emitter=dict(
                 type="area",
-                radiance=dict(base, values=", ".join(map(str, spec * weights[k]))),
+                radiance=texture
+                if texture is not None
+                else dict(base, values=", ".join(map(str, spec * weights[k]))),
                 sampling_weight=float(sampling[k]),
             ),
         )
