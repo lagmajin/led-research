@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "uncached",
+    "run": 0,
+    "preprocess": 2.683831000002101,
+    "wall": 3.8402328999945894,
+    "hit": false
+  },
+  {
+    "mode": "cached",
+    "run": 0,
+    "preprocess": 1.0502447999897413,
+    "wall": 1.7604666000115685,
+    "hit": true
+  },
+  {
+    "mode": "uncached",
+    "run": 1,
+    "preprocess": 2.326829900033772,
+    "wall": 3.0992889999761246,
+    "hit": false
+  },
+  {
+    "mode": "cached",
+    "run": 1,
+    "preprocess": 0.957674799952656,
+    "wall": 1.6490035000024363,
+    "hit": true
+  },
+  {
+    "mode": "uncached",
+    "run": 2,
+    "preprocess": 2.2942000000039116,
+    "wall": 3.0893896999768913,
+    "hit": false
+  },
+  {
+    "mode": "cached",
+    "run": 2,
+    "preprocess": 0.975826199981384,
+    "wall": 1.7756447000429034,
+    "hit": true
+  },
+  {
+    "mode": "uncached",
+    "run": 3,
+    "preprocess": 2.618919900036417,
+    "wall": 3.493023099959828,
+    "hit": false
+  },
+  {
+    "mode": "cached",
+    "run": 3,
+    "preprocess": 1.035481799975969,
+    "wall": 1.8255893000168726,
+    "hit": true
+  }
+]

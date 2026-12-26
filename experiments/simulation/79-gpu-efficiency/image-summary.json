@@ -1,0 +1,9 @@
+{
+  "desk_half_rmse_over_mean": 0.220777956,
+  "filter_roi_raw": 0.220729309,
+  "filter_roi_filtered": 0.200572313,
+  "filter_roi_mean_change_pct": 0.278842853,
+  "sum_vs_direct_mean_pct": 0.002003485,
+  "sum_vs_direct_roi_rmse_over_mean": 0.079816738,
+  "protected_bright_max_rgb_difference": 0.0
+}

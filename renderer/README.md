@@ -192,3 +192,7 @@ CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価す�
 ## 蛍光灯と卓上灯の複合照明
 
 光源別HDR、線形合成、独立同時描画、ノイズ比較とCC0家具の導入は [office_mixed_README.md](office_mixed_README.md)。
+
+## CPUキャッシュと標本化
+
+複合照明のCPU準備とGPUノイズ、CC0椅子は [office_optimized79_README.md](office_optimized79_README.md) を参照。
