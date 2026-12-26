@@ -4,15 +4,15 @@ from view92 import root, show, mi, np, json, Image, encode
 from model95 import modes
 import sys
 
-version = 97 if "--97" in sys.argv else 96 if "--96" in sys.argv else 95
+version = 98 if "--98" in sys.argv else 97 if "--97" in sys.argv else 96 if "--96" in sys.argv else 95
 passes = 3 if version >= 96 else 2
-seed = 170001 if version == 97 else 160001 if version == 96 else 150001
+seed = 180001 if version==98 else 170001 if version == 97 else 160001 if version == 96 else 150001
 
 p = root / f"output{version}-compare"
 p.mkdir(exist_ok=True)
 r = {}
 for k in modes:
-    d = root / (f"output{version}-" + ("v" if version == 97 else "") + k)
+    d = root / (f"output{version}-" + ("r" if version==98 else "v" if version==97 else "") + k)
     x = np.mean([np.load(d / f"pass-{seed + i}.npy") for i in range(passes)], 0)
     assert x.shape == (1080, 1920, 3) and np.isfinite(x).all()
     if k == "full":
@@ -25,6 +25,9 @@ for k in modes:
             im.resize((800, 450)).save(p / (k + "-small.png"))
 
     save("", show(x))
+    if version==98:
+        import cv2
+        save("-smooth",cv2.bilateralFilter(show(x),5,.08,1.2))
     save("-detail", x[:190, 709:949] * 5.5)
     save("-error", abs(show(x) - show(ref)) * 100)
     mi.Bitmap(x).write(str(p / (k + ".exr")))
@@ -76,7 +79,9 @@ if version >= 96:
     page = p / "index.html"
     q = r["full"]["config"]
     assert all(v["config"] == q for v in r.values())
-    info = f"{'楕円' if q[0] else '矩形'}板 {q[1]:g}枚　{q[2]:g} × {q[3]:g} mm　乳白層 {q[7]:g} mm　S = {q[8]:g} /mm　K = {q[9]:g} /mm"
+    if version==98:
+        info="楕円板 3枚　17 × 39 mm　乳白層 2.6 mm　3D散乱　380–780 nm（21帯域）"
+    else:info = f" {'楕円' if q[0] else '矩形'}板 {q[1]:g}枚　{q[2]:g} × {q[3]:g} mm　乳白層 {q[7]:g} mm　S = {q[8]:g} /mm　K = {q[9]:g} /mm"
 
     page.write_text(
         page.read_text(encoding="utf8")
@@ -85,3 +90,6 @@ if version >= 96:
         .replace('<button data-m="full">', f'<p>{info}</p><button data-m="full">'),
         encoding="utf8",
     )
+
+if version==98:
+    page.write_text(page.read_text(encoding="utf8").replace("店内全景</option>",'店内全景（未処理）</option><option value="-smooth">全景（表示用ノイズ低減）</option>').replace("ノイズ除去なし。","数値比較とEXRは未処理。"),encoding="utf8")

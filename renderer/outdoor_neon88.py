@@ -23,7 +23,14 @@ p.add_argument('--phase95',type=int,choices=range(4))
 p.add_argument('--globe96',choices=['full','lut','neural','corrected'])
 p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width height depth z spacing thickness S K (mm units)')
 p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
+p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
+p.add_argument('--mix98',action='store_true')
+p.add_argument('--design98',action='store_true')
 a=p.parse_args()
+if (a.mix98 or a.design98) and not a.globe98:p.error('requires --globe98')
+if a.globe98:
+ if a.globe97 or a.fixture96:p.error('98 uses the calibrated spectral preset')
+ a.globe97=a.globe98
 if a.globe97:
  if a.globe96:p.error('choose one globe version')
  a.globe96=a.globe97
@@ -164,19 +171,29 @@ if a.counter:
 if a.bottles:
  scene['sensor']['to_world']=T.look_at(origin=[-2.22,2.48,1.43],target=[-2.99,3.49,1.292],up=[0,0,1])
  scene['sensor']['fov']=40.
+if a.design98:
+ from design98 import fixtures
+ fixtures(scene,T,box)
 if a.opal:
  from opal92 import apply
  panels=a.panels94
- if a.globe97:panels=(a.globe97,a.phase95,a.output,q96,97)
+ if a.globe97:panels=(a.globe97,a.phase95,a.output,q96,98 if a.globe98 else 97)
  elif a.globe96:panels=(a.globe96,a.phase95,a.output,q96)
  elif a.globe95:panels=(a.globe95,a.phase95,a.output)
  apply(scene,T,a.output,panels=panels)
+ if a.globe98:
+  from placement98 import apply as arrange98
+  arrange98(scene,T)
 if a.lens:
  # 36 mm sensor width, focal length derived from the horizontal field of view.
  radius=.036/(2*np.tan(np.radians(scene['sensor']['fov'])/2))/(2*2.8)
  scene['sensor'].update(type='thinlens',aperture_radius=float(radius),focus_distance=1.8)
 if (a.guide93 or a.cached93 or a.spatial94) and (not a.opal or not a.counter or a.bottles or a.no_neon or a.lens):
  p.error('light selection requires --opal --counter with the default camera and lights')
+if a.mix98:
+ from lightmix98 import run
+ run(mi,scene,a)
+ sys.exit(0)
 if a.spatial94:
  from spatial94 import run
  run(mi,scene,a)

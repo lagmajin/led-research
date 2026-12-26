@@ -53,7 +53,10 @@ def apply(scene, T, out, panels=False):
     sampling = weights * 0.45
     texture = None
     if isinstance(panels, tuple) and len(panels) == 5:
-        from globe97 import build
+        if panels[4]==98:
+            from globe98 import build
+        else:
+            from globe97 import build
 
         rings, weights, sampling, texture = build(
             rings, centers, bulb["emitter"]["radiance"], panels[:4]
@@ -115,7 +118,7 @@ def apply(scene, T, out, panels=False):
                     ),
                     clearcoat_gloss=0.68,
                 )
-        if key.startswith("strip"):
+        if key.startswith("strip") and key[5:].isdigit():
             obj["emitter"]["sampling_weight"] = 3.0
-        if key.startswith("pool"):
+        if key.startswith("pool") and key[4:].isdigit():
             obj["emitter"]["sampling_weight"] = 1.3
