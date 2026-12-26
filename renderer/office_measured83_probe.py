@@ -18,7 +18,20 @@ def direct(scene,points,mode,grid=64):
   total+=area*np.mean(np.where((mu>0)&~blocked,radiance*mu*mu/(dist*dist),0.),axis=1)
  return total
 
-def run(scene,out,samples,seed,depth,mode,grid):
+def desk_direct(scene,points,samples,seed,cie_integral):
+ emitters=[e for e in scene.emitters() if not hasattr(e,'prepare')]
+ if len(emitters)!=1:raise RuntimeError('expected one standard desk area emitter')
+ emitter=emitters[0]; values=[]
+ for j,p in enumerate(points):
+  rng=np.random.default_rng(seed+10000+j);sample=rng.random((samples,2),dtype=np.float32);wl=rng.random(samples,dtype=np.float32)
+  it=dr.zeros(mi.Interaction3f,samples);it.p=mi.Point3f(*p.tolist());it.wavelengths,weight=mi.sample_rgb_spectrum(mi.sample_shifted(mi.Float(wl)))
+  ds,L=emitter.sample_direction(it,mi.Point2f(mi.Float(sample[:,0]),mi.Float(sample[:,1])),True)
+  ray=mi.Ray3f();ray.o=it.p;ray.d=ds.d;ray.maxt=dr.maximum(ds.dist-1e-4,0.);blocked=scene.ray_test(ray)
+  value=dr.select(~blocked,L*dr.maximum(ds.d.z,0.),0.);xyz=mi.spectrum_to_xyz(value*weight,it.wavelengths)
+  v=683*cie_integral*np.asarray(xyz[1],dtype=np.float64);values.append((float(v.mean()),float(v.std(ddof=1)/np.sqrt(samples))))
+ return np.asarray(values)
+
+def run(scene,out,samples,seed,depth,mode,grid,lights):
  # Plane points are just above the replacement desktop (z=18.965 m).
  # Geometry/occlusion is identical to the camera image; all sensors are points.
  points=np.array([(x,y,18.97) for y in np.linspace(20.99,21.24,7) for x in np.linspace(3.65,4.40,7)])
@@ -39,7 +52,10 @@ def run(scene,out,samples,seed,depth,mode,grid):
   value=value-emission
   xyz=mi.spectrum_to_xyz(value*inv_pdf,ray.wavelengths);lx=np.pi*683*cie_integral*np.asarray(xyz[1],dtype=np.float64).reshape(len(pts),samples)
   assert np.isfinite(lx).all();results.extend([(float(v.mean()),float(v.std(ddof=1)/np.sqrt(samples))) for v in lx]);print('probe row',row+1,'/',7,flush=True)
- results=np.asarray(results); d=direct(scene,points,mode,grid); results[:,0]+=d
+ results=np.asarray(results); d=direct(scene,points,mode,grid) if lights in ('ceiling','both') else np.zeros(len(points))
+ if lights in ('desk','both'):
+  desk=desk_direct(scene,points,samples,seed,cie_integral);d+=desk[:,0];results[:,1]=np.hypot(results[:,1],desk[:,1])
+ results[:,0]+=d
  with (out/'illuminance.csv').open('w',encoding='utf8',newline='') as f:
-  c=csv.writer(f);c.writerow(['x_m','y_m','z_m','illuminance_lx','indirect_stderr_lx','direct_lx']);c.writerows([(*p,*v,di) for p,v,di in zip(points,results,d)])
+  c=csv.writer(f);c.writerow(['x_m','y_m','z_m','illuminance_lx','stochastic_stderr_lx','direct_lx']);c.writerows([(*p,*v,di) for p,v,di in zip(points,results,d)])
  z=np.asarray(results);info={'points':49,'direct_grid':grid,'samples_per_point':samples,'seed':seed,'depth':depth,'cie_y_integral_nm':cie_integral,'mean_lx':float(z[:,0].mean()),'min_lx':float(z[:,0].min()),'max_lx':float(z[:,0].max()),'max_stderr_lx':float(z[:,1].max()),'elapsed_s':time.perf_counter()-start};(out/'illuminance_summary.json').write_text(json.dumps(info,indent=2),encoding='utf8');print('probe',info,flush=True)
