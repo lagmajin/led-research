@@ -4,7 +4,7 @@ import numpy as np
 import trimesh
 
 
-def apply(scene, T, out):
+def apply(scene, T, out, panels=False):
     # Equal-area belts on the sphere. Positive z faces the socket.
     edges = np.linspace(-1, 1, 17)
     R = 0.103
@@ -21,6 +21,8 @@ def apply(scene, T, out):
     for i in range(6):
         bulb = scene.pop(f"bulb{i}")
         center = np.array(bulb["center"])
+        if i == 0:
+            first_center = center.copy()
         scene[f"socket{i}"] = dict(
             type="cylinder",
             p0=center + [0, 0, 0.094],
@@ -46,6 +48,11 @@ def apply(scene, T, out):
             g.vertex_normals = g.vertices / R
             g.apply_translation(center)
             rings[k].append(g)
+    sampling = weights * 0.45
+    if panels:
+        from panels94 import split
+
+        rings, weights, sampling = split(rings, weights, first_center)
     base = bulb["emitter"]["radiance"]
     spec = np.fromstring(base["values"], sep=",")
     for k, parts in enumerate(rings):
@@ -62,7 +69,7 @@ def apply(scene, T, out):
             emitter=dict(
                 type="area",
                 radiance=dict(base, values=", ".join(map(str, spec * weights[k]))),
-                sampling_weight=float(weights[k] * 0.45),
+                sampling_weight=float(sampling[k]),
             ),
         )
     for i in range(4):

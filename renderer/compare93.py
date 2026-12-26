@@ -6,7 +6,20 @@ from pathlib import Path
 
 p = Path(sys.argv[1])
 run = json.loads((p / "run.json").read_text())
-rows = np.asarray(run["rows"])
+source = p
+mode = sys.argv[2] if len(sys.argv) > 2 else "raw"
+assert mode in ("raw", "spp", "time")
+if mode != "raw":
+    p = source / mode
+    p.mkdir(exist_ok=True)
+    rows = np.asarray(
+        [
+            [k, 16 if mode == "spp" else n, t[3] if mode == "spp" else t[n // 4]]
+            for k, n, t in run["rows"]
+        ]
+    )
+else:
+    rows = np.asarray(run["rows"])
 assert len(rows) == 8
 
 
@@ -32,7 +45,7 @@ def rms(x):
 result = {}
 for k, name in enumerate(("baseline", "neural")):
     ids = np.flatnonzero(rows[:, 0] == k)
-    films = [np.load(p / f"raw{i}.npy") for i in ids]
+    films = [np.load(source / f"{mode}{i}.npy") for i in ids]
     frames = np.stack([rgb(f) for f in films])
     full = rgb(sum(films))
     assert full.shape == (1080, 1920, 3) and np.isfinite(full).all()
@@ -92,6 +105,8 @@ for k, name in enumerate(("baseline", "neural")):
     d["maxSigmaY"] = float(sigmaY.max())
     d["p99SigmaY"] = float(np.percentile(sigmaY, 99))
     d["displayPerPass"] = [rms(show(im) - show(ref)) for im in frames]
+    if mode != "raw":
+        d["budget"] = duration if mode == "spp" else 4 * run["deadline"]
     result[name] = d
     print(name, d)
 (p / "metrics.json").write_text(json.dumps(result, indent=2))
@@ -107,3 +122,13 @@ for k, name in enumerate(("baseline", "neural")):
 <script>function mode(s){document.querySelector('#top').src='baseline'+s+'.png';document.querySelector('#bottom').src='neural'+s+'.png'}</script></html>""",
     encoding="utf8",
 )
+
+if mode != "raw":
+    page = p / "index.html"
+    page.write_text(
+        page.read_text(encoding="utf8")
+        .replace("93 店舗", f"94 {mode} 店舗")
+        .replace("従来", "固定比率")
+        .replace("学習済み", "空間別"),
+        encoding="utf8",
+    )

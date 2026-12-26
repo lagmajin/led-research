@@ -16,7 +16,12 @@ p.add_argument('--lens',action='store_true')
 p.add_argument('--opal', action='store_true')
 p.add_argument('--guide93',action='store_true',help='Train and compare the counter proposal')
 p.add_argument('--cached93',action='store_true',help='Use the fitted counter light distribution')
+p.add_argument('--spatial94',choices=['train','bench','render'])
+p.add_argument('--panels94',action='store_true')
 a=p.parse_args()
+if a.panels94:
+ if a.spatial94 or a.guide93:p.error('keep light selection comparisons on original fixture')
+ a.opal=True
 if a.batch and (a.batch<0 or a.spp%a.batch):p.error('batch must divide spp')
 
 if a.opal:a.artisan=True
@@ -144,13 +149,17 @@ if a.bottles:
  scene['sensor']['fov']=40.
 if a.opal:
  from opal92 import apply
- apply(scene,T,a.output)
+ apply(scene,T,a.output,panels=a.panels94)
 if a.lens:
  # 36 mm sensor width, focal length derived from the horizontal field of view.
  radius=.036/(2*np.tan(np.radians(scene['sensor']['fov'])/2))/(2*2.8)
  scene['sensor'].update(type='thinlens',aperture_radius=float(radius),focus_distance=1.8)
-if (a.guide93 or a.cached93) and (not a.opal or not a.counter or a.bottles or a.no_neon or a.lens):
- p.error('93 requires --opal --counter with the default camera and lights')
+if (a.guide93 or a.cached93 or a.spatial94) and (not a.opal or not a.counter or a.bottles or a.no_neon or a.lens):
+ p.error('light selection requires --opal --counter with the default camera and lights')
+if a.spatial94:
+ from spatial94 import run
+ run(mi,scene,a)
+ sys.exit(0)
 if a.guide93:
  from guide93 import run
  run(mi,scene,a)
