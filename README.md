@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 93 | [店舗の光源選択](experiments/simulation/93-light-selection/note.md) | 同時間で分光描画のノイズを減らせるか | C + D + E | 52秒枠でRGBノイズ18.05%減。同一spp換算6.11%減 |
+| 93 | [順応と突出ノイズ](experiments/vision/93-noise/note.md) | 同じ分散で応答は一致するか | A + D + E | 仮想順応では突出型と対称型で差 |
 | 92 | [偏心球と光源選択](experiments/simulation/92-opal/note.md) | 発光面と抽選を分離できるか | A + B + C + D + E | 16帯でRMS 0.0355。学習抽選は灯番号逆転で分散悪化。[描画・実測](renderer/92.md) |
 | 92 | [視覚と空間相関](experiments/vision/92-vision/note.md) | 画素RMSだけで選べるか | A + B + C + D + E | 仮想視覚で順位逆転 |
 | 92 | [経年照度の重み](experiments/led/92-aging/note.md) | 過去の重みは有効か | A + B + D + E | 相対RMS改善でも中央値は悪化 |

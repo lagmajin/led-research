@@ -14,6 +14,8 @@ p.add_argument('--batch',type=int,default=0)
 p.add_argument('--bench',action='store_true')
 p.add_argument('--lens',action='store_true')
 p.add_argument('--opal', action='store_true')
+p.add_argument('--guide93',action='store_true',help='Train and compare the counter proposal')
+p.add_argument('--cached93',action='store_true',help='Use the fitted counter light distribution')
 a=p.parse_args()
 if a.batch and (a.batch<0 or a.spp%a.batch):p.error('batch must divide spp')
 
@@ -147,7 +149,16 @@ if a.lens:
  # 36 mm sensor width, focal length derived from the horizontal field of view.
  radius=.036/(2*np.tan(np.radians(scene['sensor']['fov'])/2))/(2*2.8)
  scene['sensor'].update(type='thinlens',aperture_radius=float(radius),focus_distance=1.8)
+if (a.guide93 or a.cached93) and (not a.opal or not a.counter or a.bottles or a.no_neon or a.lens):
+ p.error('93 requires --opal --counter with the default camera and lights')
+if a.guide93:
+ from guide93 import run
+ run(mi,scene,a)
+ sys.exit(0)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
+if a.cached93:
+ from guide93 import cached
+ cached(mi,s,a.output)
 from batch92 import render,benchmark
 if a.bench:
  benchmark(mi,s,a)
