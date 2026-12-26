@@ -188,3 +188,7 @@ CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価す�
 ## 管の輪郭とCC0ソファー
 
 モニター座標・UVとソファーを調整し、ガウシアンの画素フィルターで比較する。再現手順と限界は [office_quality_README.md](office_quality_README.md)。
+
+## 蛍光灯と卓上灯の複合照明
+
+光源別HDR、線形合成、独立同時描画、ノイズ比較とCC0家具の導入は [office_mixed_README.md](office_mixed_README.md)。
