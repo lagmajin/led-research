@@ -180,3 +180,7 @@ CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価す�
 ## 円筒管の蛍光灯とネオン
 
 仮定のランバート円筒によるFHD比較と独立標本の検証は [office_tube_README.md](office_tube_README.md)。同一管の角度配光は未取得。
+
+## 管端・発光むらとHDR
+
+端部と発光むらを仮定した分光描画、線形EXRとSDR表示比較は [office_tube_ends_README.md](office_tube_ends_README.md)。実測の軸方向分布とは区別する。

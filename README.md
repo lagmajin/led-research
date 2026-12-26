@@ -147,6 +147,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 73 | [実測配光と49点照度](experiments/simulation/73-cie171-49/note.md) | 実測配光で49点を再現しBRDF法線残差を説明できるか | A + C + E | 49点全て測定帯内、中点RMSE 8.689603 lx、法線残差は遮蔽域と一致 |
 | 74 | [蛍光灯とネオンの分光比較](experiments/simulation/74-lamp-comparison/note.md) | 実測由来の両スペクトルで多重反射の色は変わるか | A + C + D + E | 代用配光のFHDで直接項を除く割合51.470578%・53.761598%、同一試料配光は未確認 |
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
+| 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
+| 76 | [管のむらと等価光幕](experiments/vision/76-eye-effect/note.md) | 眼面照度を揃えた管の端を暗くすると光幕は変わるか | A + B + D + E | 仮想管の方向により+7.118246135%・−43.570862868% |
+| 76 | [LEDの位置別スペクトル](experiments/led/76-led/note.md) | 素子別SPDの平均化は近接点の色を保存するか | A + D + E | 仮定例の片素子直下0.2 mでΔu′v′ 0.085267121 |
 | 75 | [管の等価光幕](experiments/vision/75-eye-effect/note.md) | 長い光源を中心点で置けるか | A + B + E | 仮定例で中心点の誤差は向きにより+20.423777%・−73.051295% |
 | 75 | [白熱体の時間平均](experiments/incandescent/75-thermal/note.md) | 平均温度の黒体は平均スペクトルに一致するか | A + D + E | 3000±300 Kの仮想例で平均Yは定温比+13.749171403% |
 | 74 | [ネオン輝線の区間保存](experiments/neon/74-neon/note.md) | 区間放射束の保存で反射後の色も保存できるか | A + D + E | 仮想の狭い吸収で1 nm近似の反射後Yは+178.452624% |
