@@ -149,6 +149,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 87 | [ネオンと濡れ路面の反射](experiments/simulation/87-wet-reflection/note.md) | 路面に映るネオンと角度別反射をどう扱うか | A + C + D + E | CC0材質・夜景と仮定の水たまりをFHD描画、点灯消灯と標本誤差を比較 |
+| 87 | [個体別の汚れと経年](experiments/led/87-population-aging/note.md) | 複数器具の洗浄前後を共通倍率で推定できるか | B + D + E | 別群の器具に共通倍率を適用すると誤差、経年と個体差は交絡 |
+| 87 | [波長依存の仮想散乱](experiments/vision/87-eye-response/note.md) | 色変換後の散乱で分光散乱を再現できるか | A + C + D + E | 変換前同色でも波長依存散乱後は周辺色が異なる反例 |
 | 86 | [HDR紙面と照度測定](experiments/simulation/86-hdr-paper/note.md) | 測定照度を入力した紙面描画は複数視点の実写輝度と合うか | A + B + C + D + E | 教室の紙面34点のHDRと照度計を照合、全室再現ではない |
 | 86 | [画角外の光と仮想散乱](experiments/vision/86-eye-response/note.md) | 光源を切り出してから散乱を適用できるか | A + B + C + D + E | 画角外の光源が画角内へ散乱する反例、人眼実測ではない |
 | 86 | [一灯の経年と照度](experiments/led/86-aging-variation/note.md) | 全光束倍率と直線補間で経年時の一点照度を予測できるか | B + D + E | 一器具の球測光とスポット時系列で比較、個体差分布は未検証 |
