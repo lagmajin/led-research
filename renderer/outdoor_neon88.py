@@ -4,7 +4,7 @@ import sys,tempfile,time,json,argparse
 sys.path.insert(0,tempfile.gettempdir()+'/mitsuba-rgltest')
 import numpy as np, trimesh,mitsuba as mi
 from eye import write_png,encode
-p=argparse.ArgumentParser();p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--spp',type=int,default=512);p.add_argument('--passes',type=int,default=1);p.add_argument('--seed',type=int,default=8601);p.add_argument('--output',type=Path,required=True);p.add_argument('--no-puddles',action='store_true');p.add_argument('--no-neon',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--spp',type=int,default=512);p.add_argument('--passes',type=int,default=1);p.add_argument('--seed',type=int,default=8601);p.add_argument('--output',type=Path,required=True);p.add_argument('--no-puddles',action='store_true');p.add_argument('--no-neon',action='store_true');p.add_argument('--cafe',action='store_true');a=p.parse_args()
 if min(a.width,a.height,a.spp,a.passes)<1:p.error('invalid settings')
 a.output.mkdir(parents=True,exist_ok=False);mi.set_variant('cuda_ad_spectral');T=mi.ScalarTransform4f
 # The polyline font and physical dimensions are authored; no measured sign geometry.
@@ -101,8 +101,11 @@ scene['neon']={'type':'ply','filename':str((a.output/'neon.ply').resolve()),'bsd
 if not a.no_neon:scene['neon']['emitter']={'type':'area','radiance':spec}
 # Faint cool night fill, art-directed and not a measured sky.
 scene['nightfill']={'type':'envmap','filename':str((texdir/'cobblestone_street_night_2k.hdr').resolve()),'scale':0.000034,'to_world':T.rotate([0,0,1],90)}
+if a.cafe:
+ from shop89 import build
+ build(scene,a.output,T,box,material)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
 for i in range(a.passes):
  start=time.perf_counter();img=np.asarray(mi.render(s,seed=a.seed+i,spp=a.spp));times.append(time.perf_counter()-start);assert np.isfinite(img).all();np.save(a.output/f'pass-{a.seed+i}.npy',img);print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
  if a.passes==1:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
-(a.output/'profile.json').write_text(json.dumps({'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
+(a.output/'profile.json').write_text(json.dumps({'cafe':a.cafe,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')

@@ -149,6 +149,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 89 | [窓と店内の視差](experiments/simulation/89-window-parallax/note.md) | 発光板で視差を再現できるか | A + B + D + E | 正対時の奥行き5 mで横移動0.5 mなら21.12 px差。CC0家具で店舗を立体化 |
+| 89 | [順応の時定数](experiments/vision/89-shop-adaptation/note.md) | 明暗の収束率だけ合わせればよいか | A + B + D + E | 仮想順応の周期定常値に差が残る |
+| 89 | [車線別の経年照度](experiments/led/89-aging-distribution/note.md) | 経年照度を単一倍率で表せるか | A + D + E | DOE南行きで最適倍率でも最大14.16%の誤差 |
 | 88 | [ネオン管の埋没](experiments/simulation/88-tube-clearance/note.md) | 管中心が外なら十分か | A + D + E | 理想側面の埋没率を検算し、波のある水面と店舗をFHD描画 |
 | 88 | [二灯の汚れと照度](experiments/led/88-aging-spread/note.md) | 合計光束で分布も合うか | A + B + D + E | 実測光束を使った仮想配置で最大約2.06%の差 |
 | 88 | [画角と散乱幅](experiments/vision/88-glare-field/note.md) | 散乱半径を固定できるか | A + D + E | 仮想角半径を画面端で過小評価 |
