@@ -132,6 +132,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 64 | [等価光幕とコントラスト](experiments/vision/64-eye-threshold/note.md) | 一様な光幕でコントラストはどう変わるか | A + B + D + E | 背景5・対象5.2で光幕5なら Weber 比は0.04から0.02 |
 | 65 | [同一LEDと分光BRDF補間](experiments/simulation/65-same-led-interpolation/note.md) | 同一試験の配光・SPDと角度補間、多重反射の打切りを検証できるか | A + C + E | 550 nm 保留誤差0.026063813→0.016273389、20回は24回比−0.321993% |
 
+| 65 | [眼の縦色収差](experiments/vision/65-eye-effect/note.md) | 波長で焦点が違うと瞳孔径に応じて幾何ぼけはどう変わるか | A + E | 文献の屈折力差と4 mm瞳孔の仮定で角直径25.714345845分角 |
+| 66 | [角度外挿・48回反射・GPU FHD](experiments/simulation/66-wide-angle-fhd/note.md) | 測定点保留で広角を評価し深い反射とノイズを抑えられるか | A + C + D + E | 32回は48回より画面平均Yが0.027750%低く、GPU FHDの標本4倍でノイズ推定約半分 |
+
 ## 旧方針の実験 (アーカイブ)
 
 - [experiments/archive/01-zero-skip](experiments/archive/01-zero-skip/note.md):

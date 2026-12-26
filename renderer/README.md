@@ -60,3 +60,17 @@ python renderer/check_convergence.py --run
 ```
 
 `--spd-file` はヘッダーなしの波長 nm、値の2列 CSV。SPD と IES は同じ型番・試験番号に対応するが、測光と分光は別装置で測定した。画像は光束を 4π に相対正規化し、同一形状の面配光を全波長に仮定する。実測面の輝度分布と絶対輝度は再現していない。BRDF は12点の逆距離重みを格子に保存し、三線形補間で滑らかにつなぐ。`--brdf-interpolation nearest` で旧近傍法を選べる。検証・角度外挿・24反射以降の限界は[実験65](../experiments/simulation/65-same-led-interpolation/note.md)を参照。
+
+## GPU フル HD と48回の比較
+
+CUDA 対応 NVIDIA GPU と CuPy が必要。あらかじめ `python renderer/fetch_acuvivid.py` で同一 LED の IES と SPD を取得する。
+
+```sh
+python renderer/render_gpu.py --width 1920 --height 1080 --samples 2048 --bounces 48 --roulette-start 12 --roulette-prob 0.8 --output renderer/output-acuvivid-fhd-2048
+python renderer/fetch_starr.py
+python renderer/check_extrapolation.py
+python renderer/check_convergence_deep.py --run
+python renderer/check_gpu.py
+```
+
+GPU 版はこの AcuVivid IES・同じ矩形寸法・実測 BRDF 室内に限定。波長は層化抽選、画素内位置は乱数、深い反射は継続確率で補正する。線形 XYZ/RGB と、グレアのオン・オフ画像を保存。CPU の48回・GPU 版の照合、疑似外挿と実測別材質の反例、反射回数・ノイズの比較は[実験66](../experiments/simulation/66-wide-angle-fhd/note.md)を参照。グレアは従来通り仮定した表示フィルタで、眼の実測モデルではない。光源の絶対輝度や BRDF の真の未測定角度は未校正。
