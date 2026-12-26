@@ -148,6 +148,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 74 | [蛍光灯とネオンの分光比較](experiments/simulation/74-lamp-comparison/note.md) | 実測由来の両スペクトルで多重反射の色は変わるか | A + C + D + E | 代用配光のFHDで直接項を除く割合51.470578%・53.761598%、同一試料配光は未確認 |
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
+| 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 77 | [光幕と表示圧縮の順序](experiments/vision/77-eye-effect/note.md) | 散乱と輝度圧縮は順序交換できるか | A + D + E | 仮想例で隣画素0.668435013対0.197504456、露出は線形散乱と交換可 |
+| 77 | [蛍光管の温度分布](experiments/fluorescent/77-fluorescent/note.md) | 温度の平均だけで混合した蛍光管SPDを表せるか | A + D + E | 実測温度別SPDの仮想5/35°C混合に20°C一定は照度+28.653434843% |
 | 76 | [管のむらと等価光幕](experiments/vision/76-eye-effect/note.md) | 眼面照度を揃えた管の端を暗くすると光幕は変わるか | A + B + D + E | 仮想管の方向により+7.118246135%・−43.570862868% |
 | 76 | [LEDの位置別スペクトル](experiments/led/76-led/note.md) | 素子別SPDの平均化は近接点の色を保存するか | A + D + E | 仮定例の片素子直下0.2 mでΔu′v′ 0.085267121 |
 | 75 | [管の等価光幕](experiments/vision/75-eye-effect/note.md) | 長い光源を中心点で置けるか | A + B + E | 仮定例で中心点の誤差は向きにより+20.423777%・−73.051295% |

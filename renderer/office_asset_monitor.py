@@ -20,9 +20,9 @@ def prepare(meshdir):
  kept=old.submesh([~remove],append=True,repair=False);kept.export(meshdir/'monitors.ply')
  xyz=src.vertices.copy();scale=.55/(xyz[:,0].max()-xyz[:,0].min());out=np.empty_like(xyz)
  out[:,0]=2.125+(xyz[:,0]-(xyz[:,0].max()+xyz[:,0].min())/2)*scale
- out[:,1]=21.30+xyz[:,2]*scale
+ out[:,1]=21.30-xyz[:,2]*scale
  out[:,2]=18.965+(xyz[:,1]-xyz[:,1].min())*scale
- src.vertices=out;src.export(meshdir/'cc0_monitor.ply');src.visual.material.baseColorTexture.convert('RGB').save(meshdir/'cc0_monitor_diffuse.png')
+ src.vertices=out;src.visual.uv[:,1]=1-src.visual.uv[:,1];src.export(meshdir/'cc0_monitor.ply');src.visual.material.baseColorTexture.convert('RGB').save(meshdir/'cc0_monitor_diffuse.png')
  print('CC0 monitor replaced_faces',int(remove.sum()),'triangles',len(src.faces),'bounds',src.bounds.tolist(),flush=True)
  return meshdir/'cc0_monitor.ply',meshdir/'cc0_monitor_diffuse.png'
 if __name__=='__main__':print(get())

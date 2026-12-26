@@ -184,3 +184,7 @@ CIE 171 4.1の4灯のEULUMDATと公式測定帯を使用して49点を評価す�
 ## 管端・発光むらとHDR
 
 端部と発光むらを仮定した分光描画、線形EXRとSDR表示比較は [office_tube_ends_README.md](office_tube_ends_README.md)。実測の軸方向分布とは区別する。
+
+## 管の輪郭とCC0ソファー
+
+モニター座標・UVとソファーを調整し、ガウシアンの画素フィルターで比較する。再現手順と限界は [office_quality_README.md](office_quality_README.md)。
