@@ -5,7 +5,7 @@ import trimesh
 import numpy as np
 
 
-def build(scene, out, T, box, material, glass=False):
+def build(scene, out, T, box, material, glass=False, filled=False):
     for key in list(scene):
         if key.startswith("bay") and key.split("_")[0] in (
             "bay3",
@@ -113,6 +113,10 @@ def build(scene, out, T, box, material, glass=False):
             if "glass" in mat.name:
                 color = dict(type="rgb", value=[0.04, 0.075, 0.025])
             bsdf = dict(type="roughplastic", alpha=0.19, diffuse_reflectance=color)
+            if filled and index in (0, 3):
+                from shop91 import furniture
+
+                bsdf = furniture(g, out, prefix, color) or bsdf
             if mat.doubleSided:
                 bsdf = dict(type="twosided", bsdf=bsdf)
             if glass and "glass" in mat.name:
@@ -129,6 +133,10 @@ def build(scene, out, T, box, material, glass=False):
                 type="shapegroup",
                 shape=dict(type="obj", filename=str(obj.resolve()), bsdf=bsdf),
             )
+            if filled and "glass" in mat.name:
+                from shop91 import bottle
+
+                bottle(scene, out, prefix, g, mat.name)
             for n, (x, y, z, angle, size) in enumerate(positions):
                 transform = (
                     T.translate([x, y, z])

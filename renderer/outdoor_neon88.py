@@ -8,7 +8,14 @@ p=argparse.ArgumentParser();p.add_argument('--width',type=int,default=1920);p.ad
 p.add_argument('--counter',action='store_true')
 p.add_argument('--bar',action='store_true')
 p.add_argument('--cycles',type=float,default=1.)
+for flag in ('artisan','straight','bright-ends','bottles'):
+ p.add_argument('--'+flag,action='store_true')
 a=p.parse_args()
+if a.artisan:
+ if a.cycles!=1.:p.error('--cycles is for the separate moving-striation experiment')
+ a.bar=True
+elif a.straight or a.bright_ends or a.bottles:
+ p.error('--straight, --bright-ends and --bottles require --artisan')
 if a.cycles<0 or not np.isfinite(a.cycles):p.error('invalid cycles')
 
 if min(a.width,a.height,a.spp,a.passes)<1:p.error('invalid settings')
@@ -109,16 +116,25 @@ if not a.no_neon:scene['neon']['emitter']={'type':'area','radiance':spec}
 scene['nightfill']={'type':'envmap','filename':str((texdir/'cobblestone_street_night_2k.hdr').resolve()),'scale':0.000034,'to_world':T.rotate([0,0,1],90)}
 if a.cafe or a.bar:
  from shop89 import build
- build(scene,a.output,T,box,material,glass=a.bar)
+ build(scene,a.output,T,box,material,glass=a.bar,filled=a.artisan)
 if a.bar:
  from shop90 import details,discharge
  details(scene,a.output,T,material)
- area=discharge(scene,a.output,polys,v*area,a.cycles)
+ if a.artisan:
+  from shop91 import neon,lighting,relief
+  lighting(scene,root)
+  relief(scene,root,a.output)
+  scene['integrator']['type']='volpath'
+  area=neon(scene,a.output,polys,v*area,not a.straight,not a.bright_ends)
+ else:area=discharge(scene,a.output,polys,v*area,a.cycles)
 if a.counter:
  scene['sensor']['to_world']=T.look_at(origin=[.34,.07,1.39],target=[-1.98,2.58,1.12],up=[0,0,1])
  scene['sensor']['fov']=74.
+if a.bottles:
+ scene['sensor']['to_world']=T.look_at(origin=[-2.22,2.48,1.43],target=[-2.99,3.49,1.292],up=[0,0,1])
+ scene['sensor']['fov']=40.
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
 for i in range(a.passes):
  start=time.perf_counter();img=np.asarray(mi.render(s,seed=a.seed+i,spp=a.spp));times.append(time.perf_counter()-start);assert np.isfinite(img).all();np.save(a.output/f'pass-{a.seed+i}.npy',img);print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
  if a.passes==1:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
-(a.output/'profile.json').write_text(json.dumps({'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
+(a.output/'profile.json').write_text(json.dumps({'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')

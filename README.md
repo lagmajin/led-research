@@ -149,6 +149,9 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 91 | [瓶と液体の共有境界](experiments/simulation/91-glass-liquid/note.md) | 内壁に空気を挟むとどうなるか | A + B + D + E | 法線直進成分を11.60%過小評価。手曲げ管と分光照明を描画 |
+| 91 | [二重管の暗部](experiments/vision/91-vision/note.md) | 隣管の散乱を省けるか | A + B + D + E | 仮想条件の暗部中央値で32.12%過小評価 |
+| 91 | [車線と経年補間](experiments/led/91-aging/note.md) | 中央の測定を足すと改善するか | A + B + D + E | 24点で両端直線より折れ線と二次補間の誤差中央値が増加 |
 | 90 | [移動する放電縞](experiments/neon/90-striation-exposure/note.md) | 露光で縞は消えるか | A + B + D + E | 正弦進行波は整数周期で一様化。木床とガラス瓶を含む店舗で比較 |
 | 90 | [ネオンの表示圧縮](experiments/vision/90-neon-vision/note.md) | 管のむらが見えなくなるか | A + D + E | 仮想20%変調の中心ピークが高輝度圧縮で約0.42%に低下 |
 | 90 | [経年変化の空間補間](experiments/led/90-aging-change/note.md) | 両端車線から内側を推定できるか | A + B + D + E | 線形補間で中央値改善、最大誤差は約11.91%残る |
