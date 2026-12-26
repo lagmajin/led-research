@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 83 | [実測LED配光と既存オフィス](experiments/simulation/83-measured-office/note.md) | 同じ光束でも配光は照度を変えるか | A + C + E | 同一LEDのIESとSPDを家具付き室内へ適用し、机上49点を等光束Lambertと比較 |
+| 83 | [短い閃光と仮想順応](experiments/vision/83-viewing-adaptation/note.md) | フレーム中点標本は短い閃光を捉えられるか | A + B + D + E | 閃光位相で見落としと過大評価が生じ、既知の区間境界なら解析更新できる |
 | 81 | [デバッグGPU高速化とPBR材質](experiments/simulation/81-debug-speed/note.md) | 第一反射を分けるとBSDF呼び出しと実時間は減るか | A + B + E | FHDで4〜6%短縮の小規模測定、丸め差と素材の粗さ・金属度を検証 |
 | 81 | [局所順応と露出](experiments/vision/81-eye-effect/note.md) | 局所正規化は全画面倍率で置き換えられるか | A + B + D + E | 仮想モデルでは局所利得が異なり、定数露出倍のフィルター結果は共有可能 |
 | 80 | [発光体別の拡散デバッグ](experiments/simulation/80-emitter-debug/note.md) | 光源別かつ第一面の拡散反射を足し戻せるか | A + B + C + E | 個別光源と第一面のBSDF成分を分け、有限標本の合成と時間を検証 |
