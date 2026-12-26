@@ -20,7 +20,7 @@ def field(u, n=6):
     return 0.38 + 0.62 * value / (2 * n * n)
 
 
-def split(rings, old, center):
+def split(rings, old, center, model=None):
     import trimesh
 
     g = trimesh.util.concatenate([a[0] for a in rings])
@@ -28,11 +28,20 @@ def split(rings, old, center):
     u = g.triangles_center - center
     u /= np.linalg.norm(u, axis=1)[:, None]
     power = sum(a[0].area * w for a, w in zip(rings, old))
-    y = field(u)
-    # Shared mesh, log luminance buckets with area-weighted means.
-    label = np.minimum(
-        31, (32 * np.log(y / y.min()) / np.log(y.max() / y.min())).astype(int)
-    )
+    if model:
+        from model95 import project
+
+        mode, phase, out = model
+        result = project(u, g.area_faces, power, mode, phase, out)
+        if result is None:
+            raise SystemExit(0)
+        label, y, scale, ref = result
+    else:
+        y = field(u)
+        # Shared mesh, log luminance buckets with area-weighted means.
+        label = np.minimum(
+            31, (32 * np.log(y / y.min()) / np.log(y.max() / y.min())).astype(int)
+        )
     parts = []
     weights = []
     areas = []
@@ -50,6 +59,9 @@ def split(rings, old, center):
         parts.append(copies)
         weights.append(np.average(y[mask], weights=g.area_faces[mask]))
         areas.append(part.area)
+    if model:
+        sampling = np.bincount(label, g.area_faces * ref)
+        return parts, np.array(weights) * scale, 7.2 * sampling / sampling.sum()
     weights = np.array(weights) * power / np.dot(areas, weights)
     assert np.isclose(np.dot(areas, weights), power, rtol=1e-10)
     print(

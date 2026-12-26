@@ -1,0 +1,56 @@
+"""Paired paths, identical display transform. Compare light approximations only."""
+
+from view92 import root, show, mi, np, json, Image, encode
+from model95 import modes
+
+p = root / "output95-compare"
+p.mkdir(exist_ok=True)
+r = {}
+for k in modes:
+    d = root / ("output95-" + k)
+    x = np.mean([np.load(d / f"pass-{150001 + i}.npy") for i in range(2)], 0)
+    assert x.shape == (1080, 1920, 3) and np.isfinite(x).all()
+    if k == "full":
+        ref = x
+
+    def save(s, z):
+        im = Image.fromarray(encode(z, 1))
+        im.save(p / (k + s + ".png"))
+        if not s:
+            im.resize((800, 450)).save(p / (k + "-small.png"))
+
+    save("", show(x))
+    save("-detail", x[:190, 709:949] * 5.5)
+    save("-error", abs(show(x) - show(ref)) * 100)
+    mi.Bitmap(x).write(str(p / (k + ".exr")))
+    read = lambda name: json.loads((d / (name + ".json")).read_text())
+    v = read("bake95")
+    v.update(read("memory95"))
+    v["times"] = read("profile")["render_s"]
+    v["linear"] = float(np.sqrt(np.mean((x - ref) ** 2, dtype=float)))
+    v["display"] = float(np.sqrt(np.mean((show(x) - show(ref)) ** 2, dtype=float)))
+    v["room_rel"] = float(np.mean(x, dtype=float) / np.mean(ref, dtype=float) - 1)
+    print(k, v)
+    r[k] = v
+(p / "scene.json").write_text(json.dumps(r, indent=2))
+(p / "index.html").write_text(
+    """<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>95　乳白球の内部発光板</title>
+<style>body{background:#17191b;color:#eee;margin:1rem auto;text-align:center;font:15px system-ui}
+button,select,a{display:inline-block;background:#30343a;color:white;border:1px solid #555;padding:.6em;border-radius:.4em;margin:3px}
+button[aria-pressed=true]{background:#ffe1ac;color:#322307}
+img{display:block;margin:1em auto;max-width:100%;max-height:80vh}p{color:#bbb}</style>
+<button data-m="full">1　フル計算</button><button data-m="lut">2　LUT</button>
+<button data-m="neural">3　ニューラル</button><button data-m="corrected">4　ニューラル＋差分補正</button>
+<select id="view" aria-label="表示"><option value="">店内全景</option><option value="-detail">低露出で拡大</option><option value="-error">フル計算との絶対差 ×100</option></select>
+<a id="exr">線形 EXR</a><img id="image" alt="乳白球の比較"><p>左右キーで方式を切替。スペースでフル計算と選択方式を往復。全景は1920×1080、32 spp、ノイズ除去なし。</p>
+<script>
+const buttons=[...document.querySelectorAll('button')],v=document.querySelector('select'),img=document.querySelector('img')
+let id=0,other=2
+function set(i){id=i;if(i)other=i;let m=buttons[i].dataset.m;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));img.src=m+v.value+'.png';img.style.width=v.value==='-detail'?'720px':'auto';document.querySelector('a').href=m+'.exr'}
+buttons.forEach((b,i)=>b.onclick=()=>set(i));v.onchange=()=>set(id)
+onkeydown=e=>{if(e.target===v)return;if(e.key===' '){e.preventDefault();set(id?0:other)}else if(e.key==='ArrowRight')set((id+1)%4);else if(e.key==='ArrowLeft')set((id+3)%4);else if(/^[1234]$/.test(e.key))set(+e.key-1)}
+set(0)
+</script></html>""",
+    encoding="utf8",
+)

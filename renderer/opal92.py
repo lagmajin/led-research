@@ -52,7 +52,9 @@ def apply(scene, T, out, panels=False):
     if panels:
         from panels94 import split
 
-        rings, weights, sampling = split(rings, weights, first_center)
+        rings, weights, sampling = split(
+            rings, weights, first_center, panels if isinstance(panels, tuple) else None
+        )
     base = bulb["emitter"]["radiance"]
     spec = np.fromstring(base["values"], sep=",")
     for k, parts in enumerate(rings):

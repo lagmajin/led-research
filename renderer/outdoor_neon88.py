@@ -18,7 +18,12 @@ p.add_argument('--guide93',action='store_true',help='Train and compare the count
 p.add_argument('--cached93',action='store_true',help='Use the fitted counter light distribution')
 p.add_argument('--spatial94',choices=['train','bench','render'])
 p.add_argument('--panels94',action='store_true')
+p.add_argument('--globe95',choices=['prepare','full','lut','neural','corrected'])
+p.add_argument('--phase95',type=int,choices=range(4))
 a=p.parse_args()
+if a.globe95:
+ a.panels94=True
+ if a.phase95 is None:a.phase95=int(np.random.default_rng().integers(4)) if a.globe95=="corrected" else 0
 if a.panels94:
  if a.spatial94 or a.guide93:p.error('keep light selection comparisons on original fixture')
  a.opal=True
@@ -149,7 +154,7 @@ if a.bottles:
  scene['sensor']['fov']=40.
 if a.opal:
  from opal92 import apply
- apply(scene,T,a.output,panels=a.panels94)
+ apply(scene,T,a.output,panels=(a.globe95,a.phase95,a.output) if a.globe95 else a.panels94)
 if a.lens:
  # 36 mm sensor width, focal length derived from the horizontal field of view.
  radius=.036/(2*np.tan(np.radians(scene['sensor']['fov'])/2))/(2*2.8)
@@ -169,6 +174,19 @@ if a.cached93:
  from guide93 import cached
  cached(mi,s,a.output)
 from batch92 import render,benchmark
+if a.globe95 and a.globe95!='prepare' and sys.platform=='win32':
+ from vram95 import monitor
+ import threading
+ usage=monitor()
+ samples95=[]
+ stop95=threading.Event()
+ def poll95():
+  while not stop95.is_set():
+   samples95.append(usage())
+   stop95.wait(.01)
+ thread95=threading.Thread(target=poll95,daemon=True)
+ thread95.start()
+
 if a.bench:
  benchmark(mi,s,a)
  sys.exit(0)
@@ -176,3 +194,8 @@ for i in range(a.passes):
  start=time.perf_counter();img=render(mi,s,a,i);times.append(time.perf_counter()-start);assert np.isfinite(img).all();np.save(a.output/f'pass-{a.seed+i}.npy',img);print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
  if a.passes==1:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
 (a.output/'profile.json').write_text(json.dumps({'batch':a.batch,'lens':a.lens,'opal':a.opal,'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
+
+if 'thread95' in globals():
+ stop95.set()
+ thread95.join()
+ (a.output/'memory95.json').write_text(json.dumps(dict(peak=max(samples95),count=len(samples95))))
