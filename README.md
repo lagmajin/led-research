@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 101 | [実写HDRと表示変換](experiments/simulation/101-interior/note.md) | 室内の明暗差はどこで縮むか | B + E | Warm Barで6.15段から現行3.60段、比較案4.52段 |
+| 101 | [白飛びと仮想順応](experiments/vision/101-highlight-area/note.md) | 白飛び面積だけで影響を決められるか | A + B + D + E | 飽和前の輝度で誤差が変わる |
 | 100 | [細い支柱と鏡面反射](experiments/simulation/100-reflection/note.md) | 同時間で棚の反射を改善できるか | B + C + E | 斜め配置で反射421→1274画素、追加独立で反射ノイズ20.99%減、全景5.99%増 |
 | 100 | [細い反射像の位置と幅](experiments/vision/100-glints/note.md) | 画素分配で散乱後の幅も保てるか | A + D + E | 隣接2点配分は重心を保つが分散を増やす |
 | 99 | [棚の縦光源と抽選](experiments/simulation/99-glints/note.md) | 店舗の壁と瓶でノイズを減らせるか | B + C | 固定抽選の変更で壁62.20%、全体53.68%低減 |
