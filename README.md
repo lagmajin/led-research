@@ -160,6 +160,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 131 | [キセノンと露光時間](experiments/discharge/131-xenon-spectral-tail/note.md) | 時刻別照度と全露光SPDで色が決まるか | A+B+D+E | 2基底の時間積分ならXYZを1203→6乗算に圧縮 |
 | 132 | [紅茶の界面光路](experiments/combustion/132-tea-events/note.md) | 全反射と屈折の標本配分 | A+B+C+D+E | 局所分光MIS併用で平均分割差42〜46%減、全景には代償 |
 | 132 | [キセノンのトリガ](experiments/discharge/132-xenon-trigger/note.md) | 発光時刻を画素間で共有すべきか | A+D+E | 独立抽選はフレームの揺れを過小評価 |
+| 133 | [紅茶の輪郭と全反射](experiments/combustion/133-tea-contour/note.md) | 液面内での計算配分 | A+B+C+D+E | 全景同等、液面平均26〜32%減、中央は悪化 |
+| 133 | [キセノンの行間共分散](experiments/discharge/133-xenon-row-jitter/note.md) | トリガ時刻の共有 | A+B+D+E | 露光端をまたがなければ1列に圧縮 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

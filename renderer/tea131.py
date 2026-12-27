@@ -9,7 +9,10 @@ from candle128 import mi, folder
 import drjit as dr
 
 
-def register(center, level, mix, name="guide131", profile=None):
+def register(center, level, mix, name="guide131", profile=None, tir=None):
+    if tir is not None:
+        from tir133 import detector
+        detect = detector(level)
     narrow, wide, fraction = profile or (0.00045, 0.018, 0.78)
 
     class Guide(mi.BSDF):
@@ -33,6 +36,8 @@ def register(center, level, mix, name="guide131", profile=None):
                 u = rho - depth * sine / cos
             d = si.to_local(mi.Vector3f(x * sine / rho, y * sine / rho, cos))
             p = dr.select((si.p.z < level + 0.001) & (d.z > 0.01) & (si.wi.z > 0), mix, 0.0)
+            if tir is not None:
+                p = dr.select((p > 0) & detect(si), tir, p)
             return d, p
 
         def proposal(self, d, wo):
@@ -107,7 +112,7 @@ def build(a):
             polish(metal)
     if a.mix or getattr(a, "explicit_cup", False):
         plugin = getattr(a, "guide_name", "guide131")
-        register(center, level, a.mix, plugin, getattr(a, "profile", None))
+        register(center, level, a.mix, plugin, getattr(a, "profile", None), getattr(a, "tir", None))
         cup["bsdf"] = dict(type=plugin, original=cup["bsdf"])
     if getattr(a, "macro", False):
         target = [0.141, -0.145, 0.006]

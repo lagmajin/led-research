@@ -54,11 +54,14 @@ def sample(s, a, idx):
     return v, dt
 
 
-def run(arms="ABC", limit=60):
+def run(arms="ABC", limit=60, series=132):
     base.flame.register(model="zoned", ch_scale=0.022, bent=True)
     pairs = []
     for kind in arms:
         a = config(kind)
+        if series==133:
+            a.name="r133-"+kind
+            a.seed=133500
         s = ready(a)
         _, a.warm = sample(s, a, -1)
         a.limit = limit

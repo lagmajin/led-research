@@ -8,8 +8,15 @@ from events132 import mi, dr, config, base, build, folder, event, EXT, OUT
 import numpy as np
 
 
-def trace(arm, spp=16):
+def trace(arm, spp=16, tir=None):
     a = config(arm)
+    prefix="r132" if tir is None else "r133"
+    if tir is not None:
+        from tea131 import offset
+        from tir133 import detector
+        detect=detector(offset("cup_small_01",True)+.0528)
+        a.tir=tir
+        confusion=np.zeros((2,2),int)
     a.explicit_cup = True
     a.patch = [1000, 740, 140, 25]
     base.flame.register(model="zoned", ch_scale=0.022, bent=True)
@@ -60,6 +67,9 @@ def trace(arm, spp=16):
         if j == 0:
             first[:] = distance
         prev = history[ids, j - 1] if j else np.zeros(k)
+        if tir is not None:
+            wall=np.asarray(ceramic)
+            np.add.at(confusion,((prev[wall]==16).astype(int),np.asarray(detect(si))[wall].astype(int)),1)
         terminal = (prev == EXT) | (prev == OUT)
         hit[ids[terminal]] = np.asarray(flame)[terminal]
         tokens[terminal] = np.where(np.asarray(flame)[terminal], 5, 6)
@@ -92,14 +102,14 @@ def trace(arm, spp=16):
             ],
         )
     np.savez_compressed(
-        folder / f"r132-trace-{arm}.npz",
+        folder / f"{prefix}-trace-{arm}.npz",
         history=history,
         cosines=incidence,
         length=length,
         first=first,
         pixel=pix,
     )
-    with open(folder / f"r132-trace-{arm}.csv", "w", encoding="utf-8", newline="") as f:
+    with open(folder / f"{prefix}-trace-{arm}.csv", "w", encoding="utf-8", newline="") as f:
         out = csv.writer(f)
         out.writerow(["sample", "x", "y", "events", "segment_mm", "cosines"])
         for i, row in enumerate(history):
@@ -126,8 +136,9 @@ def trace(arm, spp=16):
             k: examples[k] for k in counts if k in ("R-", "EWX-", "EWXF", "EWTWX-", "EWIWX-", "EWTWXF")
         },
     )
+    if tir is not None:result["confusion"]=confusion.tolist()
     print(arm, n, len(ids), result["first_range"], hit.sum(), counts.most_common(10), flush=True)
-    (folder / f"r132-trace-{arm}.json").write_text(json.dumps(result, indent=2))
+    (folder / f"{prefix}-trace-{arm}.json").write_text(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

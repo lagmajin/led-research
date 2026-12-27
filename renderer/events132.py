@@ -56,7 +56,10 @@ class Gate(mi.BSDF):
 
 
 def run(arm, blocks=8, spp=1024):
-    a = config(arm)
+    a = config("E" if arm in ("N","T") else arm)
+    if arm=="T":a.tir=.56
+    prefix="r133" if arm in ("N","T") else "r132"
+    masks={"all":0,"notir":16} if prefix=="r133" else MASKS
     a.patch = [1000, 740, 140, 25]
     a.spp = spp
     base.flame.register(model="zoned", ch_scale=0.022, bent=True)
@@ -67,7 +70,7 @@ def run(arm, blocks=8, spp=1024):
     s = mi.load_dict(desc)
     base.office_light.prepare_scene(s)
     values = {}
-    for label, mask in MASKS.items():
+    for label, mask in masks.items():
         Gate.mask = dr.opaque(mi.UInt32, mask, 1)
         chunks = []
         for i in range(blocks):
@@ -76,9 +79,9 @@ def run(arm, blocks=8, spp=1024):
             chunks.append(x)
         values[label] = np.stack(chunks)
         print(arm, label, mask, values[label].mean((0, 1, 2), dtype=float), flush=True)
-    np.savez_compressed(folder / f"r132-events-{arm}.npz", **values)
-    (folder / f"r132-events-{arm}.json").write_text(
-        json.dumps(dict(arm=arm, seed=139700, blocks=blocks, spp=spp, masks=MASKS))
+    np.savez_compressed(folder / f"{prefix}-events-{arm}.npz", **values)
+    (folder / f"{prefix}-events-{arm}.json").write_text(
+        json.dumps(dict(arm=arm, seed=139700, blocks=blocks, spp=spp, masks=masks))
     )
 
 

@@ -103,10 +103,10 @@ def stat(a, b, x, reference=None):
     return {k: float(v) for k, v in out.items()}
 
 
-def review(name, items, den, ref=None, write=True):
+def review(name, items, den, ref=None, write=True, frames=None):
     x, y, w, h = REG
     sl = np.s_[y : y + h, x : x + w]
-    a, b, v = assemble(items)
+    a, b, v = assemble(items) if frames is None else frames
     roi = [z[sl] @ XYZ[1] for z in (a, b, v)]
     info = dict(items=items, tea=stat(*roi, reference=ref))
     film = abs((a - b) @ XYZ[1])
