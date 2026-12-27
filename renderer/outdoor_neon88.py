@@ -28,6 +28,11 @@ p.add_argument('--mix98',action='store_true')
 p.add_argument('--sodium108',choices=['sodium','white'])
 p.add_argument('--sodium109',action='store_true')
 p.add_argument('--puddle109',action='store_true')
+p.add_argument('--mix110',choices=['environment','mixed'])
+p.add_argument('--probe110',action='store_true')
+p.add_argument('--health110',choices=['fresh','clean200a','dirty200a'],default='fresh')
+p.add_argument('--sox110',choices=['new','nominal5000'],default='new')
+p.add_argument('--sampling110',choices=['baseline','focused','balanced','broad'],default='baseline')
 p.add_argument('--glass104',action='store_true')
 p.add_argument('--close104',action='store_true')
 p.add_argument('--wood104',action='store_true')
@@ -42,7 +47,10 @@ p.add_argument('--wide99',action='store_true')
 p.add_argument('--design98',action='store_true')
 a=p.parse_args()
 if (a.mix98 or a.design98) and not a.globe98:p.error('requires --globe98')
-if (a.sodium109 or a.puddle109) and a.sodium108!='sodium':p.error('109 requires --sodium108 sodium')
+if (a.sodium109 or a.puddle109 or a.mix110) and a.sodium108!='sodium':p.error('109/110 requires --sodium108 sodium')
+if (a.sampling110!='baseline' or a.probe110) and not a.mix110:p.error('sampling110/probe110 requires --mix110')
+if a.mix110 and a.sodium109:p.error('mix110 uses sampling110')
+if (a.health110!='fresh' or a.sox110!='new') and a.mix110!='mixed':p.error('health110 and sox110 require --mix110 mixed')
 if a.sodium108:a.no_neon=True
 if a.globe98:
  if a.globe97 or a.fixture96:p.error('98 uses the calibrated spectral preset')
@@ -253,12 +261,22 @@ if a.sodium108:
  import sodium108
  sodium108.register(mi)
  sodium108.apply(scene,mi,T,a.sodium108)
+ if a.mix110:
+  import mixture110
+  mixture110.apply(scene,a.mix110,a.health110,a.sox110)
+ if a.mix110 and a.sampling110!='baseline':
+  import sodium109_sensor
+  sodium109_sensor.register(mi,base_mix={'focused':.25,'balanced':.5,'broad':.75}[a.sampling110])
+  sodium109_sensor.wrap_sensor(scene)
  if a.sodium109:
   import sodium109_sensor
   sodium109_sensor.register(mi)
   sodium109_sensor.wrap_sensor(scene)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
 if a.sodium108:sodium108.prepare(s)
+if a.probe110:
+ mixture110.probe(s,a.output,a.width,a.height)
+ sys.exit(0)
 if a.puddle109:
  import sodium109_sensor
  sodium109_sensor.puddle_mask(s,a.output,a.width,a.height)
@@ -311,9 +329,9 @@ if 'thread95' in globals():
 
 if a.sodium108:
  (a.output/'profile.json').write_text(json.dumps({
-  'mode':a.sodium108,'spectral_importance':a.sodium109,'spectrum':'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured',
+  'mode':a.sodium108,'spectral_importance':bool(a.sodium109 or a.sampling110!='baseline'),'mix110':a.mix110,'sampling110':a.sampling110,'health110':a.health110,'sox110':a.sox110,'spectrum':('night environment only' if a.mix110=='environment' else 'LICA LPS and AcuVivid measured spectra' if a.mix110=='mixed' else 'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured'),
   'luminaire':'Chalmit GR 100, approximate geometry',
   'photometry':'one approximate polar section, rotational symmetry assumed, normalized to 70 percent of assumed 12250 lm',
   'source_data_and_luminaire_same_sample':False,'street_height_m':5.8,
-  'nightfill':'Poly Haven HDR scaled 0.000006; assumed',
+  'nightfill':('Poly Haven HDR scaled 0.00015; assumed' if a.mix110 else 'Poly Haven HDR scaled 0.000006; assumed'),
   'width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>混合光と製品状態の比較</title>
+<style>body{background:#121415;color:#eee;font:15px system-ui;margin:0}header{position:sticky;top:0;background:#26292c;padding:12px}button,select{padding:8px;color:white;background:#3a4045;border:0;border-radius:3px;margin-right:6px}a{color:#ddd}img{display:block;width:100%;cursor:zoom-in}img.zoom{width:1920px;max-width:none;cursor:zoom-out}small{color:#ddd}</style>
+<header><b>混合光と照明の状態</b>　
+<select id="mode">
+<optgroup label="製品状態の比較・8192 spp">
+<option value="health-fresh">混合光・初期状態</option>
+<option value="health-clean200a">LED 使用後・清掃後の光束比</option>
+<option value="health-dirty200a">LED 使用後・清掃前の光束比</option>
+<option value="health-sox5000">SOX 5000時間の公称維持率</option>
+<option value="environment-final">環境光だけ・通常抽選</option></optgroup>
+<optgroup label="混合光の抽選比較・4096 spp">
+<option value="mixed-baseline">通常抽選</option>
+<option value="mixed-focused">ナトリウムを強く重点</option>
+<option value="mixed-balanced">通常50%＋重点50%</option>
+<option value="mixed-broad">通常75%＋重点25%</option></optgroup>
+<optgroup label="混合光の近い時間での比較">
+<option value="mixed-baseline-time">通常 4096 spp・約31.7秒</option>
+<option value="mixed-broad-time">通常75%＋重点25% 3328 spp・約28.5秒</option></optgroup>
+<optgroup label="環境光だけの抽選比較・4096 spp">
+<option value="environment-baseline">通常抽選</option>
+<option value="environment-focused">ナトリウムを強く重点</option>
+<option value="environment-balanced">通常50%＋重点50%</option>
+<option value="environment-broad">通常75%＋重点25%</option></optgroup>
+</select>
+<button id="denoise">ノイズ除去 ON</button><button id="crop">路面を拡大</button><a id="exr">未処理の線形EXR</a>
+<br><small>露出固定。LEDの経年光束比は別製品の実測値から移した参考ケース。SOXは製品公称値。色と配光は固定。画像クリックで等倍。</small></header>
+<img id="view" alt="混合光の屋外シーン">
+<script>
+let mode='health-fresh',den=true,crop=false
+function draw(){let tail=den?'denoised':'raw'
+document.getElementById('view').src=mode+'-'+tail+(crop?'-water':'')+'.png'
+document.getElementById('exr').href=mode+'.exr'
+document.getElementById('denoise').textContent='ノイズ除去 '+(den?'ON':'OFF')
+document.getElementById('crop').textContent=crop?'全景に戻す':'路面を拡大'}
+document.getElementById('mode').onchange=e=>{mode=e.target.value;draw()}
+document.getElementById('denoise').onclick=()=>{den=!den;draw()}
+document.getElementById('crop').onclick=()=>{crop=!crop;draw()}
+document.getElementById('view').onclick=()=>document.getElementById('view').classList.toggle('zoom')
+draw()
+</script></html>

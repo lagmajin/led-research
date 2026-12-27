@@ -1,8 +1,8 @@
 """Unbiased mixture importance proposal for a perspective sensor's spectral sample.
 
-The mixture preserves the original sensor response. All wavelengths retain at
-least 25% of the baseline latent-density support. The four intervals are 0.25
-apart because Mitsuba shifts the shared spectral sample by quarter periods.
+The mixture preserves the original sensor response and retains a configured
+positive fraction of the baseline latent density over all wavelengths. The four
+intervals are 0.25 apart because Mitsuba shifts the shared sample by quarter periods.
 """
 
 from copy import deepcopy
@@ -13,26 +13,27 @@ BAND_START = 0.154317743
 BAND_WIDTH = 0.020610104
 
 
-def register(mi):
+def register(mi, base_mix=BASE_MIX):
+    if not 0 < base_mix < 1:
+        raise ValueError("base_mix must lie strictly between 0 and 1")
     import drjit as dr
 
     class SodiumSensor(mi.Sensor):
         def __init__(self, props):
             mi.Sensor.__init__(self, props)
             self.nested = props["nested"]
+            self.base_mix = base_mix
 
-        @staticmethod
-        def proposal(sample):
-            t = (sample - BASE_MIX) / (1.0 - BASE_MIX)
+        def proposal(self, sample):
+            b = self.base_mix
+            t = (sample - b) / (1.0 - b)
             bands = t * 4.0
             index = dr.minimum(dr.floor(bands), 3.0)
             guided = BAND_START + 0.25 * index + BAND_WIDTH * (bands - index)
-            u = dr.select(sample < BASE_MIX, sample / BASE_MIX, guided)
+            u = dr.select(sample < b, sample / b, guided)
             phase = u - dr.floor(4.0 * u) * 0.25
             inside = (phase >= BAND_START) & (phase < BAND_START + BAND_WIDTH)
-            density = BASE_MIX + dr.select(
-                inside, (1.0 - BASE_MIX) / (4.0 * BAND_WIDTH), 0.0
-            )
+            density = b + dr.select(inside, (1.0 - b) / (4.0 * BAND_WIDTH), 0.0)
             return u, density
 
         def sample_ray(self, time, sample1, sample2, sample3, active=True):
@@ -51,7 +52,7 @@ def register(mi):
             return self.nested.bbox()
 
         def to_string(self):
-            return "SodiumSensor109[nonzero mixture spectral sampling]"
+            return "SodiumSensor109[positive-support spectral mixture]"
 
     mi.register_sensor("sodium109_sensor", lambda props: SodiumSensor(props))
 
