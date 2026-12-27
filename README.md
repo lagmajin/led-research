@@ -274,6 +274,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 188 | [校正前後の跳び](experiments/discharge/188-xenon-policy/note.md) | 校正位置と判定閾値 | A+B+D+E | 候補配置13617→801 |
 | 189 | [両側の照度寄与](experiments/radiometry/189-sides/note.md) | 輝点を別々に置換 | A+B+D+E | 逆側置換で非直達MAE 283→262 lx、席3は悪化 |
 | 189 | [キセノンの総量制約](experiments/discharge/189-xenon-control/note.md) | 校正位置 | A+B+D | 平均下限101→2評価 |
+| 190 | [受光方位の別日検証](experiments/radiometry/190-yaw/note.md) | 席間の偏差 | A+B+D+E | +5°で別日MAE 12.51%減、直達なしでは悪化 |
+| 190 | [キセノン校正と群平均](experiments/discharge/190-xenon-budget/note.md) | 群別の対数項 | A+B+D | 16→1項、J=0.050で閾値差1 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
