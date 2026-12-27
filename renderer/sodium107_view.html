@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<title>低圧ナトリウム灯の比較室</title>
+<style>
+body{background:#17191c;color:#eee;font:16px system-ui;margin:0}
+header{position:sticky;top:0;background:#23262a;padding:12px}
+button{padding:8px;margin-right:8px;background:#444;color:white;border:0;border-radius:4px}
+button.active{background:#c96c24}
+img{display:block;width:100%;cursor:zoom-in}
+img.zoom{width:1920px;max-width:none;cursor:zoom-out}
+p{margin:8px 0;color:#ddd}
+</style>
+<header><strong>分光テスト室</strong>　
+<button id="sodium">ナトリウム灯風</button><button id="white">広帯域の白色光</button>
+<a id="exr" style="color:#fff" href="sodium.exr">線形EXR</a>
+<p>同じ室内・視感度積分・露出。色票は左から青、緑、赤、黄、灰。スペースキーで切替、画像クリックで等倍。</p>
+</header>
+<img id="view" src="sodium.png" alt="照明テスト室">
+<script>
+let mode='sodium';
+function setMode(m){mode=m;document.getElementById('view').src=m+'.png';document.getElementById('exr').href=m+'.exr';for(const id of ['sodium','white'])document.getElementById(id).classList.toggle('active',id===m)}
+for(const id of ['sodium','white'])document.getElementById(id).onclick=()=>setMode(id);
+document.getElementById('view').onclick=()=>document.getElementById('view').classList.toggle('zoom');
+onkeydown=e=>{if(e.code==='Space'){e.preventDefault();setMode(mode==='sodium'?'white':'sodium')}};
+setMode('sodium')
+</script></html>
