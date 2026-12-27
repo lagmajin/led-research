@@ -186,6 +186,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 144 | [キセノンのゲイン](experiments/discharge/144-xenon-gain/note.md) | ゲートごとにゲインを選べるか | A+B+C+D | 合成条件で読出し誤差の標準偏差61.44%減 |
 | 145 | [太陽円盤と測光時間](experiments/radiometry/145-disk/note.md) | 部分遮蔽と雲の時間変化を分離できるか | A+B+D+E | 新規105点のMAEは円盤で2400→2168 lx、6分平均は悪化 |
 | 145 | [キセノンの共通オフセット](experiments/discharge/145-xenon-offset/note.md) | 最大ゲインで誤差は最小か | A+B+C+D | 最終ゲートを4倍から2倍にして最悪RMSE 1.144→0.500% |
+| 146 | [周縁減光と測光位置](experiments/radiometry/146-limb/note.md) | 太陽・開口・時計の影響を分けられるか | A+B+D+E | 位置1 cmで最大20372 lx、気象補間は相関改善も別5日で照度誤差が残る |
+| 146 | [キセノンの読出しドリフト](experiments/discharge/146-xenon-drift/note.md) | 暗測定1回で補正できるか | A+B+C+D | 直線ドリフトなら読出し8→7回、二次変動で破綻 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
