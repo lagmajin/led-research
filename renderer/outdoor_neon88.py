@@ -31,6 +31,8 @@ p.add_argument('--puddle109',action='store_true')
 p.add_argument('--mix110',choices=['environment','mixed'])
 p.add_argument('--probe110',action='store_true')
 p.add_argument('--spectral110',action='store_true')
+p.add_argument('--component112',choices=['all','sodium','led','environment'])
+p.add_argument('--depth112',type=int,choices=[1,2,16],default=16)
 p.add_argument('--health110',choices=['fresh','clean200a','dirty200a'],default='fresh')
 p.add_argument('--sox110',choices=['new','nominal5000'],default='new')
 p.add_argument('--sampling110',choices=['baseline','focused','balanced','broad'],default='baseline')
@@ -52,6 +54,8 @@ if (a.sodium109 or a.puddle109 or a.mix110) and a.sodium108!='sodium':p.error('1
 if (a.sampling110!='baseline' or a.probe110) and not a.mix110:p.error('sampling110/probe110 requires --mix110')
 if a.mix110 and a.sodium109:p.error('mix110 uses sampling110')
 if a.spectral110 and (not a.mix110 or a.sampling110!='baseline' or a.sodium109):p.error('spectral110 requires mix110 and baseline sampling; specfilm has its own wavelength proposal')
+if a.component112 and (not a.spectral110 or a.mix110!='mixed'):p.error('component112 requires spectral110 mixed scene')
+if a.depth112!=16 and not a.component112:p.error('depth112 requires component112')
 if (a.health110!='fresh' or a.sox110!='new') and a.mix110!='mixed':p.error('health110 and sox110 require --mix110 mixed')
 if a.sodium108:a.no_neon=True
 if a.globe98:
@@ -267,6 +271,9 @@ if a.sodium108:
  if a.mix110:
   import mixture110
   mixture110.apply(scene,a.mix110,a.health110,a.sox110)
+ if a.component112:
+  import spectral112
+  spectral112.apply(scene,a.component112,a.depth112)
  if a.spectral110:
   import spectral110
   band_metadata=spectral110.configure(scene)
@@ -336,7 +343,7 @@ if 'thread95' in globals():
 
 if a.sodium108:
  (a.output/'profile.json').write_text(json.dumps({
-  'mode':a.sodium108,'spectral_importance':bool(a.spectral110 or a.sodium109 or a.sampling110!='baseline'),'spectral_sampling':('specfilm_srf_mixture' if a.spectral110 else 'latent_mixture' if a.sodium109 or a.sampling110!='baseline' else 'hdrfilm_default'),'mix110':a.mix110,'sampling110':a.sampling110,'spectral110':a.spectral110,'health110':a.health110,'sox110':a.sox110,'spectrum':('night environment only' if a.mix110=='environment' else 'LICA LPS and AcuVivid measured spectra' if a.mix110=='mixed' else 'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured'),
+  'mode':a.sodium108,'spectral_importance':bool(a.spectral110 or a.sodium109 or a.sampling110!='baseline'),'spectral_sampling':('specfilm_srf_mixture' if a.spectral110 else 'latent_mixture' if a.sodium109 or a.sampling110!='baseline' else 'hdrfilm_default'),'mix110':a.mix110,'sampling110':a.sampling110,'spectral110':a.spectral110,'component112':a.component112,'depth112':a.depth112,'health110':a.health110,'sox110':a.sox110,'spectrum':('night environment only' if a.mix110=='environment' else 'LICA LPS and AcuVivid measured spectra' if a.mix110=='mixed' else 'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured'),
   'luminaire':'Chalmit GR 100, approximate geometry',
   'photometry':'one approximate polar section, rotational symmetry assumed, normalized to 70 percent of assumed 12250 lm',
   'source_data_and_luminaire_same_sample':False,'street_height_m':5.8,

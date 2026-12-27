@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 112 | [光源別・散乱回数別の分光パス](experiments/simulation/112-spectral-light-path/note.md) | 光源と経路を分けた寄与を足し戻せるか | A + C | 固定深さでは線形加算できるが差分に負の標本誤差が出る |
+| 112 | [OLEDの輝度勾配](experiments/oled/112-independent-test/note.md) | 同じ光束でも近接照度が変わるか | A + B + D + E | 高さが半幅と等しく片側へ半幅ずれると照度差±22.917961% |
 | 110 | [混合光と製品状態の波長抽選](experiments/simulation/110-mixed-wavelength/note.md) | 光源構成と経年光束で分散はどう変わるか | A + C + D + E | 混合光の水面は通常比0.827356287、環境光のみの空は強い重点で10.695654692倍 |
 | 110 | [キセノンとローリングシャッター](experiments/discharge/110-independent-test/note.md) | 短いフラッシュを各行は同じ露光で受けるか | A + D + E | 仮定した波形では開始4 msで1080行中765行が総光量の1%未満 |
 | 109 | [波長抽選と水たまり](experiments/simulation/109-spectral-importance/note.md) | 不偏な重点抽選で水面のノイズは減るか | C + D + E | 仮定した屋外の水面で同4096 sppの標準誤差RMS比0.325222、計測時間37.094→40.619秒 |
