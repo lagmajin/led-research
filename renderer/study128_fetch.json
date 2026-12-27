@@ -1,0 +1,86 @@
+{
+  "american_walnut_veneer": {
+    "american_walnut_veneer.bin": "dccb4a84d7407ab413e0c43be8adfa6d373f5416c4202f2dcc99ced9ad99fe0d",
+    "scene.gltf": "d6fc25a132eab6166a6b2309e8295bac30c297c5b6629e16ebda9c96daaa8f9f",
+    "textures/american_walnut_veneer_arm_2k.jpg": "afa4910b654a7eb23d06d84f36f35de084f3d22366f1547fd52159cedb46368f",
+    "textures/american_walnut_veneer_diff_2k.jpg": "278ed3382b3a28a95861a84ccf4f3b591abf96a203698152064d65fcc6425271",
+    "textures/american_walnut_veneer_nor_gl_2k.jpg": "1a78784fc40a10f72582cd91dadce3ba2dbe9ab08f8622c909d1c0647162a130"
+  },
+  "book_encyclopedia_set_01": {
+    "book_encyclopedia_set_01.bin": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba",
+    "scene.gltf": "6c8c76560ca8e3c28516c0831545db903111bea069ce569579c2848a2e781bed",
+    "textures/book_encyclopedia_set_01_cover_arm_2k.jpg": "a8586332a573a522619b65ac709f4f513660878d543510c7adf634736cf8dfa9",
+    "textures/book_encyclopedia_set_01_cover_diff_2k.jpg": "b75dd3ba7b39bc57cc3c7118b24c18f2b99a298c72c1955084bc5845ac6f4092",
+    "textures/book_encyclopedia_set_01_cover_nor_gl_2k.jpg": "7585385f842380949303eba7250d2ffc23aeeb7e3928dff567d532e9b9452276",
+    "textures/book_encyclopedia_set_01_paper_diff_2k.jpg": "507a75738825e1d9dd78dfc8f32441db67c0b1e7b116c044b47c7b9116194241",
+    "textures/book_encyclopedia_set_01_paper_nor_gl_2k.jpg": "5fdcfc21365bb9ef26e0822cdb27b5add3b4a55fe36a975a2f0fce3d061219d3",
+    "textures/book_encyclopedia_set_01_paper_roughness_2k.jpg": "8415728143b9270913ae3d79351400fbd5295bb56e6571ea8c829b68792d9ae4"
+  },
+  "brass_candleholders": {
+    "brass_candleholders.bin": "a2f406ea19e6e606ba6b618958cb496b2c18a41fa580409512afd6e644878d51",
+    "scene.gltf": "86b7fa1b3f7075c7646fcda17f622d302ff3d885d6ff18e1b1d3cf2bc9242133",
+    "textures/brass_candleholders_01_arm_2k.jpg": "505fe318fe91e328d7a1549bcfd81fc2f1a205a49508e75bba40d5818f813983",
+    "textures/brass_candleholders_01_diff_2k.jpg": "db0c838558db0bc0191043fd3e27c62065d70fc278549a9acb4e5e75f470938c",
+    "textures/brass_candleholders_01_nor_gl_2k.jpg": "17a8ab08db17b8fc4a270d52aacc26efecc4546f3f7815ffa31d86d592d9c041",
+    "textures/brass_candleholders_02_arm_2k.jpg": "a83aea6bbd8058358e3e118f22939dc432265abdccad6d5e28ad265cfcb4ceef",
+    "textures/brass_candleholders_02_diff_2k.jpg": "e3379942c5bd39b73c2434a1fbe1e78cb164894dcf18ea72099215ba5e4871ea",
+    "textures/brass_candleholders_02_nor_gl_2k.jpg": "451d0a61815ddf224d05ca54020fb84044965e9fe37e6369704d9c06646e4dbb",
+    "textures/brass_candleholders_03_arm_2k.jpg": "4c9c8833d85a912753167914039f2ffe95039e469058e6b92a97ed17fd73e3a8",
+    "textures/brass_candleholders_03_diff_2k.jpg": "c173c49d40df2c09654aa910bc66f8511ee26607eabaf069b49a80e6dd71c626",
+    "textures/brass_candleholders_03_nor_gl_2k.jpg": "b9bf98695e9d6f90d2425ed3c374dc3e16630ce14a0927f854a0c91bd05a9494",
+    "textures/brass_candleholders_candles_arm_2k.jpg": "68b1e75fab09f2a7e90eb91113d45f850de0ba74e29ea9092076b02ed8a4b2f8",
+    "textures/brass_candleholders_candles_diff_2k.jpg": "34c02390e4a811eac3b6f00b53ae020e97fbe2a2e7abec910579834195e91022",
+    "textures/brass_candleholders_candles_nor_gl_2k.jpg": "62ee01bcd05f992200cde7ac2880e0746fd52886360be2cccf22f045daacb0fb",
+    "textures/brass_candleholders_flame_diff_2k.jpg": "03093bd57d2bc993df88b657e3b94fcbf6ace3fe497ce6adfe6696995222d0ad"
+  },
+  "ceramic_vase_02": {
+    "ceramic_vase_02.bin": "b8e13a9fc140b563526afd11bb233d3a838f03abc779824504d89186dfaacd3a",
+    "scene.gltf": "1bda047833b68c2c1b190ee53a55b1aa42d30748c84739909b6ca65b2f2d76c9",
+    "textures/ceramic_vase_02_diff_1k.jpg": "12320e404c744095945b164293e522baadb6a0b393648f5908bfea2903f7fcc0",
+    "textures/ceramic_vase_02_nor_gl_1k.jpg": "29fc2dc6f236d29d403367517249a32c87eb7ce4b70d79ba9ee22d7571eb153f",
+    "textures/ceramic_vase_02_rough_1k.jpg": "137ffbd61551654d94aebfd5f0b18fe9d85ed5c1515d32cca65c9db62fccd01b"
+  },
+  "clay_plaster": {
+    "clay_plaster.bin": "eea27e2da6f13f2f57e87acb28e57ce3cdbef5b205ab98f8b46aab2cc3dff2a0",
+    "scene.gltf": "3a1baad04ce2feba6cd51ba1ebd51b4ce3a239bcaeb052ca160ec33a9945bd5a",
+    "textures/clay_plaster_arm_2k.jpg": "bd9e6161c2ec8af153a9102587da07bd034d34a16ea30c105d809d1876f8e487",
+    "textures/clay_plaster_diff_2k.jpg": "e7ed1892b319d8a1ddb8b95242cc8b9d627bd2a558ec107da174a463f3dbc561",
+    "textures/clay_plaster_nor_gl_2k.jpg": "126f8d299022ed26fa70e0fa213d2b34db58e1f9aced1ee571902b575dced754"
+  },
+  "rough_linen": {
+    "rough_linen.bin": "50f832d997ce0632a9a68667db6e64d498d92c6320163a693583afd67de912ad",
+    "scene.gltf": "c5cfe3f015d6f3777fc3508e72a84c5b0c139d7444c1b911604704378ae3fa06",
+    "textures/rough_linen_arm_2k.jpg": "c5f29705fc1843c15f48ca187bec1d8b61bccb5859cbbf9a8b793eb172f0593b",
+    "textures/rough_linen_diff_2k.jpg": "e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4",
+    "textures/rough_linen_nor_gl_2k.jpg": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6",
+    "textures/rough_linen_spec_ior_2k.jpg": "542282f03c86694803178fe3d7510641a959d64a5a3ed3af39c0499dfb468908"
+  },
+  "tea_set_01": {
+    "scene.gltf": "c75b639cc1327c9bf44fee11b1e50ac7fd1c4ea8b56eb0ff98c5bc93d9d76c26",
+    "tea_set_01.bin": "5ddd90f031a71832842f9030c2f7f0aa07b2c96f3d3cc4aa5cfaa5dbb14aa7b0",
+    "textures/tea_set_01_arm_2k.jpg": "f74ea16141becbcea8ab9aad02dd7e077c8acab307d126ff73750cf127e62bc7",
+    "textures/tea_set_01_diff_2k.jpg": "3ee0b64baddfe9fe19883a323629785a4914d64313a0b9eb4375058f4786fcc4",
+    "textures/tea_set_01_nor_gl_2k.jpg": "79aa99b7e50d47cc2854f57ca57979722d110b998d126d5b058239ae61a85bef"
+  },
+  "vintage_pocket_watch": {
+    "scene.gltf": "f8c2befc0da3a214cb5635c57ebdcbe7858fc3cf6e36a035927d60f401818436",
+    "textures/vintage_pocket_watch_arm_2k.jpg": "c3439c39a48a13ebf5b924160b101ee6541664687a12c1dd14311e54daf46797",
+    "textures/vintage_pocket_watch_diff_2k.jpg": "4ceee8c0fb589e5ad94dee89b70db18b3f48d89df095e8361ca7de18c0469836",
+    "textures/vintage_pocket_watch_nor_gl_2k.jpg": "49d629ff4e391d0ff8c90085482f6d08c33197a082d63f9b586f66758af78a34",
+    "vintage_pocket_watch.bin": "26333e636f635d835db0982aea2dbbab5aa2943f5a9726fd390dd158d4ebb2c6"
+  },
+  "wood_table_001": {
+    "scene.gltf": "804483431aa9ac3207b3b1fe11fa927cede229ff215fbe80a1da4076e5c9d3f2",
+    "textures/wood_table_001_diff_2k.jpg": "63ae5cd186197b40f18bc020fe2b652bb08df4d9fc6240c6cbf8a7e3bc32c096",
+    "textures/wood_table_001_nor_gl_2k.jpg": "d56f02c911391267ddc6adc92e8a5bc29b9803196e8d57ad5b9702e6c842dc28",
+    "textures/wood_table_001_rough_2k.jpg": "c788876d80e4d96598590631f8de92447fb1b0ba1265a812514ee717d270ac3e",
+    "wood_table_001.bin": "83d49faf2089b5e89e3985a6c9817dae3be7e8ff2267be57dc241cc5b2f6cb7d"
+  },
+  "wood_table_worn": {
+    "scene.gltf": "60843da2560d68deb6ac73a47053d8e6904c380173202103500bfd7029a5358a",
+    "textures/wood_table_worn_diff_2k.jpg": "165cdba449d56ea8e9675116622b95d7af372b7d7c47b8a98a03fcc630f1d51c",
+    "textures/wood_table_worn_nor_gl_2k.jpg": "a90aaa321194fb41d6e44776c6ee88134e4be416051357a3c9e323cc447c4cf0",
+    "textures/wood_table_worn_rough_2k.jpg": "4263780c4b7737b8714eefcbda1b43c28f8e1e0ee2b797c125521cbe6e3889dd",
+    "wood_table_worn.bin": "e8599aa11635fe79959ba1a1034485fa73ffac7f101aefd2653c08b0d805834d"
+  }
+}

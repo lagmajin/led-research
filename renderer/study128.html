@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝋燭のある食卓　分光照明実験 128</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3efe7;--paper:#131514;--soft:#a9aca5;--line:#393b36;--accent:#efc68a}
+body{margin:0;background:var(--paper);font:14px/1.65 system-ui,"Yu Gothic UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,select,a{color:inherit;font:inherit}
+button,select{cursor:pointer;border:1px solid transparent;background:none}
+button:hover,select:hover,a:hover{color:var(--accent)}
+a{text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{max-width:1850px;margin:auto;padding:0 clamp(15px,3.3vw,68px) 36px}
+header,nav,.controls,.switch,.title,.row,.actions,footer{display:flex;align-items:center;gap:10px}
+header,footer,.title,.controls,.row{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+header a{font-size:12px;color:var(--soft);text-decoration:none}
+.brand{letter-spacing:.17em;font:12px Georgia,serif;letter-spacing:.19em;color:var(--accent)}
+.brand b{color:var(--ink);font:inherit;border-left:1px solid #6a6457;padding-left:16px;margin-left:14px}
+.title{padding:22px 0 17px;flex-wrap:wrap}
+h1,h2,figure,p,dl,dd{margin:0}
+h1{font-size:clamp(23px,2.1vw,36px);font-weight:500;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.055em}
+nav{gap:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+nav button{padding:7px 4px;color:var(--soft);border-bottom:1px solid transparent}
+nav button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent)}
+article{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:clamp(18px,2.3vw,40px)}
+figure{min-width:0}
+#picture{position:relative;isolation:isolate;background:#080908;aspect-ratio:16/9;overflow:hidden;touch-action:none;user-select:none;cursor:ew-resize;--x:46%;--scale:1;--moveX:0px;--moveY:0px}
+#picture:fullscreen{width:100vw;height:100vh}
+#picture .layer{position:absolute;inset:0;overflow:hidden}
+.layer img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transform:translate(var(--moveX),var(--moveY)) scale(var(--scale));transform-origin:center}
+#fore{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#picture[data-view=b] #fore,#picture[data-view=a] #back,#picture:not([data-view=split]) #slide{display:none}
+#picture[data-view=a] #fore{clip-path:none}
+#picture[data-view=pair] #fore{clip-path:none;inset:0 50% 0 0}
+#picture[data-view=pair] #back{inset:0 0 0 50%}
+#picture[data-view=pair]{aspect-ratio:2.45;background:#0b0c0b;cursor:auto}
+#picture[data-view=a],#picture[data-view=b]{cursor:zoom-in}
+#picture.zoom{cursor:grab}
+#slide{position:absolute;left:var(--x);height:100%;width:1px;background:#fff9e3c9;box-shadow:0 0 3px #0005}
+#slide:after{content:"‹  ›";white-space:pre;font-size:18px;position:absolute;left:0;top:50%;transform:translate(-50%,-50%);border:1px solid #ffffffa8;color:white;border-radius:50%;width:34px;height:34px;text-align:center;line-height:31px;background:#1819169c;backdrop-filter:blur(3px)}
+#missing{position:absolute;inset:0;background:#191b19;display:grid;place-content:center;text-align:center;padding:18px;color:var(--soft)}
+#missing[hidden]{display:none}
+#fs{position:absolute;top:12px;right:12px;background:#1516197a;color:white;border-radius:3px;width:33px;height:33px;display:grid;place-items:center;opacity:.7}
+#fs:hover{opacity:1}
+.controls{flex-wrap:wrap;margin:14px 0}
+.switch,.actions{gap:2px}
+.switch{border:1px solid var(--line);border-radius:5px;padding:2px}
+.switch button,.actions button{padding:5px 12px;border-radius:3px;color:var(--soft);font-size:13px}
+.switch button[aria-pressed=true]{color:var(--ink);background:#383a36}
+.actions button{border:1px solid var(--line);color:var(--ink)}
+#zoomLabel{font-size:12px;color:var(--soft);width:44px;text-align:center}
+.legends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.legends>div{display:grid;gap:6px;grid-template-columns:22px minmax(0,1fr) auto;align-items:center}
+.legends b,.letter{font:italic 16px Georgia;color:var(--accent)}
+select{border:1px solid var(--line);border-radius:4px;padding:9px 7px;width:100%;min-width:0;background:#1b1e1b;text-overflow:ellipsis}
+.legends a{font-size:12px;color:var(--soft)}
+figcaption{padding:12px 0;font-size:12px;color:var(--soft)}
+aside{min-width:0;border-top:1px solid var(--line)}
+h2{font-weight:500;font-size:18px;line-height:1.55;margin:14px 0}
+#detail{color:#c5c6bf;font-size:13px;line-height:1.85}
+.eyebrow{color:var(--soft);font-size:11px;letter-spacing:.14em}
+#cases{display:flex;flex-direction:column;margin:0 0 22px}
+#cases button{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;text-align:left;gap:10px;line-height:1.45;color:#bec1b9}
+#cases button img{width:72px;aspect-ratio:16/9;object-fit:cover;filter:brightness(.76);background:#292c27}
+#cases button[aria-pressed=true]{color:var(--accent)}
+#cases button[aria-pressed=true] img{filter:none;outline:1px solid var(--accent);outline-offset:1px}
+#cases button:after{content:"›";margin-left:auto}
+#fact{font:24px/1.25 Georgia,"Yu Mincho",serif;color:var(--accent);padding:16px 0 6px}
+#unit,#source{font-size:12px;color:var(--soft)}
+#source{margin-top:14px}
+#chart{margin:14px 0 0}
+#chart svg{width:100%;height:auto;display:block;max-height:205px}
+#chart figcaption{color:var(--soft);font-size:12px;line-height:1.65}
+#details{display:flex;gap:8px;flex-wrap:wrap}
+#details button{border-bottom:1px solid var(--line);color:var(--accent);padding:5px 1px;font-size:13px}
+#details button:hover{border-color:currentColor}
+footer{margin-top:25px;border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap;color:var(--soft);font-size:12px}
+#refs{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:990px){article{grid-template-columns:1fr}#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}aside{padding-top:4px}#cases button{font-size:13px}#cases button img{width:57px}}
+@media(max-width:650px){.title{gap:7px;padding:14px 0}header{padding:11px 0}.brand{font-size:10px}.brand b{padding-left:8px;margin-left:8px}nav{width:100%;gap:14px;font-size:13px}.controls{gap:9px}.legends{grid-template-columns:1fr;gap:7px}#picture[data-view=pair]{aspect-ratio:4/5}#picture[data-view=pair] #fore{inset:0 0 50% 0}#picture[data-view=pair] #back{inset:50% 0 0 0}.switch button,.actions button{padding:4px 7px}.actions{margin-left:auto}#cases button img{width:46px}#cases button:after{content:none}#cases button{gap:7px}header a{font-size:11px}select{font-size:13px}}
+</style>
+<main>
+<header><div class="brand">LIGHT STUDIES <b>Nº 128</b></div><a href="../experiments/combustion/128-candle-study/note.md">実験ノート ↗</a></header>
+<div class="title"><h1>蝋燭のある食卓</h1><nav aria-label="比較テーマ"></nav></div>
+<article>
+<figure>
+<div id="picture" data-view="b" tabindex="0" aria-label="比較画像。左右キーで境界を移動。ダブルクリックで拡大。">
+<div class="layer" id="back"><img id="b" draggable="false" alt=""></div>
+<div class="layer" id="fore"><img id="a" draggable="false" alt=""></div>
+<div id="slide"></div>
+<div id="missing" hidden>画像を読み込めません。<br>実験ノートの再現手順をご確認ください。</div>
+<button id="fs" title="全画面表示" aria-label="全画面表示"><svg fill="none" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.5"><path d="M3 8V3H8M12 3H17V8M3 12V17H8M12 17H17V12"/></svg></button>
+</div>
+<div class="controls">
+<div class="switch" id="view"><button data-value="a">A</button><button data-value="split">スライド</button><button data-value="b">B</button><button data-value="pair">並べる</button></div>
+<div class="actions">
+<button id="out" aria-label="縮小">−</button><span id="zoomLabel">1×</span><button id="in" aria-label="拡大">＋</button><button id="native" title="表示1画素に画像1画素">等倍</button><button id="reset">全体</button>
+</div>
+</div>
+<div class="legends">
+<div><b>A</b><select id="pa" aria-label="左の画像"></select><a id="la" target="_blank" rel="noopener">原寸 ↗</a></div>
+<div><b>B</b><select id="pb" aria-label="右の画像"></select><a id="lb" target="_blank" rel="noopener">原寸 ↗</a></div>
+</div>
+<figcaption id="hint">ドラッグで境界を移動。拡大中は画像をドラッグして移動、境界をつかんで比較。A・Bキーで切替。</figcaption>
+<div id="details"></div>
+</figure>
+<aside><div id="cases"></div><div class="eyebrow" id="topic"></div>
+<h2 id="claim"></h2><p id="detail"></p><div id="fact"></div><div id="unit"></div><figure id="chart"></figure><p id="source"></p></aside>
+</article>
+<footer><span>分光パストレーシング　1920 × 1080　線形HDRを別途保存</span>
+<div id="refs"><a href="oled127.html">前回のOLED</a><a href="https://polyhaven.com/a/comfy_cafe">Comfy Café</a><a href="https://polyhaven.com/a/warm_bar">Warm Bar</a><a href="https://github.com/lagmajin/raytracing-research/issues/64">レイトレの検証項目</a></div></footer>
+</main>
+<script src="output128/profiles.js"></script>
+<script src="study128_gallery.js"></script>
+</html>
