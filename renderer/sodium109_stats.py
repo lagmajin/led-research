@@ -38,5 +38,9 @@ for key, directory, seed in cases:
             "stderr_p95": float(np.quantile(err, 0.95)),
         }
     result["cases"][key] = entry
+if DEST.exists():
+    previous = json.loads(DEST.read_text(encoding="utf8"))
+    if "srf_trial" in previous:
+        result["srf_trial"] = previous["srf_trial"]
 DEST.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
 print("wrote", DEST)
