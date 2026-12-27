@@ -254,6 +254,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 178 | [キセノンの校正後変動](experiments/discharge/178-xenon-drift/note.md) | ドリフトの影響 | A+B+D | 0.002低下で旧誤認証率0.240%以上 |
 | 179 | [天空方向別の寄与](experiments/radiometry/179-sectors/note.md) | 単一領域の減光で合うか | A+B+D+E | 方位180〜225°の低空が最良でも最大誤差10.77% |
 | 179 | [キセノンの再校正](experiments/discharge/179-xenon-recheck/note.md) | 何回分残すか | A+B+D | 合成試験で直近11回の条件付き検出力81.26% |
+| 180 | [低空の欠測補間](experiments/radiometry/180-horizon/note.md) | 低空の欠測が主因か | A+B+D+E | 隠したセルの誤差32.3→28.1%、席2は太陽除外半径の影響大 |
+| 180 | [キセノン認証中の変動](experiments/discharge/180-xenon-live/note.md) | 中央で校正できるか | A+B+D | 合成一定条件の検出力18.33→74.63% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

@@ -95,7 +95,7 @@ N = 128
 M = 360
 
 
-def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360):
+def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360, horizon="median"):
     def time_delta(f):
         a, b, c = map(int, f.name.split("_")[4].split(".")[0].split("-"))
         return abs(a * 3600 + b * 60 + c - h * 3600)
@@ -121,6 +121,18 @@ def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_
         valid &= cosine < np.cos(np.radians(mask))
     # Replace missing horizon and solar cap by the median at that elevation.
     bins = np.nanmedian(np.where(valid, grid, np.nan), axis=1)
+    if horizon == "upper":
+        # Walk up the same azimuth, skipping masked circumsolar samples.
+        z = np.arange(N)[:, None]
+        upper = np.minimum.accumulate(np.where(valid, z, N)[::-1], axis=0)[::-1]
+        use = (grid <= 0) & (mu < .25) & (upper < N)
+        if exclude:
+            use &= cosine < np.cos(np.radians(mask))
+        neighbor = np.take_along_axis(grid, np.minimum(upper, N-1), axis=0)
+        grid = np.where(use, neighbor, grid)
+        valid |= use
+    elif horizon != "median":
+        raise ValueError("horizon must be median or upper")
     grid = np.where(valid, grid, bins[:, None])
     grid /= 2 * np.mean(grid * mu)
     assert np.isfinite(grid).all()
