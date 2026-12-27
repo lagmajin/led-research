@@ -131,7 +131,7 @@ class LightField:
         return dr.power(dr.clip(value, 0.0, 1.0), 550.0 / w)
 
 
-def register(values=None, model="soot", ch_scale=1.0, bent=False):
+def register(values=None, model="soot", ch_scale=1.0, bent=False, hit_filter=None, connections=True):
     field = LightField(
         generate(model=model) if values is None else values, ch_scale=ch_scale, bent=bent, model=model
     )
@@ -199,13 +199,20 @@ def register(values=None, model="soot", ch_scale=1.0, bent=False):
             self.inner.set_shape(self._shape)
 
         def eval(self, si, active=True):
-            return self.inner.eval(si, active) * self.spectral(si.p, si.to_world(si.wi), si.wavelengths)
+            result = self.inner.eval(si, active) * self.spectral(si.p, si.to_world(si.wi), si.wavelengths)
+            if hit_filter is not None:
+                result = dr.select(hit_filter(si), result, 0.)
+            return result
 
         def sample_direction(self, it, sample, active=True):
             ds, wt = self.inner.sample_direction(it, sample, active)
+            if not connections:
+                return ds, mi.Spectrum(0.)
             return ds, wt * self.spectral(ds.p, -ds.d, it.wavelengths)
 
         def eval_direction(self, it, ds, active=True):
+            if not connections:
+                return mi.Spectrum(0.)
             return self.inner.eval_direction(it, ds, active) * self.spectral(ds.p, -ds.d, it.wavelengths)
 
         def pdf_direction(self, it, ds, active=True):

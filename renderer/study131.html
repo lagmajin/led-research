@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>茶面を通る光　131 ｜ Light studies</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#edbe89;--quiet:#b2bbc3;--line:#394148}
+body{background:#141719;color:#f4f1eb;margin:0;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1500px;width:94%;margin:auto;padding:20px 0 52px}
+header,nav,footer,.bar,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;letter-spacing:.1em;font-size:13px}
+h1,h2{font-family:Georgia,"Yu Mincho",serif;font-weight:500;margin:.6em 0}
+h1{font-size:clamp(25px,3vw,44px)}
+h2{font-size:25px}
+button,a{color:inherit;font:inherit;cursor:pointer}
+a{color:var(--accent);text-underline-offset:4px}
+button{border:1px solid var(--line);background:#202427;padding:6px 13px;border-radius:4px}
+button:hover,button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+nav{justify-content:flex-start;gap:6px;margin-bottom:12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:25px}
+.frame{display:grid;position:relative;background:#090b0c;aspect-ratio:16/9;overflow:hidden}
+.frame img{grid-area:1/1;width:100%;height:100%;min-width:0;object-fit:contain;position:absolute}
+#b{clip-path:inset(0 0 0 var(--x))}
+#marker{position:absolute;left:var(--x);inset-block:0;border-left:1px solid white;pointer-events:none}
+#slider{cursor:ew-resize;opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%}
+.frame:focus-within{outline:2px solid var(--accent)}
+.bar{margin-top:10px}
+.controls{justify-content:flex-start;gap:5px}
+.label,small,footer,p{color:var(--quiet)}
+.label{font-size:12px;letter-spacing:.1em;color:var(--accent)}
+section{margin:24px 0 10px;border-top:1px solid var(--line)}
+strong{color:var(--accent);font-weight:550}
+aside{border-left:1px solid var(--line);padding-left:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row img{width:100%;display:block}
+figure{margin:0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+td,th{padding:7px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--quiet)}
+.flow{overflow:auto}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+svg{display:block;width:100%}
+#path img{image-rendering:pixelated}
+#pol img{width:100%}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
+@media(max-width:1000px){.hero,.panel{grid-template-columns:1fr;gap:12px}aside{padding:0;border:none}}
+@media(max-width:640px){.row{grid-template-columns:1fr}body{font-size:14px}button{padding:5px 8px}.bar{gap:6px}}
+</style>
+<main>
+<header><span>LIGHT STUDIES　 /　 131</span><a href="study128.html#review130">130　前回の食卓</a></header>
+<h1>紅茶の液面を通る光</h1>
+<nav id="nav"></nav>
+<div class="hero">
+<div>
+<div class="frame" id="frame" style="--x:50%">
+<img id="a" alt="A 従来法"><img id="b" alt="B 屈折をガイドにした重点抽選">
+<div id="marker"></div><input type="range" id="slider" min="0" max="100" value="50" aria-label="比較境界">
+</div>
+<div class="bar"><a id="left" target="_blank">A　従来法 ↗</a>
+<div class="controls"><button data-x="100">A</button><button data-x="50">比較</button><button data-x="0">B</button></div>
+<a id="right" target="_blank">B　重点抽選 ↗</a></div>
+<small>左右にドラッグして比較。画像名から原寸で開けます。両方とも同じ紅茶・銀器・露出です。</small>
+</div>
+<aside><div class="label">1920 × 1080　 /　 CUDA</div><h2 id="title"></h2><div id="counts"></div><p id="desc"></p>
+<a href="output128/q131-full0-linear.exr">A の線形HDR</a>　<a href="output128/q131-full1-linear.exr">B の線形HDR</a></aside>
+</div>
+<section>
+<h2>食器の縁と液面を拡大</h2>
+<div class="row"><figure>A　従来法<canvas id="ca"></canvas></figure><figure>B　重点抽選<canvas id="cb"></canvas></figure></div>
+<p>全景と連動した320 × 128画素の切り出し。数値を測ったのは、この中の液面中央140 × 25画素です。</p>
+<div class="flow"><table id="measures"></table></div>
+<p>偶数・奇数の描画ブロックを分け、画素ごとの線形Yの絶対差を集計。表は描画値の10⁶倍。独立した正解画像に対する誤差ではありません。</p>
+</section>
+<section>
+<h2>どの経路で点が生まれるか</h2>
+<nav id="routes"></nav>
+<div class="row" id="path"><figure>A　従来法<img id="ra" alt="経路別の輝度 A"></figure><figure>B　重点抽選<img id="rb" alt="経路別の輝度 B"></figure></div>
+<p id="about"></p>
+<p>前回の吸収係数を使った別試験。8,192 spp、各140 × 25画素を6倍に拡大。輝度表示は共通の逆双曲線正弦で圧縮し、25 × 10⁻⁶以上を白で表示。経路ごとに露出は変えていません。</p>
+</section>
+<section class="panel">
+<div><h2>紅茶20試料の透過率</h2><svg id="plot" viewBox="0 0 540 230" role="img" aria-label="360から740 nm、紅茶の透過率と試料間の幅"></svg>
+<p>橙は20曲線から選んだ1試料。帯は試料の10〜90パーセンタイル。<a href="https://eoq.hu/evik/evik20-1.pdf#page=37">Siposらの図3</a>から読み取った値で、セル長と濃さの校正は未了です。</p></div>
+<div id="pol"><h2>銀器の研磨方向</h2><nav id="silver"></nav><a id="enlarge" target="_blank"><img id="spoon" alt="研磨方向を変えたスプーン"></a><nav id="angle"></nav><p>全景の切り出しは2,048 spp。形状を見やすくするため接写はピンホールで512 spp。粗さの向きと細い筋の分布を順に変更。銀器そのものを測定したものではありません。</p></div>
+</section>
+<footer><a href="../experiments/combustion/131-tea-paths/note.md">前提・検証・限界</a><a href="https://polyhaven.com/a/comfy_cafe">Poly Haven / Comfy Café</a><span>分光パストレーシング　研究用の比較</span></footer>
+</main>
+<script src="output128/board131.js"></script>
+<script src="study131.js"></script>
+</html>
