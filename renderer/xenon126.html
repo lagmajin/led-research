@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Xe 126</title>
+<style>body{background:#111;color:white;text-align:center;font-family:sans-serif}button{margin:6px;padding:10px}button[aria-pressed=true]{background:#fed184}img{width:min(1920px,100%)}</style>
+<p>キセノン 150 W 級　鏡径 120 mm　スクリーンまで 10 m　横幅 960 mm</p>
+<button>1 点光源</button><button>2 有限アーク</button><button>3 有限アーク +1 mm</button>
+<p id="reading"></p><img alt="スクリーンへの反射光">
+<script>
+function show(i){
+ document.querySelector('img').src='output126/'+['point','arc','offset'][i]+'.png';
+ document.querySelector('#reading').textContent='中央半径 10 mm 平均 '+[60990,20040,7409][i]+' lx';
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+document.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(j));
+onkeydown=e=>{if(/^[123]$/.test(e.key))show(+e.key-1)};
+show(1);
+</script>
