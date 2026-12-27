@@ -270,6 +270,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 186 | [キセノン校正後の過渡応答](experiments/discharge/186-xenon-delay/note.md) | 直後の変動を扱えるか | A+B+D+E | 待機0.25、時定数0.125で検出力64.42→68.37% |
 | 187 | [太陽高度と副像](experiments/radiometry/187-altitude/note.md) | 昼に外挿できるか | A+B+D+E | 21組中13組が逆側、別日11組の置換で悪化 |
 | 187 | [校正後の不連続変化](experiments/discharge/187-xenon-jump/note.md) | 跳びの上限と校正時刻 | A+B+D+E | 0.001654以上で観測後校正が最適 |
+| 188 | [同日連続HDRと副像](experiments/radiometry/188-series/note.md) | 両側が同時に現れるか | A+B+D+E | 40%で7件、50%で0件。XXXの意味は未確認 |
+| 188 | [校正前後の跳び](experiments/discharge/188-xenon-policy/note.md) | 校正位置と判定閾値 | A+B+D+E | 候補配置13617→801 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
