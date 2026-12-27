@@ -190,6 +190,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 146 | [キセノンの読出しドリフト](experiments/discharge/146-xenon-drift/note.md) | 暗測定1回で補正できるか | A+B+C+D | 直線ドリフトなら読出し8→7回、二次変動で破綻 |
 | 147 | [実写と遮光幅](experiments/radiometry/147-photo/note.md) | 写真推定幅は影と照度を両方改善するか | A+B+D+E | 111 mmで照度MAEは3492→3162 lx、影のずれは5.08→6.58 px |
 | 147 | [キセノンの二次ドリフト](experiments/discharge/147-xenon-curvature/note.md) | 暗測定2回で二次項を除けるか | A+B+C+D | 合成条件で読出し9→8回、時刻丸めで偏りが残る |
+| 148 | [実写HDRとカメラ応答](experiments/radiometry/148-hdr/note.md) | 見た目と測光の差を分けられるか | A+B+D+E | 別3日時RGB誤差86.70→23.32、照度は改善せず |
+| 148 | [キセノンの周期誤差](experiments/discharge/148-xenon-clock/note.md) | 周期誤差相殺と読出し雑音は両立するか | A+B+C+D | 周期の別校正で読出し8→6回 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
