@@ -1,0 +1,9 @@
+{
+  "per_pass_spp": 1024,
+  "passes": 16,
+  "mask_pixels": 1765118,
+  "noise_8192_linear_rgb_rms_proxy": 2.314786433998961e-05,
+  "noise_16384_linear_rgb_rms_proxy": 1.634541513340082e-05,
+  "ratio_16384_to_8192": 0.7061305642127991,
+  "warning": "Noise proxies are independent split differences; their ratio is not a physical accuracy measurement. OptiX images are display only."
+}

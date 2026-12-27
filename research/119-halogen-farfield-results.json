@@ -1,0 +1,97 @@
+{
+  "rays_per_seed": 100000,
+  "seeds": 4,
+  "events": 128,
+  "backend": "table",
+  "measured_forward_flux_lm": 137.71060067810882,
+  "results": {
+    "bare": {
+      "leads": false,
+      "glass": false,
+      "weighted_escape": 0.5871068408589559,
+      "expected_output_lm_at_fixed_source": 137.92586100706797,
+      "source_lm_to_match_measured_forward_flux": 234.5579902912285,
+      "full_rmse": 0.239991967872152,
+      "odd_rmse": 0.23956241812180426,
+      "remaining_by_seed": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "trace_wall_s": [
+        0.04731519997585565,
+        0.005491800024174154,
+        0.005337500013411045,
+        0.005585199920460582
+      ],
+      "glass_interactions_mean_on_escaped": 0.0
+    },
+    "lead": {
+      "leads": true,
+      "glass": false,
+      "weighted_escape": 0.5673791531380048,
+      "expected_output_lm_at_fixed_source": 133.291341145896,
+      "source_lm_to_match_measured_forward_flux": 242.71353629486134,
+      "full_rmse": 0.24146168239251786,
+      "odd_rmse": 0.24033137524678222,
+      "remaining_by_seed": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "trace_wall_s": [
+        0.03746809996664524,
+        0.005458800005726516,
+        0.00572479993570596,
+        0.007901499979197979
+      ],
+      "glass_interactions_mean_on_escaped": 0.0
+    },
+    "glass": {
+      "leads": false,
+      "glass": true,
+      "weighted_escape": 0.569120656996366,
+      "expected_output_lm_at_fixed_source": 133.7004633062854,
+      "source_lm_to_match_measured_forward_flux": 241.97083515629294,
+      "full_rmse": 0.2550909986482565,
+      "odd_rmse": 0.2573364073331528,
+      "remaining_by_seed": [
+        98,
+        106,
+        112,
+        69
+      ],
+      "trace_wall_s": [
+        0.08522120001725852,
+        0.03977949998807162,
+        0.03887289995327592,
+        0.04110420006327331
+      ],
+      "glass_interactions_mean_on_escaped": 3.8760062260229358
+    },
+    "both": {
+      "leads": true,
+      "glass": true,
+      "weighted_escape": 0.5487595633014648,
+      "expected_output_lm_at_fixed_source": 128.917140777108,
+      "source_lm_to_match_measured_forward_flux": 250.94888524513343,
+      "full_rmse": 0.25644344544051695,
+      "odd_rmse": 0.25857344806548915,
+      "remaining_by_seed": [
+        56,
+        67,
+        69,
+        43
+      ],
+      "trace_wall_s": [
+        0.07757889991626143,
+        0.034861500025726855,
+        0.03650530008599162,
+        0.03932790004182607
+      ],
+      "glass_interactions_mean_on_escaped": 3.7986911245040993
+    }
+  }
+}

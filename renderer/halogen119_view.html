@@ -1,0 +1,7 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>ハロゲン器具のカプセル・導線比較</title>
+<style>body{background:#161616;color:#ddd;font:16px sans-serif;max-width:1200px;margin:auto}img{width:100%}button{padding:.5em;margin:.3em}.warn{color:#ffcf85}</style>
+<h1>仮想カプセル・導線：フルHD比較</h1>
+<p>同じシーン・光源出力・露出・16,384 spp。GPU OptiX デノイズは比較用表示であり、微細な構造を変える場合があります。</p>
+<button onclick="im.src='output119-final/baseline-denoised.png'">従来・デノイズ</button><button onclick="im.src='output119-final/new-denoised.png'">カプセルと導線・デノイズ</button><button onclick="im.src='output119-final/baseline-raw.png'">従来・未処理</button><button onclick="im.src='output119-final/new-raw.png'">新モデル・未処理</button><button onclick="im.src='output119-final/new-8192-raw.png'">新モデル 8192 spp・未処理</button>
+<img id="im" src="output119-final/new-denoised.png" alt="屋内のハロゲン照明の比較画像">
+<p class="warn">寸法・材質は仮定であり、公開器具の形状実測ではありません。画像のパストレーサは屈折を経る経路に欠落があり得るため、光学的な正解画像を意味しません。スペクトルは公開グラフの読取値です。</p></html>

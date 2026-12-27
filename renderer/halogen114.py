@@ -101,6 +101,8 @@ def main():
     p.add_argument('--tilt-deg',type=float,default=0.,help='assumed filament rotation about x, degrees')
     p.add_argument('--sampler',choices=('independent','ldsampler','multijitter'),default='independent')
     p.add_argument('--rr-depth',type=int,default=5,help='Russian roulette starts at this path depth')
+    p.add_argument('--capsule',action='store_true',help='add assumed thin dielectric capsule')
+    p.add_argument('--leads',action='store_true',help='add assumed bent absorbing leads')
     a = p.parse_args()
     if not 2.5<a.inner_top_mm<20 or not 0<a.reflectance<=1 or a.source_lm<=0:p.error('invalid assumed geometry or reflectance')
     if a.mirror_facets<8 or a.mirror_facets>1024 or abs(a.tilt_deg)>15 or a.rr_depth<1:p.error('invalid facet count, filament tilt, or roulette depth')
@@ -118,6 +120,9 @@ def main():
     profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
     mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
     mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=a.mirror_facets if a.model=='physical' else 64,inner_top=a.inner_top_mm/1000)
+    if a.capsule or a.leads:
+        import halogen119_geometry
+        capsule_mesh=a.output/'capsule.ply';halogen119_geometry.capsule_mesh(capsule_mesh)
     w=np.arange(380.,731.)
     if a.spectrum=='gamma-chart':
         values=gamma_chart_spectrum(w)
@@ -151,6 +156,8 @@ def main():
                 obj[f'halogen_reflector_{idx}']={'type':'ply','filename':str(mesh.resolve()),'to_world':mi.ScalarTransform4f.translate([x,y,z]),'bsdf':{'type':'twosided','material':metal}}
                 if a.model=='physical':
                     obj[f'halogen_back_{idx}']={'type':'disk','to_world':mi.ScalarTransform4f.translate([x,y,z+.039]) @ mi.ScalarTransform4f.scale(a.inner_top_mm/1000),'bsdf':{'type':'twosided','material':{'type':'diffuse','reflectance':{'type':'uniform','value':0}}}}
+                if a.capsule or a.leads:
+                    halogen119_geometry.add_shapes(obj,mi,capsule_mesh,(x,y,z),capsule=a.capsule,lead=a.leads,prefix=f'fixture{idx}_',tilt_deg=a.tilt_deg)
                 # Tiny visible glowing helix: separately added visual energy,
                 # not the source of the measured-profile projection.
                 for j in range(20):
@@ -174,7 +181,7 @@ def main():
     sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--sampler',a.sampler,'--seed',str(a.seed),'--output',str(a.output)]
     runpy.run_path(str(ROOT/'office_mixed_lighting.py'),run_name='__main__')
     source={'gamma-chart':'Gamma GU10 spectrum chart digitized at 10 nm; relative only, absolute scale not validated','measured':'Dedolight Aspheric2 TU L1 3400K Flood; separate product','blackbody':'ideal blackbody 2620K; surrogate'}[a.spectrum]
-    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'sampler':a.sampler,'rr_depth':a.rr_depth,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror_facets':a.mirror_facets,'tilt_deg':a.tilt_deg,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
+    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'sampler':a.sampler,'rr_depth':a.rr_depth,'capsule':a.capsule,'leads':a.leads,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror_facets':a.mirror_facets,'tilt_deg':a.tilt_deg,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
 
 
 if __name__=='__main__': main()
