@@ -1,0 +1,35 @@
+{
+  "correction_spp": 16384,
+  "base_spp": 16384,
+  "max_null_cap_alpha": 0.0,
+  "correction_mean_rgb": [
+    1.945142320000622e-05,
+    5.845498573583363e-06,
+    4.3470556625804474e-07
+  ],
+  "correction_nonzero_pixels": 4587,
+  "correction_8192_split_noise_rms_rgb": 0.00012230055290274322,
+  "correction_16384_split_noise_rms_rgb": 7.717073458479717e-05,
+  "noise_ratio_16384_to_8192": 0.6309925317764282,
+  "mask_pixels": 1765104,
+  "correction_render_seconds": [
+    3.114191300002858,
+    3.8256995000410825,
+    4.278708699974231,
+    3.0337157999165356,
+    2.9465708000352606,
+    2.9657253000186756,
+    3.0700246000196785,
+    3.008142999955453,
+    3.657837299979292,
+    2.9086141999578103,
+    2.952576700015925,
+    2.948285900056362,
+    2.9180701000150293,
+    2.909209299948998,
+    2.9323155999882147,
+    2.9470381999854
+  ],
+  "correction_total_seconds": 50.416726299910806,
+  "warning": "Experimental first-non-null delta class; no general overlap, finite-depth, MIS, medium or polarization proof. Linear sum is saved without clipping; PNG clips for display. Split noise cannot detect bias."
+}

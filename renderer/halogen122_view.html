@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>カプセル内の導線・遮蔽比較</title>
+<style>body{background:#161616;color:#ddd;font:16px sans-serif;max-width:1200px;margin:auto}img{width:100%}button{padding:.5em;margin:.3em}.warn{color:#ffcf85}</style>
+<h1>導線の遮蔽：オフィス・フルHD</h1>
+<p>同じ仮定のカプセルと光源入力、16,384 spp、固定露出。別々の乱数で描画。デノイズは表示用。</p>
+<button onclick="im.src='output122-office/leads-denoised.png'">導線あり</button><button onclick="im.src='output122-office/no_leads-denoised.png'">導線なし</button><button onclick="im.src='output122-office/leads-raw.png'">導線あり・未デノイズ</button><button onclick="im.src='output122-office/no_leads-raw.png'">導線なし・未デノイズ</button>
+<p>カメラ側デルタ経路の補正を実験的に追加（線形加算・未デノイズ）</p>
+<button onclick="im.src='output122-office/experimental-sum-8192-raw.png'">補正 8,192 spp</button><button onclick="im.src='output122-office/experimental-sum-raw.png'">補正 16,384 spp</button><button onclick="im.src='output122-office/experimental-correction-raw.png'">補正パス単体</button>
+<img id="im" src="output122-office/leads-denoised.png" alt="ハロゲン照明によるオフィスの画像">
+<p class="warn">導線の比較は既存の粒子追跡で、新しい曲面接続を統合した画像ではありません。試験的な補正はカメラ側の一部経路を追加しますが、激しい点状ノイズがあり、一般の光路の重複・欠落は未検証です。どの画像も実器具の内部寸法は仮定です。</p></html>

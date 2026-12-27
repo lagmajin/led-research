@@ -1,0 +1,172 @@
+{
+  "geometry": {
+    "inner_m": 0.75,
+    "outer_m": 1.0,
+    "source_z_m": 0.4,
+    "plane_z_m": 3.0,
+    "ior": 1.46,
+    "target_radius_m": 0.65,
+    "halfwidth_m": 0.04,
+    "blocker_plane_z_m": 2.0,
+    "blocker_annulus_m": [
+      0.2,
+      0.5
+    ]
+  },
+  "roots": [
+    {
+      "theta_rad": 0.25740886816788505,
+      "r": 0.649999999999999,
+      "derivative": 2.6301424625174707,
+      "derivative_half_step": 2.6301424624564085,
+      "relative_step_difference": 2.3216334181896295e-11,
+      "weight": 0.9312839686879858,
+      "blocked": false,
+      "probability_density_per_m": 0.045070223958462226
+    }
+  ],
+  "roots_blocked": [
+    {
+      "theta_rad": 0.25740886816788505,
+      "r": 0.649999999999999,
+      "derivative": 2.6301424625174707,
+      "derivative_half_step": 2.6301424624564085,
+      "relative_step_difference": 2.3216334181896295e-11,
+      "weight": 0.9312839686879858,
+      "blocked": true,
+      "probability_density_per_m": 0.0
+    }
+  ],
+  "walks": [
+    {
+      "seed": 12201,
+      "photons": 800000,
+      "all_hits": 2974,
+      "primary": 2880,
+      "primary_by_bin": [
+        496,
+        1447,
+        2880,
+        4705,
+        3904
+      ],
+      "reflected": 94,
+      "glass_internal_reflected": 70,
+      "blocked_hits": 2945,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 24,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seconds": 1.03423190000467
+    },
+    {
+      "seed": 12202,
+      "photons": 800000,
+      "all_hits": 2936,
+      "primary": 2858,
+      "primary_by_bin": [
+        491,
+        1457,
+        2858,
+        4798,
+        3912
+      ],
+      "reflected": 78,
+      "glass_internal_reflected": 58,
+      "blocked_hits": 2915,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 16,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seconds": 0.9732927000150084
+    },
+    {
+      "seed": 12203,
+      "photons": 800000,
+      "all_hits": 2995,
+      "primary": 2902,
+      "primary_by_bin": [
+        494,
+        1432,
+        2902,
+        4663,
+        3860
+      ],
+      "reflected": 93,
+      "glass_internal_reflected": 63,
+      "blocked_hits": 2971,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 20,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seconds": 0.9921770000364631
+    },
+    {
+      "seed": 12204,
+      "photons": 800000,
+      "all_hits": 2943,
+      "primary": 2857,
+      "primary_by_bin": [
+        484,
+        1431,
+        2857,
+        4725,
+        4029
+      ],
+      "reflected": 86,
+      "glass_internal_reflected": 52,
+      "blocked_hits": 2919,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 16,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seconds": 1.0708337998948991
+    }
+  ],
+  "bins": [
+    {
+      "radius_m": 0.1,
+      "prediction": 0.0006070393131070716,
+      "walk_mean": 0.0006140625,
+      "walk_se": 3.2824898451226604e-06
+    },
+    {
+      "radius_m": 0.3,
+      "prediction": 0.001788700845314524,
+      "walk_mean": 0.0018021875,
+      "walk_se": 7.829148926713986e-06
+    },
+    {
+      "radius_m": 0.65,
+      "prediction": 0.0036045102799866597,
+      "walk_mean": 0.0035928125,
+      "walk_se": 1.3330484721744584e-05
+    },
+    {
+      "radius_m": 1.5,
+      "prediction": 0.005878390670573885,
+      "walk_mean": 0.005903437500000001,
+      "walk_se": 3.526822445559184e-05
+    },
+    {
+      "radius_m": 3.0,
+      "prediction": 0.00498723324046568,
+      "walk_mean": 0.0049078125,
+      "walk_se": 4.513398744756174e-05
+    }
+  ],
+  "primary_rate": 0.0035928125,
+  "primary_unblocked_rate": 0.0,
+  "integrated_primary_prediction": 0.0036045102799866597,
+  "integrated_48_point_prediction": 0.0036045102799891404,
+  "quadrature_grid_difference": 2.480654570646834e-15,
+  "integrated_unblocked_prediction": 0.0,
+  "local_primary_prediction": 0.003605617916676978,
+  "separate_TIR": {
+    "tangential_incident": 0.9,
+    "glass_to_air": true,
+    "tir": true,
+    "reflectance": 1.0
+  },
+  "limits": "Spherical shell, isotropic point source and ideal specular interfaces; independent unpolarized Fresnel at each event (polarization state not retained). Root scan can miss tangencies or closely spaced roots; quadrature is approximate. Not measured capsule; no spatially extended filament, absorbing glass, or 3D office."
+}

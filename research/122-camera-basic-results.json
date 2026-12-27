@@ -1,0 +1,184 @@
+{
+  "variant": "llvm_ad_rgb",
+  "spp": 4096,
+  "seed": 12201,
+  "results": {
+    "air_direct": {
+      "path": {
+        "mean": 1.0,
+        "max": 1.0,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.9869076609611511,
+        "max": 1.5948008298873901,
+        "nonzero": 768
+      },
+      "first_delta_122": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      }
+    },
+    "glass_direct": {
+      "path": {
+        "mean": 0.9327479004859924,
+        "max": 0.9418945908546448,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      },
+      "first_delta_122": {
+        "mean": 0.9324240684509277,
+        "max": 0.9433594346046448,
+        "nonzero": 768
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.9324240684509277,
+        "max": 0.9433594346046448,
+        "nonzero": 768
+      }
+    },
+    "glass_diffuse": {
+      "path": {
+        "mean": 0.024668827652931213,
+        "max": 0.04334809631109238,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      },
+      "first_delta_122": {
+        "mean": 0.024665936827659607,
+        "max": 0.04337840899825096,
+        "nonzero": 768
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.024665936827659607,
+        "max": 0.04337840899825096,
+        "nonzero": 768
+      }
+    },
+    "thin_direct": {
+      "path": {
+        "mean": 0.9323835372924805,
+        "max": 0.944580078125,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.9202219843864441,
+        "max": 1.4870405197143555,
+        "nonzero": 768
+      },
+      "first_delta_122": {
+        "mean": 0.9325551986694336,
+        "max": 0.94189453125,
+        "nonzero": 768
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      }
+    },
+    "thin_diffuse": {
+      "path": {
+        "mean": 0.02466963231563568,
+        "max": 0.04268641769886017,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.024709051474928856,
+        "max": 0.04617249220609665,
+        "nonzero": 768
+      },
+      "first_delta_122": {
+        "mean": 0.024694405496120453,
+        "max": 0.04302450269460678,
+        "nonzero": 768
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      }
+    },
+    "thin_then_glass_direct": {
+      "path": {
+        "mean": 0.8734796643257141,
+        "max": 0.8901367783546448,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      },
+      "first_delta_122": {
+        "mean": 0.8735712170600891,
+        "max": 0.8860127329826355,
+        "nonzero": 768
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.8734423518180847,
+        "max": 0.8867188096046448,
+        "nonzero": 768
+      }
+    },
+    "air_env": {
+      "path": {
+        "mean": 1.0,
+        "max": 1.0,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 1.0006343126296997,
+        "max": 2.0254454612731934,
+        "nonzero": 768
+      },
+      "first_delta_122": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      }
+    },
+    "glass_env": {
+      "path": {
+        "mean": 1.0,
+        "max": 1.0000001192092896,
+        "nonzero": 768
+      },
+      "ptracer": {
+        "mean": 0.0,
+        "max": 0.0,
+        "nonzero": 0
+      },
+      "first_delta_122": {
+        "mean": 0.9999995231628418,
+        "max": 1.0000001192092896,
+        "nonzero": 768
+      },
+      "first_nonnull_delta_122": {
+        "mean": 0.9999995231628418,
+        "max": 1.0000001192092896,
+        "nonzero": 768
+      }
+    }
+  },
+  "warning": "First delta camera class only; overlap and complementary support must be verified for a general scene; not a production unbiasedness proof."
+}

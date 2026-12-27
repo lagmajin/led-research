@@ -1,0 +1,312 @@
+{
+  "thin_direct": {
+    "rows": [
+      {
+        "seed": 12231,
+        "path": 0.9322805404663086,
+        "ptracer": 0.9305615425109863,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.0017189979553222656
+      },
+      {
+        "seed": 12232,
+        "path": 0.9324426651000977,
+        "ptracer": 0.9116249680519104,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.020817697048187256
+      },
+      {
+        "seed": 12233,
+        "path": 0.9324178695678711,
+        "ptracer": 0.9393908381462097,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.006972968578338623
+      },
+      {
+        "seed": 12234,
+        "path": 0.9321603775024414,
+        "ptracer": 0.9141809344291687,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.017979443073272705
+      },
+      {
+        "seed": 12235,
+        "path": 0.93212890625,
+        "ptracer": 0.9341629147529602,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.002034008502960205
+      },
+      {
+        "seed": 12236,
+        "path": 0.9320821762084961,
+        "ptracer": 0.905583918094635,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.026498258113861084
+      },
+      {
+        "seed": 12237,
+        "path": 0.9328250885009766,
+        "ptracer": 0.9313748478889465,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.0014502406120300293
+      },
+      {
+        "seed": 12238,
+        "path": 0.9321966171264648,
+        "ptracer": 0.9375321269035339,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.005335509777069092
+      }
+    ],
+    "difference_mean": -0.0067652687430381775,
+    "difference_se": 0.004588278885083015
+  },
+  "thin_diffuse": {
+    "rows": [
+      {
+        "seed": 12231,
+        "path": 0.02465498447418213,
+        "ptracer": 0.02505183219909668,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.0003968477249145508
+      },
+      {
+        "seed": 12232,
+        "path": 0.024694882333278656,
+        "ptracer": 0.024925699457526207,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.00023081712424755096
+      },
+      {
+        "seed": 12233,
+        "path": 0.02467990480363369,
+        "ptracer": 0.02445422112941742,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.00022568367421627045
+      },
+      {
+        "seed": 12234,
+        "path": 0.024659832939505577,
+        "ptracer": 0.024735549464821815,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 7.57165253162384e-05
+      },
+      {
+        "seed": 12235,
+        "path": 0.024658778682351112,
+        "ptracer": 0.02489907294511795,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.00024029426276683807
+      },
+      {
+        "seed": 12236,
+        "path": 0.024646451696753502,
+        "ptracer": 0.024409806355834007,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.00023664534091949463
+      },
+      {
+        "seed": 12237,
+        "path": 0.024649621918797493,
+        "ptracer": 0.024705961346626282,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 5.633942782878876e-05
+      },
+      {
+        "seed": 12238,
+        "path": 0.02463248372077942,
+        "ptracer": 0.024497443810105324,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.00013503991067409515
+      }
+    ],
+    "difference_mean": 5.0330767408013344e-05,
+    "difference_se": 8.262626097448779e-05
+  },
+  "thin_then_glass_direct": {
+    "rows": [
+      {
+        "seed": 12231,
+        "path": 0.8729888796806335,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.8736249804496765,
+        "difference": 0.0006361007690429688
+      },
+      {
+        "seed": 12232,
+        "path": 0.8733670115470886,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.8732686042785645,
+        "difference": -9.840726852416992e-05
+      },
+      {
+        "seed": 12233,
+        "path": 0.8736491203308105,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.874095618724823,
+        "difference": 0.00044649839401245117
+      },
+      {
+        "seed": 12234,
+        "path": 0.873236358165741,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.873436689376831,
+        "difference": 0.0002003312110900879
+      },
+      {
+        "seed": 12235,
+        "path": 0.8733024001121521,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.8732834458351135,
+        "difference": -1.895427703857422e-05
+      },
+      {
+        "seed": 12236,
+        "path": 0.8730418086051941,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.8737636208534241,
+        "difference": 0.0007218122482299805
+      },
+      {
+        "seed": 12237,
+        "path": 0.8735120892524719,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.8735322952270508,
+        "difference": 2.0205974578857422e-05
+      },
+      {
+        "seed": 12238,
+        "path": 0.8729228377342224,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.8732555508613586,
+        "difference": 0.00033271312713623047
+      }
+    ],
+    "difference_mean": 0.000280037522315979,
+    "difference_se": 0.0001084725088871525
+  },
+  "air_env": {
+    "rows": [
+      {
+        "seed": 12231,
+        "path": 1.0,
+        "ptracer": 1.0251919031143188,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.025191903114318848
+      },
+      {
+        "seed": 12232,
+        "path": 1.0,
+        "ptracer": 1.0049028396606445,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.004902839660644531
+      },
+      {
+        "seed": 12233,
+        "path": 1.0,
+        "ptracer": 0.9943024516105652,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.0056975483894348145
+      },
+      {
+        "seed": 12234,
+        "path": 1.0,
+        "ptracer": 0.9788837432861328,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.021116256713867188
+      },
+      {
+        "seed": 12235,
+        "path": 1.0,
+        "ptracer": 0.983738899230957,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.01626110076904297
+      },
+      {
+        "seed": 12236,
+        "path": 1.0,
+        "ptracer": 0.9638314247131348,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.036168575286865234
+      },
+      {
+        "seed": 12237,
+        "path": 1.0,
+        "ptracer": 1.010604739189148,
+        "first_nonnull_delta_122": 0.0,
+        "difference": 0.01060473918914795
+      },
+      {
+        "seed": 12238,
+        "path": 1.0,
+        "ptracer": 0.9910991787910461,
+        "first_nonnull_delta_122": 0.0,
+        "difference": -0.008900821208953857
+      }
+    ],
+    "difference_mean": -0.005930602550506592,
+    "difference_se": 0.006839911953256322
+  },
+  "glass_env": {
+    "rows": [
+      {
+        "seed": 12231,
+        "path": 1.000002145767212,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.000002145767212,
+        "difference": 0.0
+      },
+      {
+        "seed": 12232,
+        "path": 1.0,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.0,
+        "difference": 0.0
+      },
+      {
+        "seed": 12233,
+        "path": 0.9999995231628418,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 0.9999995231628418,
+        "difference": 0.0
+      },
+      {
+        "seed": 12234,
+        "path": 1.0,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.0,
+        "difference": 0.0
+      },
+      {
+        "seed": 12235,
+        "path": 1.0,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.0,
+        "difference": 0.0
+      },
+      {
+        "seed": 12236,
+        "path": 1.000001072883606,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.000001072883606,
+        "difference": 0.0
+      },
+      {
+        "seed": 12237,
+        "path": 1.0,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.0,
+        "difference": 0.0
+      },
+      {
+        "seed": 12238,
+        "path": 1.000001072883606,
+        "ptracer": 0.0,
+        "first_nonnull_delta_122": 1.0,
+        "difference": -1.0728836059570312e-06
+      }
+    ],
+    "difference_mean": -1.341104507446289e-07,
+    "difference_se": 1.341104507446289e-07
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "rays": 800000,
+  "seeds": 4,
+  "rows": [
+    {
+      "all_hits": 2977,
+      "primary": 2881,
+      "reflected": 96,
+      "glass_internal_reflected": 67,
+      "blocked_hits": 2949,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 18,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seed": 12251,
+      "seconds_wall_including_jit_and_readback": 0.1859349999576807
+    },
+    {
+      "all_hits": 2950,
+      "primary": 2876,
+      "reflected": 74,
+      "glass_internal_reflected": 48,
+      "blocked_hits": 2932,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 11,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seed": 12252,
+      "seconds_wall_including_jit_and_readback": 0.019178900052793324
+    },
+    {
+      "all_hits": 2952,
+      "primary": 2882,
+      "reflected": 70,
+      "glass_internal_reflected": 47,
+      "blocked_hits": 2934,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 13,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seed": 12253,
+      "seconds_wall_including_jit_and_readback": 0.019386300002224743
+    },
+    {
+      "all_hits": 2987,
+      "primary": 2899,
+      "reflected": 88,
+      "glass_internal_reflected": 56,
+      "blocked_hits": 2959,
+      "primary_unblocked": 0,
+      "glass_internal_reflected_unblocked": 21,
+      "TIR_events": 0,
+      "remaining": 0,
+      "seed": 12254,
+      "seconds_wall_including_jit_and_readback": 0.01669019996188581
+    }
+  ],
+  "mean_primary_rate": 0.003605625,
+  "primary_rate_seed_se": 6.260408000548587e-06,
+  "cpu_quadrature": 0.0036045102799866597,
+  "eps_m": 5e-06,
+  "limits": "Toy spherical shell only; float32, fixed ray offset, unpolarized per event, finite events, no office, no measured device."
+}

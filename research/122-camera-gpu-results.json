@@ -1,0 +1,91 @@
+{
+  "variant": "cuda_ad_spectral",
+  "width": 32,
+  "height": 32,
+  "spp": 2048,
+  "seed": 12291,
+  "results": {
+    "air": {
+      "path": {
+        "mean_rgb": [
+          1.2061174755217507,
+          0.9491899972199462,
+          0.909831931523513
+        ],
+        "seconds_wall": 0.692589099984616
+      },
+      "ptracer": {
+        "mean_rgb": [
+          1.192518542855396,
+          0.9524859160301276,
+          0.9094929367711302
+        ],
+        "seconds_wall": 0.39916979998815805
+      },
+      "first_nonnull_delta_122": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.24824169999919832,
+        "max_null_cap_alpha": 0.0
+      }
+    },
+    "thin": {
+      "path": {
+        "mean_rgb": [
+          1.12452468869742,
+          0.8849898559274152,
+          0.8484307939070277
+        ],
+        "seconds_wall": 0.42364379996433854
+      },
+      "ptracer": {
+        "mean_rgb": [
+          1.1119396581489127,
+          0.8881261091737542,
+          0.8480381702102022
+        ],
+        "seconds_wall": 0.6771897999569774
+      },
+      "first_nonnull_delta_122": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.5373897000681609,
+        "max_null_cap_alpha": 0.0
+      }
+    },
+    "thin_glass": {
+      "path": {
+        "mean_rgb": [
+          1.0532448061276227,
+          0.8288907086243853,
+          0.7946190601796843
+        ],
+        "seconds_wall": 0.40050330001395196
+      },
+      "ptracer": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.7181777999503538
+      },
+      "first_nonnull_delta_122": {
+        "mean_rgb": [
+          1.053287593764253,
+          0.8289557567914017,
+          0.7945483732619323
+        ],
+        "seconds_wall": 0.5317672999808565,
+        "max_null_cap_alpha": 0.0
+      }
+    }
+  },
+  "warning": "CPU/GPU samples do not prove general complementary support; first-non-null correction is experimental."
+}
