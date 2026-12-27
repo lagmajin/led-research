@@ -40,6 +40,7 @@ const d=/*DATA*/;
 const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:3})
 const total=d.xyz.reduce((a,b)=>a+b)
 put('flux',fmt(d.xyz[1])+' lm');put('gon',fmt(d.sphere)+' lm');put('xy',d.xyz.slice(0,2).map(x=>(x/total).toFixed(4)).join(', '))
+/*GRAPH_BEGIN*/
 function graph(id,values,x0,x1,idx,other=[]){
  const svg=$(id), {width:w,height:h}=svg.viewBox.baseVal
  const max=Math.max(...values,...other)*1.06, X=i=>60+(w-90)*i/(values.length-1),Y=v=>h-29-(h-40)*v/max
@@ -53,6 +54,7 @@ function graph(id,values,x0,x1,idx,other=[]){
  out+=line(values,'stroke="#68daca"')
  svg.innerHTML=out+'<path stroke="#fff" stroke-opacity=".42" d="M'+X(idx)+' 10V'+(h-29)+'"/><circle cx="'+X(idx)+'" cy="'+Y(values[idx])+'" r="4" fill="#fff"/>'
 }
+/*GRAPH_END*/
 function draw(){
  const i=+$('wave').value-360,j=+$('ang').value,c=$('az').selectedIndex,h=+$('height').value,a=d.source[$('model').selectedIndex]
  graph('s',d.spd.map(x=>x*1000),360,830,i)

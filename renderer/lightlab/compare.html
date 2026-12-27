@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>137 · 蛍光灯とLED</title><style>/*STYLE*/</style>
+<header><div><small>LIGHT LAB　 /　137</small><h1>蛍光灯と LED の測光比較</h1></div>
+<select id="model" aria-label="蛍光灯"><option>器具開口</option><option>裸管</option></select></header>
+<div class="pair"><b>蛍光灯　EL_NL_FL</b><em>LED　AcuVivid（破線）</em><select id="norm" aria-label="光束"><option>各 1,000 lm</option><option>元の光束</option></select></div>
+<section><article>光束　lm<strong id="lm"></strong></article><article>正面平均輝度　cd/m²<strong id="lv"></strong></article><article>中央照度　lx<strong id="lux"></strong></article></section>
+<main><article><h2>光束あたりの分光分布　<small>µW / lm / nm</small></h2><svg id="s" viewBox="0 0 480 198"></svg><label>波長　<b id="nm"></b><input id="wave" type="range" min="360" max="830" value="546"></label><p id="xy"></p></article>
+<article><h2>長手方向の光度　<small>cd</small></h2><svg id="g" viewBox="0 0 480 198"></svg><label>鉛直角　<b id="deg"></b><input id="angle" type="range" min="0" max="89" value="30"></label><p>裸管はランバート円筒、器具は Philips LVW1067900 の配光。</p></article>
+<article class="wide"><h2>長手方向の照度　<small>横軸 cm　 /　縦軸 lx</small></h2><label>端部の減光率　<b id="pct"></b><input type="range" id="depth" min="0" max="80" value="80"></label><label>開口面・管軸からの距離　<b id="height"></b><input id="dist" type="range" min="0" max="5" value="1"></label>
+<svg id="e" viewBox="0 0 960 184"></svg><label>測点　<b id="pos"></b><input id="x" type="range" min="0" max="180" value="163"></label></article></main>
+<footer>端部減光は両端 6 cm で最大 80% 減とした仮説。分光と器具配光の同一個体性は未確認。LED とは寸法も異なります。<br><a href="https://doi.org/10.5281/zenodo.5919054">Clotilde Pierson, 2022 · CC BY 4.0</a>　/　SIRS AcuVivid UL 11714176.22</footer>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})
+/*GRAPH*/
+function update(){
+ const j=$('model').selectedIndex*2, a={...data[j]},b=data[4],i=+$('dist').value,x=+$('x').value,t=+$('angle').value,w=+$('wave').value-360
+ const d=+$('depth').value/100,k=.04/(j?1.45:1.462)
+ $('pct').textContent=$('depth').value+' %'
+ const mix=d/.8*(1-.8*k)/(1-d*k)
+ a.curves=a.curves.slice()
+ a.curves[i]=a.curves[i].map((y,n)=>mix*y+(1-mix)*data[j+1].curves[i][n])
+ const scale=v=>$('norm').selectedIndex?1:1000/v.flux
+ function pair(id,f,label='',k=scale){$(id).innerHTML=label+fmt(f(a)*k(a))+' <em> / '+fmt(f(b)*k(b))+'</em>'}
+ pair('lm',v=>v.flux);pair('lv',v=>v.lv);pair('lux',v=>v.curves[i][90])
+ pair('nm',v=>v.spd[w],(w+360)+' nm　',()=>1);pair('deg',v=>v.cd[t],t+'°　');pair('pos',v=>v.curves[i][x],(x-90)+' cm　')
+ $('height').textContent=[5,10,30,100,300,1000][i]+' cm'
+ $('xy').textContent='色度 xy　'+[a,b].map(v=>v.xy.map(n=>n.toFixed(4)).join(', ')).join('　/　')
+ graph('s',a.spd,360,830,w,b.spd)
+ for(const [id,f,start,end,j] of [['g',v=>v.cd,0,89,t],['e',v=>v.curves[i],-90,90,x]]){
+ const series=v=>f(v).map(n=>n*scale(v));graph(id,series(a),start,end,j,series(b))}
+}
+document.oninput=update;update()
+</script></html>

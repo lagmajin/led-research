@@ -1,6 +1,7 @@
 """Reduced EL_NL geometry. Run with uv run --python 3.12 --with numba --with rhino3dm."""
 
 from pathlib import Path
+import sys
 import numpy as np, rhino3dm, json
 from numba import njit, prange, set_num_threads
 from math import sqrt, pi, sin, cos, atan2, acos
@@ -62,15 +63,28 @@ ies = np.fromstring(
 assert list(ies[3:7]) == [35, 19, 1, 2]
 angles = ies[13:48]
 intensities = ies[67:].reshape(19, 35) * ies[2]
-side = ies[7]
+side = length = ies[7]
+fl = "--fluorescent" in sys.argv
+if fl:
+    from lightlab.fluorescent import Fluorescent
+
+    fixture = Fluorescent(depth=0.8)
+    panels = np.array([bounds(i)[0] for i in (63, 64)])
+    side, length = fixture.width, fixture.length
+    angles, intensities = np.arange(0., 91., 5.), fixture.cd
+    edge, depth = fixture.edge, fixture.depth
+else:
+    edge, depth = 0.06, 0.0
 
 
 @njit
 def intensity(d):
     theta = acos(min(1.0, abs(d[2]))) * 180 / pi
     phi = atan2(abs(d[1]), abs(d[0])) * 36 / pi
-    i = min(17, int(phi))
-    j = max(0, min(33, np.searchsorted(angles, theta) - 1))
+    if fl:
+        phi = atan2(abs(d[0]), abs(d[1])) * 12 / pi
+    i = min(len(intensities)-2, int(phi))
+    j = max(0, min(len(angles)-2, np.searchsorted(angles, theta) - 1))
     f = phi - i
     t = (theta - angles[j]) / (angles[j + 1] - angles[j])
     return (1 - f) * ((1 - t) * intensities[i, j] + t * intensities[i, j + 1]) + f * (
@@ -105,12 +119,15 @@ def direct(p, n):
         if d[2] <= 0:
             continue
         d[0] += side * (np.random.random() - 0.5)
-        d[1] += side * (np.random.random() - 0.5)
+        dy = length * (np.random.random() - 0.5)
+        d[1] += dy
+        u = max(0., 1 - (length/2 - abs(dy))/edge)
+        profile = (1 - depth*u*u)/(1 - 2*edge*depth/(3*length))
         dist = sqrt(d @ d)
         d /= dist
         c = d @ n
         if c > 0 and hit(p, d, dist - 1e-6)[0] < 0:
-            result += c * intensity(d) / (dist * dist)
+            result += profile * c * intensity(d) / (dist * dist)
     return result
 
 
@@ -134,7 +151,7 @@ def trace(p, d, levels, camera):
         if i < 0:
             break
         p = p + t * d
-        if i == 1:
+        if i == 1 and not fl:
             for light in panels:
                 if abs(p[0] - light[0]) < side / 2 and abs(p[1] - light[1]) < side / 2:
                     if j == 0 and camera:
@@ -192,5 +209,11 @@ print(
     v[:, :, [0, 2]].sum(2).std(0, ddof=1) / np.sqrt(48),
     flush=True,
 )
+if fl:
+    measured = np.array([np.loadtxt(next(data.rglob(f"EL_NL_FL_Desk{i}_Vertical.csv")),
+                                    delimiter=",", skiprows=1, usecols=3).mean() for i in (1,2,3)])
+    predicted = v[:, :, [0, 2]].sum(2).mean(0)
+    print("measured, signed error, error with LLF 0.8", measured, predicted-measured, .8*predicted-measured)
+    sys.exit()
 np.save(out / "office_samples.npy", v)
 np.save(out / "office.npy", image())
