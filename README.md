@@ -232,6 +232,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 167 | [キセノンの局所間隔](experiments/discharge/167-xenon-schedule/note.md) | 局所上限で検査を短縮できるか | A+B+D | 合成前後半列で最悪値固定619724→8104閃光 |
 | 168 | [天板法線と反射位置](experiments/radiometry/168-normal/note.md) | 1°で明るい帯が動くか | A+B+D+E | 中央帯の移動は1 px以下、位置誤差は10 px以上 |
 | 168 | [キセノン上限誤差](experiments/discharge/168-xenon-bound/note.md) | 局所上限の過小評価に耐えるか | A+B+D | 合成で4ポイントの余裕に816閃光追加 |
+| 169 | [天板の直射経路](experiments/radiometry/169-path/note.md) | 帯は窓のどこで決まるか | A+B+D+E | 遮光幅+10 mmで位置14→3 px、照度悪化 |
+| 169 | [キセノンの誤差予算](experiments/discharge/169-xenon-budget/note.md) | 保持回数を考慮して節約できるか | A+B+D | 合成で11924→10668閃光 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
