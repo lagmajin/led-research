@@ -260,6 +260,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 181 | [キセノンの分割校正](experiments/discharge/181-xenon-split/note.md) | 時刻別余裕と分割の比較 | A+B+D+E | 中央一括・時刻別で一定時検出力86.62% |
 | 182 | [太陽周辺の対称成分](experiments/radiometry/182-halo/note.md) | 対称なにじみで説明できるか | A+B+D+E | 11環の単調成分上限中央値29.4%、全除去で悪化 |
 | 182 | [キセノンの校正時刻](experiments/discharge/182-xenon-monitor/note.md) | 校正中心を移す効果 | A+B+D+E | 閾値161595を維持し因子9→8 |
+| 183 | [太陽像の局所位置合わせ](experiments/radiometry/183-center/note.md) | 投影ずれと照度誤差の関係 | A+B+D+E | 30 px 80%で中央値3.09→0.32°、席2は一部悪化 |
+| 183 | [キセノンの有限時間校正](experiments/discharge/183-xenon-center/note.md) | 校正期間の影響 | A+B+D+E | 全期間の1/16以内で瞬時と同じ余裕 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
