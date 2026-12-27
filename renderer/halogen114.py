@@ -97,8 +97,11 @@ def main():
     p.add_argument('--inner-top-mm',type=float,default=6.,help='assumed mirror small-end radius, mm')
     p.add_argument('--reflectance',type=float,default=1.,help='assumed gray mirror reflectance')
     p.add_argument('--mirror',choices=('gray','nist-al'),default='gray')
+    p.add_argument('--mirror-facets',type=int,default=512,help='assumed number of azimuth mirror facets')
+    p.add_argument('--tilt-deg',type=float,default=0.,help='assumed filament rotation about x, degrees')
     a = p.parse_args()
     if not 2.5<a.inner_top_mm<20 or not 0<a.reflectance<=1 or a.source_lm<=0:p.error('invalid assumed geometry or reflectance')
+    if a.mirror_facets<8 or a.mirror_facets>1024 or abs(a.tilt_deg)>15:p.error('invalid facet count or filament tilt')
     theta, intensity, wave, spd = measured_inputs()
     mi.set_variant('cuda_ad_spectral')
     a.output.mkdir(parents=True, exist_ok=True)
@@ -112,7 +115,7 @@ def main():
     angle=np.rad2deg(np.arctan(np.sqrt(xx*xx+yy*yy)*np.tan(np.deg2rad(cutoff))))
     profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
     mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
-    mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=512 if a.model=='physical' else 64,inner_top=a.inner_top_mm/1000)
+    mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=a.mirror_facets if a.model=='physical' else 64,inner_top=a.inner_top_mm/1000)
     w=np.arange(380.,731.)
     if a.spectrum=='gamma-chart':
         values=gamma_chart_spectrum(w)
@@ -149,8 +152,10 @@ def main():
                 # not the source of the measured-profile projection.
                 for j in range(20):
                     t0=j*2*np.pi/5; t1=(j+1)*2*np.pi/5
-                    pos0=[x+.002*np.cos(t0),y+.002*np.sin(t0),z+.022+j*.00055]
-                    pos1=[x+.002*np.cos(t1),y+.002*np.sin(t1),z+.022+(j+1)*.00055]
+                    def rotated_point(t,jj):
+                        dy=.002*np.sin(t);dz=.022+jj*.00055-.0275;angle=np.deg2rad(a.tilt_deg)
+                        return [x+.002*np.cos(t),y+np.cos(angle)*dy-np.sin(angle)*dz,z+.0275+np.sin(angle)*dy+np.cos(angle)*dz]
+                    pos0=rotated_point(t0,j);pos1=rotated_point(t1,j+1)
                     # The complete ideal cylinders add about 0.276 lm per
                     # fixture (0.2% of 138 lm); they are visual proxies, not
                     # a calibrated model of the hot filament's radiance.
@@ -166,7 +171,7 @@ def main():
     sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--seed',str(a.seed),'--output',str(a.output)]
     runpy.run_path(str(ROOT/'office_mixed_lighting.py'),run_name='__main__')
     source={'gamma-chart':'Gamma GU10 spectrum chart digitized at 10 nm; relative only, absolute scale not validated','measured':'Dedolight Aspheric2 TU L1 3400K Flood; separate product','blackbody':'ideal blackbody 2620K; surrogate'}[a.spectrum]
-    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
+    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror_facets':a.mirror_facets,'tilt_deg':a.tilt_deg,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
 
 
 if __name__=='__main__': main()

@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 117 | [反射面の区画と方位平均](experiments/incandescent/117-facet-rotation/note.md) | 方位平均から傾く向きを特定できるか | A + B + E | 光軸回転では方位平均が変わらず向きを特定できない |
+| 117 | [OLED発光欠損の近接照度](experiments/oled/117-independent-test/note.md) | 同じ総光束なら近接照度は同じか | A + B + D + E | 仮想帯状面の中央欠損でh/R=1の照度は−7.033538869% |
 | 116 | [フィラメント交差の保守球](experiments/incandescent/116-filament-culling/note.md) | 詳細交差を省いて結果を保てるか | A + B + E | 5 seedで結果一致、CPU詳細判定を19999380→1441018件 |
 | 116 | [OLED勾配と遮蔽](experiments/oled/116-independent-test/note.md) | 遮蔽時に輝度むらを省けるか | A + B + C + D + E | 仮想半円遮蔽で一様近似の偏り−22.522913161% |
 | 115 | [フィラメントと反射鏡の光線追跡](experiments/incandescent/115-filament-reflector/note.md) | 形状から実測配光を説明できるか | A + B + C + E | 仮想円錐・コイルは光束を揃えても実測配光と相対RMS差0.3142042687589047 |
