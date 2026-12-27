@@ -16,11 +16,17 @@ event_only = __name__ == "__main__" and "--event" in sys.argv
 neighbors = event_only or __name__ == "__main__" and "--neighbors" in sys.argv
 angular = neighbors or __name__ == "__main__" and "--angular" in sys.argv
 sync = __name__ == "__main__" and "--sync" in sys.argv
-forward = angular or sync or __name__ == "__main__" and "--forward" in sys.argv
-if sum((half, split, forward)) > 1 or (angular and sync):
+adaptive = __name__ == "__main__" and "--adaptive" in sys.argv
+motion = adaptive or __name__ == "__main__" and "--motion" in sys.argv
+forward = (
+    motion or angular or sync or __name__ == "__main__" and "--forward" in sys.argv
+)
+if sum((half, split, forward)) > 1 or sum((angular, sync, motion)) > 1:
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "211-neighbors"
+    "212-motion"
+    if motion
+    else "211-neighbors"
     if neighbors
     else "210-angular"
     if angular
@@ -149,7 +155,7 @@ if sync:
     np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
     [100]
-    if angular or sync
+    if angular or sync or motion
     else [0, 50, 100]
     if forward
     else ["mid", "sky0", "sky50", "sky100"]
@@ -160,7 +166,7 @@ for key in (
 ):
     sky_only = angular or sync or half and key != "mid"
     margin = 50 if split or half or forward else key
-    for meters in [True] if sky_only else [False, True]:
+    for meters in [False] if motion else [True] if sky_only else [False, True]:
         sc, u = setup(0.08, meters)
         with TemporaryDirectory() as temp:
             day169_render.exp = Path(temp)
@@ -171,7 +177,24 @@ for key in (
         else:
             u(16, 9)
         rows = []
-        for row in keys:
+
+        def samples():
+            for row in keys:
+                if not motion:
+                    yield row, 0
+                elif not adaptive:
+                    for delta in sorted([*range(-60, 61, 5), 1]):
+                        yield row, delta
+                else:
+                    for delta in range(-60, 61, 30):
+                        yield row, delta
+                    vis = np.asarray(rows[-15:])[:, 3].reshape(5, 3)
+                    if np.any((vis > 0) & (vis < 1)) or np.any(np.ptp(vis, axis=0) > 0):
+                        for delta in range(-60, 61, 5):
+                            if delta % 30:
+                                yield row, delta
+
+        for row, dt in samples():
             idx, day, h = int(row[0]), int(row[1]), row[2]
             w = np.array(row[3:6])
             training = date <= 12 if forward else date != day
@@ -315,6 +338,8 @@ for key in (
                     )
 
             else:
+                if motion:
+                    w = np.array(solar(h + dt / 3600, date=f"2020-03-{day:02}"))
                 q = m.disk(w, n)
                 y = sp * old.W / (old.W @ sp)
 
@@ -367,6 +392,7 @@ for key in (
                         [
                             day,
                             h,
+                            *([dt] if motion else []),
                             v.mean(),
                             np.mean(v * tr * np.maximum(0, q @ normal)),
                             *scales,
@@ -376,7 +402,9 @@ for key in (
         np.savetxt(
             out
             / (
-                "event.csv"
+                "adaptive.csv"
+                if adaptive
+                else "event.csv"
                 if event_only
                 else f"b{key}.csv"
                 if meters

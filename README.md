@@ -318,6 +318,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 210 | [キセノン共通休止](experiments/discharge/210-xenon-common/note.md) | 休止と校正 | A+B+D | 休止は共用可能、校正は±40%を超過 |
 | 211 | [隣接天空と窓](experiments/radiometry/211-neighbors/note.md) | 環内外の変化 | A+B+D+E | 席1の窓と分布の交差差420.01 lx |
 | 211 | [キセノン整数補正](experiments/discharge/211-xenon-calibration/note.md) | 校正共用 | A+B+D | ±0.005で休止17群まで誤差40%以内 |
+| 212 | [太陽方向と気象時刻](experiments/radiometry/212-motion/note.md) | 半影の適応積分 | A+B+D+E | 直達評価2975→695、平均差0.0814 lx |
+| 212 | [キセノン校正の量子化](experiments/discharge/212-xenon-range/note.md) | 固定小数点 | A+B+D | 小数部15ビットで最悪39.99825% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
