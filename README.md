@@ -278,6 +278,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 190 | [キセノン校正と群平均](experiments/discharge/190-xenon-budget/note.md) | 群別の対数項 | A+B+D | 16→1項、J=0.050で閾値差1 |
 | 191 | [雲と太陽反射](experiments/radiometry/191-cloud/note.md) | 窓の影と強度を分離 | A+B+D+E | 太陽補間で別7日1369→1273 lx |
 | 191 | [キセノンの裾確率](experiments/discharge/191-xenon-tail/note.md) | 二項上界 | A+B+D | J=0.004で閾値150増 |
+| 192 | [天空HDRの急減判定](experiments/radiometry/192-contrast/note.md) | 太陽近傍比で予測 | B+D+E | 別7日で誤検出19件、採用保留 |
+| 192 | [キセノンの平均条件](experiments/discharge/192-xenon-limit/note.md) | 二項上界の適用域 | A+B+D | J=0.020で閾値150増 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
