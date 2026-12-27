@@ -1,0 +1,132 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "mask_pixels": 1765104,
+  "results": {
+    "1": {
+      "camera_spp": 16384,
+      "inner_splits": 1,
+      "conditional_inner_samples_nominal": 16384,
+      "render_seconds": [
+        2.8771014999365434,
+        2.8116319999098778,
+        2.8026392000028864,
+        2.8114847999531776,
+        3.4135635000420734,
+        3.427106100018136,
+        3.4324165999423712,
+        3.4507129000267014,
+        3.558939400012605,
+        3.5397300999611616,
+        3.535789299989119,
+        3.5433675999520347,
+        3.5934556999709457,
+        3.5243945999536663,
+        3.5078913999022916,
+        3.547257600002922
+      ],
+      "total_render_seconds": 53.37748229957651,
+      "linear_rgb_mean": [
+        1.7271542619578567e-05,
+        5.0744645904199724e-06,
+        3.802846450328183e-07
+      ],
+      "split_noise_rms_all": 0.0005401971866376698,
+      "split_noise_rms_masked": 8.886756404535845e-05,
+      "nonzero_pixels": 4065,
+      "pass_luminance_means": [
+        4.866746266514787e-06,
+        9.348929631204723e-06,
+        5.5009248489399004e-06,
+        8.113628121874768e-06,
+        1.1920385601113974e-05,
+        6.673088340790091e-06,
+        6.061724078588556e-06,
+        6.743910309789632e-06,
+        7.965255672342063e-06,
+        8.633562428853763e-06,
+        4.832442255604461e-06,
+        8.680428903848855e-06,
+        1.2500774254125578e-05,
+        6.53617728618836e-06,
+        5.116254065829662e-06,
+        3.7640784288193157e-06
+      ]
+    },
+    "4": {
+      "camera_spp": 10240,
+      "inner_splits": 4,
+      "conditional_inner_samples_nominal": 40960,
+      "render_seconds": [
+        2.443980099982582,
+        2.320148100028746,
+        2.337550700060092,
+        2.3487365000182763,
+        2.5049718000227585,
+        2.3542379999998957,
+        2.357572899898514,
+        2.366512199980207,
+        2.942911499994807,
+        2.780529599986039,
+        2.8459259000374004,
+        2.8513991999207065,
+        2.904599000001326,
+        2.843895399942994,
+        2.8511051000095904,
+        2.8942653000121936
+      ],
+      "total_render_seconds": 41.94834129989613,
+      "linear_rgb_mean": [
+        1.6463468839986946e-05,
+        5.036968896613382e-06,
+        3.1826417872491484e-07
+      ],
+      "split_noise_rms_all": 0.0003326461010146886,
+      "split_noise_rms_masked": 5.5141917982837185e-05,
+      "nonzero_pixels": 9619,
+      "pass_luminance_means": [
+        7.0717561789702075e-06,
+        5.646487868031671e-06,
+        9.17521217038832e-06,
+        5.67253757275664e-06,
+        5.712433213189842e-06,
+        7.329912147059301e-06,
+        7.1082850630556085e-06,
+        5.947647976608555e-06,
+        6.146585934603569e-06,
+        7.986045173553311e-06,
+        7.590668958450816e-06,
+        6.740591961413301e-06,
+        7.581818251330175e-06,
+        7.508315718790263e-06,
+        7.554726031643372e-06,
+        9.23580700814448e-06
+      ]
+    }
+  },
+  "time_ratio_split_to_single": 0.7858808526124309,
+  "noise_ratio_all_split_to_single": 0.6157864373288686,
+  "noise_ratio_masked_split_to_single": 0.6204954369480914,
+  "near_time_comparison": {
+    "single_camera_spp": 12288,
+    "split_camera_spp": 10240,
+    "single_seconds": 39.20448299974669,
+    "split_seconds": 41.94834129989613,
+    "single_group_noise_rms": 0.0006289608582013326,
+    "split_group_noise_rms": 0.00033220884659608595,
+    "noise_ratio": 0.5281868374863873,
+    "method": "independent 4-pass group sample variance divided by group count; first three single groups vs all four split groups"
+  },
+  "equal_camera_spp_comparison": {
+    "camera_spp_both": 10240,
+    "single_seconds": 32.125326099805534,
+    "split_seconds": 41.94834129989613,
+    "single_group_noise_rms": 0.0006950076049669397,
+    "split_group_noise_rms": 0.0003317612506198704,
+    "noise_ratio": 0.47734909409466353,
+    "method": "independent 2-pass group sample variance divided by group count; first ten single passes vs all sixteen split passes"
+  },
+  "paired_pass_luminance_difference_mean": -2.030924541524409e-07,
+  "paired_pass_luminance_difference_se": 8.015445608761792e-07,
+  "warning": "Split means are conditional on camera path; current delta partition is experimental. Same seed is not bitwise path identity when spp differs. Noise is not bias, and rare fireflies make it unstable. Times include JIT/readback; no scene setup."
+}

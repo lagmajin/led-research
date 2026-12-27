@@ -1,0 +1,7 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>カメラ側補正の光路分割比較</title><style>body{background:#161616;color:#ddd;font:16px sans-serif;max-width:1200px;margin:auto}img{width:100%}button{padding:.5em;margin:.3em}.warn{color:#ffcf85}</style>
+<h1>カメラ側補正の分割比較</h1><p>同じオフィス、1920×1080。粒子追跡画像に実験パスを線形加算し、未デノイズで表示。</p>
+<button onclick="im.src='output123-split-final/sum-1-near.png'">分割1・12,288 spp</button><button onclick="im.src='output123-split-final/sum-4.png'">分割4・10,240 spp</button><button onclick="im.src='output123-split-final/correction-1.png'">補正のみ・分割1（16,384 spp）</button><button onclick="im.src='output123-split-final/correction-4.png'">補正のみ・分割4</button>
+<button onclick="im.src='output123-split-final/sum-1-equal.png'">分割1・10,240 spp（同じカメラ標本数）</button>
+<p>別seedでの再試行</p><button onclick="im.src='output123-split-confirm/sum-1-near.png'">再試行・分割1</button><button onclick="im.src='output123-split-confirm/sum-4.png'">再試行・分割4</button>
+<img id="im" src="output123-split-final/sum-4.png" alt="分割4のオフィス画像">
+<p class="warn">補正はカメラ側の初回非Nullデルタ経路に限る実験で、一般的な経路の重複・欠落は未証明。2方式はカメラ標本数が異なります。線形データを加算し、PNG表示時のみ負値を0にしています。</p></html>

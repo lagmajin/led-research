@@ -1,0 +1,54 @@
+{
+  "replicates": [
+    {
+      "near_time": {
+        "single_camera_spp": 12288,
+        "split_camera_spp": 10240,
+        "single_seconds": 35.49506109999493,
+        "split_seconds": 38.25717000011355,
+        "single_group_noise_rms": 0.0006014023408614657,
+        "split_group_noise_rms": 0.00036504949177982676,
+        "noise_ratio": 0.6069971248481001,
+        "method": "independent 4-pass group sample variance divided by group count; first three single groups vs all four split groups"
+      },
+      "equal_camera_spp": {
+        "camera_spp_both": 10240,
+        "single_seconds": 29.679926199954934,
+        "split_seconds": 38.25717000011355,
+        "single_group_noise_rms": 0.0006518696442212985,
+        "split_group_noise_rms": 0.00036409236536313487,
+        "noise_ratio": 0.5585355424826804,
+        "method": "independent 2-pass group sample variance divided by group count; first ten single passes vs all sixteen split passes"
+      },
+      "paired_mean_diff": 1.614969844307016e-06,
+      "paired_se": 6.227092205664891e-07
+    },
+    {
+      "near_time": {
+        "single_camera_spp": 12288,
+        "split_camera_spp": 10240,
+        "single_seconds": 39.20448299974669,
+        "split_seconds": 41.94834129989613,
+        "single_group_noise_rms": 0.0006289608582013326,
+        "split_group_noise_rms": 0.00033220884659608595,
+        "noise_ratio": 0.5281868374863873,
+        "method": "independent 4-pass group sample variance divided by group count; first three single groups vs all four split groups"
+      },
+      "equal_camera_spp": {
+        "camera_spp_both": 10240,
+        "single_seconds": 32.125326099805534,
+        "split_seconds": 41.94834129989613,
+        "single_group_noise_rms": 0.0006950076049669397,
+        "split_group_noise_rms": 0.0003317612506198704,
+        "noise_ratio": 0.47734909409466353,
+        "method": "independent 2-pass group sample variance divided by group count; first ten single passes vs all sixteen split passes"
+      },
+      "paired_mean_diff": -2.030924541524409e-07,
+      "paired_se": 8.015445608761792e-07
+    }
+  ],
+  "combined_paired_count": 32,
+  "combined_mean_difference": 7.059386950772876e-07,
+  "combined_standard_error": 5.252692413645767e-07,
+  "warning": "Finite pass means are heavy-tailed; this is not an equivalence proof. Counts are independent seeds; spp differs."
+}

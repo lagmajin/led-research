@@ -1,0 +1,118 @@
+{
+  "variant": "cuda_ad_spectral",
+  "width": 32,
+  "height": 32,
+  "spp": 2048,
+  "seed": 12291,
+  "results": {
+    "air": {
+      "path": {
+        "mean_rgb": [
+          1.2061174719128758,
+          0.9491899969289079,
+          0.9098319359472953
+        ],
+        "seconds_wall": 0.01878690009471029
+      },
+      "ptracer": {
+        "mean_rgb": [
+          1.1925185436120955,
+          0.9524859158555046,
+          0.9094929363054689
+        ],
+        "seconds_wall": 0.009015099960379303
+      },
+      "first_nonnull_delta_122": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.006494800094515085,
+        "max_null_cap_alpha": 0.0
+      },
+      "split4": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.6384121000301093,
+        "max_null_cap_alpha": 0.0
+      }
+    },
+    "thin": {
+      "path": {
+        "mean_rgb": [
+          1.1245246973121539,
+          0.8849898643093184,
+          0.8484307968174107
+        ],
+        "seconds_wall": 0.41176639997866005
+      },
+      "ptracer": {
+        "mean_rgb": [
+          1.111939659138443,
+          0.8881261087371968,
+          0.848038170413929
+        ],
+        "seconds_wall": 0.7132943999022245
+      },
+      "first_nonnull_delta_122": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.4935439999680966,
+        "max_null_cap_alpha": 0.0
+      },
+      "split4": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 2.16941410000436,
+        "max_null_cap_alpha": 0.0
+      }
+    },
+    "thin_glass": {
+      "path": {
+        "mean_rgb": [
+          1.053244810551405,
+          0.8288906965753995,
+          0.7946190619259141
+        ],
+        "seconds_wall": 0.010874700034037232
+      },
+      "ptracer": {
+        "mean_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds_wall": 0.010447900043800473
+      },
+      "first_nonnull_delta_122": {
+        "mean_rgb": [
+          1.053287593065761,
+          0.8289557567914017,
+          0.7945483736693859
+        ],
+        "seconds_wall": 0.010034199920482934,
+        "max_null_cap_alpha": 0.0
+      },
+      "split4": {
+        "mean_rgb": [
+          1.0534269128693268,
+          0.8290621014893986,
+          0.7946081935078837
+        ],
+        "seconds_wall": 2.1316948999883607,
+        "max_null_cap_alpha": 0.0
+      }
+    }
+  },
+  "warning": "CPU/GPU samples do not prove general complementary support; first-non-null correction is experimental."
+}

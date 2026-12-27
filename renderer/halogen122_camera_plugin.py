@@ -8,6 +8,8 @@ surface-only scene, no participating media, exact complementary sensor-path
 support and no overlaps. Symbolic traversal is capped; paths exceeding the
 cap are omitted (bias). Optional diagnostic mode places the cap-hit flag in
 alpha; use an RGBA film. Validate all assumptions before application.
+Optional inner_splits averages conditionally sampled continuations. It leaves
+the shared camera-side variance and any pre-existing estimator bias intact.
 """
 import mitsuba as mi
 import drjit as dr
@@ -17,7 +19,8 @@ class FirstNonNullDelta(mi.SamplingIntegrator):
   super().__init__(props)
   self.max_null=int(props.get('null_cap',128));self.track_cap=bool(props.get('track_cap',False))
   self.max_depth=int(props.get('max_depth',10));self.rr_depth=int(props.get('rr_depth',8))
-  if self.max_null<1 or self.max_depth<2 or self.rr_depth<2:raise ValueError('null_cap >= 1, max_depth and rr_depth >= 2 required')
+  self.inner_splits=int(props.get('inner_splits',1))
+  if self.max_null<1 or self.max_depth<2 or self.rr_depth<2 or not 1<=self.inner_splits<=16:raise ValueError('invalid null cap, depth, roulette depth, or split count')
   self.inner=mi.load_dict({'type':'path','max_depth':self.max_depth-1,'rr_depth':self.rr_depth-1})
 
  @dr.syntax
@@ -36,7 +39,11 @@ class FirstNonNullDelta(mi.SamplingIntegrator):
    keep=valid&is_null&(bs.pdf>0);throughput=dr.select(keep,throughput*w,throughput)
    steps+=1;cap_hit|=keep&(steps>=self.max_null)
    ray=dr.select(keep,next_ray,ray);active=keep&(steps<self.max_null)
-  radiance,hit=self.inner.sample(scene,sampler,saved_ray,medium,found)
+  radiance=mi.Spectrum(0.);hit=mi.Bool(False)
+  for _ in range(self.inner_splits):
+   part,part_hit=self.inner.sample(scene,sampler,saved_ray,medium,found)
+   radiance+=part;hit|=part_hit
+  radiance/=self.inner_splits
   # In diagnostic mode only, alpha=1 flags rays still active at the cap.
   # This alpha is NOT an opacity image and must not be used as such.
   valid_out=cap_hit if self.track_cap else found&hit
