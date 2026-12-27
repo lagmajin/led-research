@@ -12,12 +12,15 @@ from day141 import solar
 archive = np.loadtxt(out / "archive.csv", delimiter=",")
 split = __name__ == "__main__" and "--split-regions" in sys.argv
 half = __name__ == "__main__" and "--half-depth" in sys.argv
+angular = __name__ == "__main__" and "--angular" in sys.argv
 sync = __name__ == "__main__" and "--sync" in sys.argv
-forward = sync or __name__ == "__main__" and "--forward" in sys.argv
-if sum((half, split, forward)) > 1:
+forward = angular or sync or __name__ == "__main__" and "--forward" in sys.argv
+if sum((half, split, forward)) > 1 or (angular and sync):
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "209-sync"
+    "210-angular"
+    if angular
+    else "209-sync"
     if sync
     else "208-days"
     if forward
@@ -124,7 +127,7 @@ if sync:
     np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
     [100]
-    if sync
+    if angular or sync
     else [0, 50, 100]
     if forward
     else ["mid", "sky0", "sky50", "sky100"]
@@ -133,7 +136,7 @@ for key in (
     if split
     else [0, -50, 50]
 ):
-    sky_only = sync or half and key != "mid"
+    sky_only = angular or sync or half and key != "mid"
     margin = 50 if split or half or forward else key
     for meters in [True] if sky_only else [False, True]:
         sc, u = setup(0.08, meters)
@@ -190,6 +193,50 @@ for key in (
                     diff * sky_lux / (np.pi * (old.W @ diff))
                 )
                 sky.update()
+                if angular:
+                    color = getclosurevars(u).nonlocals["color"]
+                    for mode in (
+                        [-2, -1, *range(10)] if day == 13 and h == 16.8 else [-2]
+                    ):
+                        grid = base
+                        if mode == -2:
+                            grid = old.prev.sky(
+                                day, h, exclude=True, mask=2.5, center=tuple(center)
+                            )
+                        mu = (np.arange(len(grid))[:, None] + 0.5) / len(grid)
+                        if mode >= 0:
+                            phi = (
+                                (np.arange(grid.shape[1])[None, :] + 0.5)
+                                * 2
+                                * np.pi
+                                / grid.shape[1]
+                            )
+                            dot = mu * w[2] + np.sqrt(1 - mu**2) * (
+                                np.cos(phi) * w[0] + np.sin(phi) * w[1]
+                            )
+                            zones = np.where(
+                                dot >= np.cos(np.deg2rad(8)),
+                                8,
+                                np.where(
+                                    dot >= np.cos(np.deg2rad(20)),
+                                    9,
+                                    np.floor(phi * 4 / np.pi),
+                                ),
+                            )
+                            grid = np.where(zones == mode, base, 0)
+                        # Keep the full-map spectral normalization across masks.
+                        color.values = mi.Float(grid.astype("f").ravel())
+                        for seed in range(187, 203) if mode >= -1 else [187, 188]:
+                            rows.append(
+                                [
+                                    idx,
+                                    mode,
+                                    seed,
+                                    2 * np.mean(grid * mu),
+                                    *old.prev.meter(sc, 65536, seed)[:, 1],
+                                ]
+                            )
+                    continue
                 for seed in [187, 188]:
                     rows.append(
                         [

@@ -314,6 +314,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 208 | [キセノン休止閾値](experiments/discharge/208-xenon-threshold/note.md) | 分布ずれ | A+B+D | 1024群で限界±0.005680 |
 | 209 | [急変時の席間比](experiments/radiometry/209-sync/note.md) | 気象補間と反射 | A+B+D+E | 後半MAE 784.35 lx、席間比には限界 |
 | 209 | [キセノン休止の改善保証](experiments/discharge/209-xenon-robust/note.md) | 最低改善率 | A+B+D | 0.1%要求時に1024群と2048群で休止11群 |
+| 210 | [天空方位と席間比](experiments/radiometry/210-angular/note.md) | 水平照度固定 | A+B+D+E | 三席一致の最小最大倍率6.237 |
+| 210 | [キセノン共通休止](experiments/discharge/210-xenon-common/note.md) | 休止と校正 | A+B+D | 休止は共用可能、校正は±40%を超過 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
