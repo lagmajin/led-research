@@ -214,6 +214,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 158 | [キセノン段階間依存](experiments/discharge/158-xenon-dependence/note.md) | 校正と本試験の独立性は必要か | A+B+C+D | 許容12で同じ不良例の誤合格2.69→16.34% |
 | 159 | [屋外の反射率と実写](experiments/radiometry/159-exterior/note.md) | 窓外と室内は同時に改善するか | A+B+D+E | 個別倍率で屋外0.891→0.864 EV、建物は悪化 |
 | 159 | [キセノンの参照監査](experiments/discharge/159-xenon-audit/note.md) | 完全参照を減らせるか | A+B+C+D | 合成条件で512回中384回監査、校正込み誤合格5%以下 |
+| 160 | [窓の映り込みと葉の透過](experiments/radiometry/160-glass/note.md) | 葉と窓で屋外の誤差を説明できるか | A+B+C+D+E | 葉の透過で樹木1.015→0.883 EV、輪郭のずれは残る |
+| 160 | [キセノン参照器の誤差](experiments/discharge/160-xenon-reference/note.md) | 参照器の見逃しに耐えられるか | A+B+C+D | 合成で見逃し15%以内なら監査394回で誤合格5%以下 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
