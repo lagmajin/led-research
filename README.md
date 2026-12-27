@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 121 | [平行板を通る屈折接続](experiments/simulation/121-planar-refraction/note.md) | 面積抽選と半球抽選は同じ一次透過を評価するか | A + B + C + E | 仮想例で平均0.012389088083と0.012399015419、差の標準誤差0.000118234135 |
+| 121 | [OLEDの偏光と偏光子](experiments/oled/121-independent-test/note.md) | 同じRGBで偏光子越しも一致するか | A + B + C + D | 偏光度0.8の仮想例で透過0.1〜0.9 |
 | 120 | [カメラ側のガラスと光路分割](experiments/simulation/120-glass-path-classes/note.md) | 可視光源だけ補えば欠落は解消するか | A + B + C + D | カメラと拡散面の間のガラス経路は別に残る |
 | 120 | [OLEDの走査位相とローリングシャッター](experiments/oled/120-independent-test/note.md) | 時間平均で各行の露光を置換できるか | A + B + D + E | 同期した仮想例では縞がなくても平均1.206748336 |
 | 119 | [石英ガラス板の界面反射](experiments/incandescent/119-silica-fresnel/note.md) | 透明な板として両面を省けるか | A + B + C + E | 理想垂直入射の550 nm透過率0.932451271、光子抽選でも検証 |

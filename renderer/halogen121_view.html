@@ -1,0 +1,11 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>平行ガラスの屈折接続・比較</title>
+<style>body{background:#161616;color:#ddd;font:16px sans-serif;max-width:1200px;margin:auto}img{width:100%}button{padding:.5em;margin:.3em}.warn{color:#ffcf85}</style>
+<h1>平行板を通る一次透過のフルHD比較</h1>
+<p>仮想的な拡散面の各点を画像として表示。光源面を抽選して平行ガラスへの屈折接続を解く方法と、拡散面から半球方向を一様抽選する方法を、同じ16標本/画素・露出で比較します。</p>
+<button onclick="im.src='output121-planar-paired/connection.png'">屈折接続</button><button onclick="im.src='output121-planar-paired/hemisphere.png'">半球方向の抽選</button>
+<p>別の実験：カメラ側のガラスを通って拡散面を見る場合</p>
+<button onclick="im.src='output121-fhd/path.png'">カメラ側path 64 spp</button><button onclick="im.src='output121-fhd/ptracer.png'">粒子追跡 64 spp</button>
+<p>元のオフィスシーン：同じ1024 spp、未デノイズ</p>
+<button onclick="im.src='output121-office-compare/path.png'">オフィス camera path</button><button onclick="im.src='output121-office-compare/ptracer.png'">オフィス 粒子追跡</button>
+<img id="im" src="output121-planar-paired/connection.png" alt="平行板透過のサンプリング比較">
+<p class="warn">この平行板モデルは無限平板、一次透過、無遮蔽です。双方向パストレーシングではなく、曲面カプセルや実器具のフルシーンの修正でもありません。粒子追跡の真っ黒な画像は経路の欠落を示し、ノイズが少ないという意味ではありません。オフィスのカメラ側pathは標本不足で激しい点状ノイズを含みます。</p></html>

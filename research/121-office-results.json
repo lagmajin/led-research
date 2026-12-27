@@ -1,0 +1,41 @@
+{
+  "results": {
+    "path": {
+      "spp": 1024,
+      "render_seconds": [
+        2.382564499974251,
+        2.296494900016114,
+        2.2866788000101224,
+        2.31135470001027
+      ],
+      "total_render_seconds": 9.277092900010757,
+      "mean_rgb": [
+        0.0017774117877706885,
+        0.000542899186257273,
+        4.792830441147089e-05
+      ],
+      "zero_pixels": 2046415,
+      "split_noise_rms_rgb": 0.023306075483560562,
+      "mask_pixels": 1765118
+    },
+    "ptracer": {
+      "spp": 1024,
+      "render_seconds": [
+        6.484742000000551,
+        6.380445200018585,
+        6.483516200096346,
+        6.440273000043817
+      ],
+      "total_render_seconds": 25.7889764001593,
+      "mean_rgb": [
+        0.0016886743251234293,
+        0.0005240435712039471,
+        4.933709351462312e-05
+      ],
+      "zero_pixels": 296502,
+      "split_noise_rms_rgb": 6.564809154951945e-05,
+      "mask_pixels": 1765118
+    }
+  },
+  "warning": "Same finite-depth office scene; path is not BDPT, particle tracing omits camera-side glass paths. Split noise cannot measure bias. No measured room truth."
+}

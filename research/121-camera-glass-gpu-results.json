@@ -1,0 +1,45 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "variant": "cuda_ad_rgb",
+  "scene": "hypothetical camera\u2192slab\u2192diffuse\u2192area light; not an actual halogen device",
+  "results": {
+    "path": {
+      "pass_spp": 16,
+      "passes": 4,
+      "render_seconds": [
+        0.34738589997868985,
+        0.09451770002488047,
+        0.08287929999642074,
+        0.08227280003484339
+      ],
+      "total_render_seconds": 0.6070557000348344,
+      "mean_rgb": [
+        0.025010820478200912,
+        0.025010820478200912,
+        0.025010820478200912
+      ],
+      "nonzero": 6220800,
+      "split_noise_rms_rgb": 0.0022926955450980214
+    },
+    "ptracer": {
+      "pass_spp": 16,
+      "passes": 4,
+      "render_seconds": [
+        0.36170280002988875,
+        0.056163900066167116,
+        0.05567309993784875,
+        0.05506360006984323
+      ],
+      "total_render_seconds": 0.5286034001037478,
+      "mean_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nonzero": 0,
+      "split_noise_rms_rgb": 0.0
+    }
+  },
+  "warning": "ptracer misses this path class; its zero sample variance is not correctness. The camera path tracer is not BDPT and cannot generally solve light-side specular caustics."
+}

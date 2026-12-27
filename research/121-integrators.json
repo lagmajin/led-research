@@ -1,0 +1,45 @@
+{
+  "mitsuba_version": "3.10.0",
+  "plugins": {
+    "llvm_ad_rgb": {
+      "path": {
+        "available": true
+      },
+      "ptracer": {
+        "available": true
+      },
+      "bdpt": {
+        "available": false,
+        "error": "[parser.cpp:1858] At dictionary node \"root\": failed to instantiate unknown plugin of type \"bdpt\": [PluginManager] Plugin \"bdpt\" not found!"
+      },
+      "bidir": {
+        "available": false,
+        "error": "[parser.cpp:1858] At dictionary node \"root\": failed to instantiate unknown plugin of type \"bidir\": [PluginManager] Plugin \"bidir\" not found!"
+      },
+      "manifold": {
+        "available": false,
+        "error": "[parser.cpp:1858] At dictionary node \"root\": failed to instantiate unknown plugin of type \"manifold\": [PluginManager] Plugin \"manifold\" not found!"
+      }
+    },
+    "cuda_ad_spectral": {
+      "path": {
+        "available": true
+      },
+      "ptracer": {
+        "available": true
+      },
+      "bdpt": {
+        "available": false,
+        "error": "[parser.cpp:1858] At dictionary node \"root\": failed to instantiate unknown plugin of type \"bdpt\": [PluginManager] Plugin \"bdpt\" not found!"
+      },
+      "bidir": {
+        "available": false,
+        "error": "[parser.cpp:1858] At dictionary node \"root\": failed to instantiate unknown plugin of type \"bidir\": [PluginManager] Plugin \"bidir\" not found!"
+      },
+      "manifold": {
+        "available": false,
+        "error": "[parser.cpp:1858] At dictionary node \"root\": failed to instantiate unknown plugin of type \"manifold\": [PluginManager] Plugin \"manifold\" not found!"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "N_per_seed": 150000,
+  "seeds": [
+    12101,
+    12102,
+    12103,
+    12104,
+    12105,
+    12106,
+    12107,
+    12108
+  ],
+  "results": [
+    {
+      "seed": 12101,
+      "surface_connection": 0.012389763710309361,
+      "surface_seconds": 0.16784979996737093,
+      "geometry_max_error_m": 6.97031321550412e-12,
+      "hemisphere_walk": 0.012988593238059825,
+      "hemisphere_seconds": 0.013389599975198507,
+      "hits": 1799
+    },
+    {
+      "seed": 12102,
+      "surface_connection": 0.012390139012527364,
+      "surface_seconds": 0.15812360006384552,
+      "geometry_max_error_m": 7.001843549403475e-12,
+      "hemisphere_walk": 0.012280467663742545,
+      "hemisphere_seconds": 0.013843200053088367,
+      "hits": 1701
+    },
+    {
+      "seed": 12103,
+      "surface_connection": 0.012387554969283761,
+      "surface_seconds": 0.15646369999740273,
+      "geometry_max_error_m": 7.014611114186664e-12,
+      "hemisphere_walk": 0.012421013277240565,
+      "hemisphere_seconds": 0.0141225999686867,
+      "hits": 1721
+    },
+    {
+      "seed": 12104,
+      "surface_connection": 0.012388011909980597,
+      "surface_seconds": 0.1695316000841558,
+      "geometry_max_error_m": 6.9961814119778865e-12,
+      "hemisphere_walk": 0.012150213329358627,
+      "hemisphere_seconds": 0.014467400033026934,
+      "hits": 1682
+    },
+    {
+      "seed": 12105,
+      "surface_connection": 0.012387550667938075,
+      "surface_seconds": 0.18422269995789975,
+      "geometry_max_error_m": 6.9854122486390224e-12,
+      "hemisphere_walk": 0.012638820301658327,
+      "hemisphere_seconds": 0.017332199960947037,
+      "hits": 1752
+    },
+    {
+      "seed": 12106,
+      "surface_connection": 0.012389740969044888,
+      "surface_seconds": 0.2010955000296235,
+      "geometry_max_error_m": 6.990519274552298e-12,
+      "hemisphere_walk": 0.012596450953590627,
+      "hemisphere_seconds": 0.01559399999678135,
+      "hits": 1746
+    },
+    {
+      "seed": 12107,
+      "surface_connection": 0.012390541643129487,
+      "surface_seconds": 0.18919479998294264,
+      "geometry_max_error_m": 6.986744516268573e-12,
+      "hemisphere_walk": 0.01218017079853081,
+      "hemisphere_seconds": 0.015266699949279428,
+      "hits": 1686
+    },
+    {
+      "seed": 12108,
+      "surface_connection": 0.012389401785090242,
+      "surface_seconds": 0.16950629989150912,
+      "geometry_max_error_m": 7.005285240779813e-12,
+      "hemisphere_walk": 0.011936393790341804,
+      "hemisphere_seconds": 0.01392270007636398,
+      "hits": 1653
+    }
+  ],
+  "surface_mean": 0.012389088083412972,
+  "hemisphere_mean": 0.012399015419065393,
+  "surface_seed_sd": 1.1994440663996082e-06,
+  "hemisphere_seed_sd": 0.0003343310745476989,
+  "difference_mean": -9.92733565241934e-06,
+  "difference_se": 0.00011823413496155512,
+  "max_geometry_error_m": 7.014611114186664e-12,
+  "limits": "Planar infinite slab, no absorption, no internal reflections, no occlusion; not BDPT, not FHD, not GPU, no measured lamp."
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "integrator": "path",
+    "seed": 12131,
+    "value": 0.012563325464725494,
+    "seconds": 0.03368659992702305
+  },
+  {
+    "integrator": "path",
+    "seed": 12132,
+    "value": 0.012567908503115177,
+    "seconds": 0.009877400007098913
+  },
+  {
+    "integrator": "path",
+    "seed": 12133,
+    "value": 0.012279507704079151,
+    "seconds": 0.01355649996548891
+  },
+  {
+    "integrator": "path",
+    "seed": 12134,
+    "value": 0.012417151592671871,
+    "seconds": 0.01886519999243319
+  },
+  {
+    "integrator": "path",
+    "seed": 12135,
+    "value": 0.012313845567405224,
+    "seconds": 0.01592010003514588
+  },
+  {
+    "integrator": "path",
+    "seed": 12136,
+    "value": 0.01253585983067751,
+    "seconds": 0.02484520000871271
+  },
+  {
+    "integrator": "path",
+    "seed": 12137,
+    "value": 0.012318435125052929,
+    "seconds": 0.020790699985809624
+  },
+  {
+    "integrator": "path",
+    "seed": 12138,
+    "value": 0.012320716865360737,
+    "seconds": 0.027993800002150238
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12131,
+    "value": 0.0,
+    "seconds": 0.02061810006853193
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12132,
+    "value": 0.0,
+    "seconds": 0.022918100003153086
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12133,
+    "value": 0.0,
+    "seconds": 0.01951260003261268
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12134,
+    "value": 0.0,
+    "seconds": 0.013110799947753549
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12135,
+    "value": 0.0,
+    "seconds": 0.0129196000052616
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12136,
+    "value": 0.0,
+    "seconds": 0.010234999936074018
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12137,
+    "value": 0.0,
+    "seconds": 0.013283099979162216
+  },
+  {
+    "integrator": "ptracer",
+    "seed": 12138,
+    "value": 0.0,
+    "seconds": 0.013279100065119565
+  }
+]
