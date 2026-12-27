@@ -6,6 +6,9 @@ const photos={
   wick:{name:'実写　Kreuzschnabel',path:'Candle_wick_and_flame_closeup.jpg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Candle_wick_and_flame_closeup.jpg">Kreuzschnabel / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>'}
 };
 const labels={
+ 't130-tea-photo':'屈折する紅茶','t130-silver-photo':'紅茶と一体の銀器','t130-light-photo':'吸収係数35%','t130-light-mid':'新表示・1,536 spp',
+ 't130-combined-photo':'追加計算・元の表示','t130-combined-mid':'追加計算・新しい表示','t130-combined-soft':'ハイライト圧縮・強','t130-combined-hard':'ハイライト圧縮・弱',
+ 't130-detail-old-photo':'変更前の接写','t130-detail-photo':'変更後の接写','cafe-ch-test-mid':'元の食卓・表示のみ変更',
  'cafe-ch-test-photo':'青紫の発光帯を1/10に変更','cafe-proof-before':'表示の基準','cafe-proof-core':'光学ぼけの試験','cafe-proof-transform':'光学ぼけ＋ACES 2.0','cafe-proof-print':'光学ぼけ＋ACES 2.0＋3200 K',
  'time-independent':'独立乱数　80秒以内','time-ldsampler':'低偏差列　80秒以内',
  'cafe-unbound-photo':'深度の上限なし　1,536 spp','cafe-rr-ref-photo':'深度の上限なし　8,192 spp',
@@ -30,6 +33,15 @@ const labels={
 for(const [k,p] of Object.entries(photos))labels[k]=p.name;
 const src=k=>photos[k]?'local-data/study128/'+photos[k].path:'output128/'+k+'.png';
 const groups=[
+ ['食器と蝋',[
+ ['review130','修正前と修正後','cafe-ch-test-photo','t130-combined-mid','b','光が通る場所を見比べる','液体、銀器と表示を変更。Bは紅茶の周辺だけ追加計算。個別の効果は各比較で確認できます。','1,536 spp','全景の標本数。露出・構図・炎・蝋は固定。液体の吸収と銀の粗さは仮定です。'],
+ ['wax130','蝋の明るい部分','cafe-ch-test-photo','cafe-ch-test-mid','split','同じHDRで明部だけを圧縮','「蝋と芯」で確認。明るい成分を対数で圧縮。光源の出力や蝋の散乱は共通です。','1,045 → 0 画素','蝋の矩形内でRGBすべてが245以上。上部の明暗差はまだ小さく、白域の縮小だけでは細部の回復を保証できません。'],
+ ['tea130','液面だけ変更','cafe-ch-test-photo','t130-tea-photo','split','茶の深さと器の内壁','不透明な表面から、屈折率1.333の境界と波長別吸収に変更。カップの奥の縁と液面中央が変化します。','2.04% → 34.79%','平滑な空気・水界面で入射角0°と80°の理論反射率。'],
+ ['silver130','スプーンだけ変更','t130-tea-photo','t130-silver-photo','split','一体の柄と縁の映り込み','銀の分光材質は共通。継ぎ目を閉じ、受け皿を避けて5 mm移動。GGXの粗さを0.064から0.021に変更。','1.96 mm','受け皿外周と銀器の投影半径から推定した隙間。'],
+ ['brew130','紅茶の濃淡','t130-silver-photo','t130-light-photo','split','吸収だけを変える','同じ光源・液面・カメラで、Bは全波長の吸収係数を35%に。カップ内側の見え方を確認できます。'],
+ ['samples130','液面の追加計算','t130-light-mid','t130-combined-mid','split','明るい点は収束したか','Bは液面を含む320×128画素に32,768 spp追加。両方に同じ現像を適用。生のHDRには強い外れ値が残ります。'],
+ ['detail130','食器の接写','t130-detail-old-photo','t130-detail-photo','b','液面と銀器の近接撮影','共通の近接カメラで再描画。元の表示変換を使い、形状と材質の変更を確認。液面の点状ノイズも評価対象です。','768 spp','別のカメラ位置からの撮影です。']
+ ]],
  ['食卓',[
  ['ch','芯の紫の帯','cafe-unbound-photo','cafe-ch-test-photo','b','紫の帯が残る原因','「蝋と芯」で拡大。431 nm付近の発光強度の仮定を1/10に変更。ほかは同じ1,536 spp。白飛びは両方とも1,045画素残ります。','82 → 15 画素','芯付近で赤と青がともに緑を51階調超上回る画素。実測校正は未了。'],
  ['proof','光学ぼけと表示','cafe-proof-before','cafe-proof-transform','split','輪郭の改善と白飛び','同じ8,192 spp。Bは630 nmの測定PSFを仮の縮尺で全色に適用し、広いハローを外してACES 2.0で表示。下の選択欄で光学ぼけだけの段階も確認できます。','16.53 → 23.05%','蝋の領域でRGB全てが245階調相当以上の割合。白飛びが増えるため標準には採用しません。'],
@@ -111,8 +123,10 @@ function landmarks(a,b){
  const dest=el('details');dest.replaceChildren();
  let hints=[];
  const sameSeries=re=>[a,b].every(k=>re.test(k));
- if(sameSeries(/^(cafe|budget|resid|depth|time)-/)){
-  hints=[['蝋と芯',794,147,2.4],['燭台の影',951,607,3.4],['カップの縁',1088,745,2.2],['ポットの取っ手',1659,629,2.2],['皿と布',319,870,1.6]];
+ if(sameSeries(/^t130-detail/)){
+  hints=[['液面',640,270,1.8],['銀器',1190,945,1.8]];
+ }else if(sameSeries(/^(cafe|budget|resid|depth|time|t130)-/)){
+  hints=[['蝋と芯',794,147,2.4],['紅茶',1060,745,3.3],['銀器',1330,984,2.3],['燭台の影',951,607,3.4],['カップの縁',1088,745,2.2],['ポットの取っ手',1659,629,2.2],['皿と布',319,870,1.6]];
  }else if(sameSeries(/^macro-/))hints=[['芯の先',903,622,2.5],['発光帯',885,668,2.5],['蝋の縁',914,704,2.1]];
  else if(sameSeries(/^control-/))hints=[['左の壁',142,448,2.2],['箱の角',920,717,2.6],['天井の発光面',674,99,1.7]];
  for(const [name,x,y,z] of hints)dest.append(button(name,name,()=>focusOn(x,y,z)))

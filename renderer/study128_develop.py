@@ -35,7 +35,7 @@ def suppress(name, idx, mean):
     return changed, float((amount < 1.0).mean())
 
 
-def encoded(x, ev=0, scatter=0.0022, film=False):
+def encoded(x, ev=0, scatter=0.0022, film=False, shoulder=None):
     # Spread positive, linear exposure before mapping to the display range.
     scale = x.shape[1] / 1920
     if scatter:
@@ -53,8 +53,25 @@ def encoded(x, ev=0, scatter=0.0022, film=False):
     # A subtle decrease in chroma protects red/orange highlights.
     chroma = 0.985 / (1 + 0.006 * y) if film else 0.88 / (1 + 0.11 * y)
     x = np.maximum(0, y[..., None] + (x - y[..., None]) * (chroma * limit)[..., None])
+    if shoulder is not None and shoulder != "luma":
+        if shoulder <= 0:
+            raise ValueError("The shoulder threshold must be positive.")
+        x = np.minimum(x, shoulder) + shoulder * np.log(np.maximum(1., x / shoulder))
     t = x**1.13
     t = t / (1.0 + t)
+    if shoulder == "luma":
+        # Match the original neutral slope at Y=1. Compress chroma along the
+        # constant-luminance line and blend in only above diffuse levels.
+        u = np.log(np.maximum(y, 1.0))
+        v = y**1.13
+        target = np.where(y < 1., v/(1+v), 1-.5*np.exp(-.565*u/np.sqrt(1+.78*u)))
+        d = x/np.maximum(y[...,None],1.e-9)-1.
+        room = np.maximum(1.-target, 1.e-8)
+        gain = target / (1. + target * np.maximum(d.max(2),0.) / room)
+        mapped = target[...,None] + d * gain[...,None]
+        f = np.clip((y-.25)/.75,0.,1.)
+        mix = (f*f*(3.-2.*f))[...,None]
+        t = t*(1.-mix)+mapped*mix
     return np.where(t < 0.0031308, 12.92 * t, 1.055 * t ** (1 / 2.4) - 0.055)
 
 

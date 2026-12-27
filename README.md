@@ -154,6 +154,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
 | 128 | [炎の体積放射と芯の遮蔽](experiments/combustion/128-candle-study/note.md)・[実写比較とOLEDの再検証](experiments/combustion/128-candle-study/review.md)・[等倍検証](experiments/combustion/128-candle-study/audit.md) | 分光と配光が合えば形も省けるか | A+B+C+D+E | 芯と431 nm帯を分け、最大輝度誤差1.795%→0.324%。配光を保つ縮小で影幅44.64→6.48 px |
 | 129 | [輝線反射と飽和](experiments/discharge/129-line-saturation/note.md) | 飽和を画素積分前に移せるか | A+B+D | 被覆率6.25%で0.59375→0.15625 |
+| 130 | [蝋の階調と茶の屈折、銀器](experiments/combustion/130-table-optics/note.md) | 透過距離と表示の影響は分離できるか | A+B+D+E | 蝋の白域1045→0画素。等光学厚みでも始点移動で透過が変わる |
+| 130 | [キセノンのパルス裾](experiments/discharge/130-xenon-flash-tail/note.md) | 二つの閃光時間で露光損失は決まるか | A+D+E | 2 msで0.597%と3.395%に分かれる |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

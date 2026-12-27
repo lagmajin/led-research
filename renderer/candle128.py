@@ -540,11 +540,11 @@ def build(a):
     return s
 
 
-def render(a):
+def render(a, builder=build):
     start = time.perf_counter()
     if not a.off and not a.source.startswith("point"):
         flame.register(model="soot" if a.source == "volume" else a.source, ch_scale=a.ch, bent=a.bent)
-    s = mi.load_dict(build(a))
+    s = mi.load_dict(builder(a))
     office_light.prepare_scene(s)
     if a.sampler != "independent" and s.sensors()[0].sampler().sample_count() != a.spp:
         raise ValueError("Sampler rounded the requested spp. Choose a valid block size.")
