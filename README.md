@@ -296,6 +296,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 199 | [キセノン保持率の誤差](experiments/discharge/199-xenon-pool/note.md) | 三次積の偏り | A+B+D | 2048群で54.51→38.95% |
 | 200 | [席2の時刻別寄与](experiments/radiometry/200-influence/note.md) | 11日の悪化を分解 | A+B+D+E | 16:00または16:06の除外で逆転 |
 | 200 | [キセノンの許容偏り](experiments/discharge/200-xenon-pulse/note.md) | 三次積のRMSE | A+B+D | 1024群で23.12→17.35 |
+| 201 | [同入射角帯と席2](experiments/radiometry/201-angle/note.md) | 日射安定時の応答 | A+B+D+E | 一次倍率は非直達300→678 lxに悪化 |
+| 201 | [キセノンの連続保持率](experiments/discharge/201-xenon-risk/note.md) | 最悪RMSE | A+B+D | 1024群で17.3455 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
