@@ -4,22 +4,23 @@ import json
 from PIL import Image
 
 
-def file(k, end):
-    return folder / f"r133-{k}{end}"
+def file(k, end, series=133):
+    return folder / f"r{series}-{k}{end}"
 
 
-def meta(k):
-    return json.loads(file(k, ".json").read_bytes())
+def meta(k, series=133):
+    return json.loads(file(k, ".json", series).read_bytes())
 
 
-def choose(k, budget):
-    cfg = meta(k)
+def choose(k, budget, series=133):
+    cfg = meta(k, series)
     pilot = cfg.get("pilot", 0)
     elapsed = np.cumsum(cfg["times"]) + pilot
     n = int(np.sum(elapsed < budget))
     assert 2 <= n < len(elapsed), (k, n, budget)
     return dict(
         key=k,
+        series=series,
         blocks=n,
         spp=cfg["spp"],
         seconds=float(elapsed[n - 1]),
@@ -33,7 +34,7 @@ def split(item):
     a = [0.0, 0.0]
     n = item["blocks"]
     for i in range(n):
-        a[i % 2] += np.float64(np.load(file(k, f"-{i:03}.npy")))
+        a[i % 2] += np.float64(np.load(file(k, f"-{i:03}.npy", item.get("series", 133))))
     return [a[0], a[1], sum(a)], np.array([(n + 1) // 2, n // 2, n])
 
 

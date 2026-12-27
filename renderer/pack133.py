@@ -6,7 +6,7 @@ import json, time, sys
 import numpy as np
 
 
-def setup(k):
+def setup(k, packed=None):
     a = config("E")
     a.name = "r133-" + k
     a.guide_name = "guide133" + k
@@ -37,10 +37,22 @@ def setup(k):
     mask = coverage >= 0.5
     assert not (mask[[0, -1]].any() or mask[:, [0, -1]].any())
     index = (xx + 1920 * yy)[mask]
+    if packed is not None:
+        index = packed.prepare(index)
     size = len(index)
     ids = mi.UInt32(index)
     a.pilot = time.perf_counter() - start
-    np.save(folder / f"{a.name}-ids.npy", index)
+
+    def upload(new):
+        nonlocal ids
+        assert len(new) == size
+        ids = mi.UInt32(new)
+        dr.eval(ids)
+
+    if packed is not None:
+        packed.replace = upload
+    else:
+        np.save(folder / f"{a.name}-ids.npy", index)
     print(k, size, a.pilot, flush=True)
 
     class Packed(mi.Sensor):

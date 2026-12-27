@@ -59,9 +59,9 @@ def run(arms="ABC", limit=60, series=132):
     pairs = []
     for kind in arms:
         a = config(kind)
-        if series==133:
-            a.name="r133-"+kind
-            a.seed=133500
+        if series in (133, 134):
+            a.name = f"r{series}-" + kind
+            a.seed = series * 1000 + 500
         s = ready(a)
         _, a.warm = sample(s, a, -1)
         a.limit = limit
