@@ -1,8 +1,8 @@
-"""Indoor GU10 study: measured angular data + independently measured tungsten SPD.
+"""Indoor GU10 study with switchable measured-profile and physical source models.
 
 Run from repo root. The existing office entry point is left unchanged: its scene
-dictionary is augmented at load time. The point spot is an intentional far-field
-approximation; the drawn filament and reflector do not produce its measured beam.
+dictionary is augmented at load time. The default projects measured far-field
+data; ``--model physical`` traces the filament and ideal reflector without it.
 """
 from pathlib import Path
 import argparse
@@ -49,10 +49,9 @@ def measured_inputs():
     return theta, candela_per_klm, wavelengths, values
 
 
-def reflector_mesh(path):
+def reflector_mesh(path, n=64):
     # A 50 mm OD, 42 mm aperture, 56 mm long rotational shell based on LDT
     # outside dimensions; the unmeasured internal cone profile is assumed.
-    n = 64
     rings = [(.011, .056), (.025, .045), (.025, .001), (.021, 0), (.006, .039)]
     vertices = [(r*np.cos(t), r*np.sin(t), z) for r, z in rings for t in np.arange(n)*2*np.pi/n]
     faces = []
@@ -73,6 +72,9 @@ def main():
     p.add_argument('--seed', type=int, default=11401); p.add_argument('--output', type=Path, required=True)
     p.add_argument('--spectrum', choices=('gamma-chart', 'measured', 'blackbody'), default='gamma-chart')
     p.add_argument('--camera', choices=('office','close'), default='office')
+    p.add_argument('--model', choices=('measured-profile','physical'), default='measured-profile')
+    p.add_argument('--integrator', choices=('path','ptracer'), default='path')
+    p.add_argument('--source-lm', type=float, default=157.5, help='physical model emitted filament flux before losses, lm')
     a = p.parse_args()
     theta, intensity, wave, spd = measured_inputs()
     mi.set_variant('cuda_ad_spectral')
@@ -87,7 +89,7 @@ def main():
     angle=np.rad2deg(np.arctan(np.sqrt(xx*xx+yy*yy)*np.tan(np.deg2rad(cutoff))))
     profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
     mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
-    mesh=a.output/'reflector.ply'; reflector_mesh(mesh)
+    mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=512 if a.model=='physical' else 64)
     w=np.arange(380.,731.)
     if a.spectrum=='gamma-chart':
         from PIL import Image
@@ -114,6 +116,7 @@ def main():
     original=mi.load_dict
     def load(obj,*args,**kwargs):
         if isinstance(obj,dict) and obj.get('type')=='scene':
+            obj['integrator']['type']=a.integrator
             if a.camera=='office':
                 obj['sensor']['to_world']=mi.ScalarTransform4f.look_at(origin=[5.5,19.4,19.65],target=[2.7,21.4,20.1],up=[0,0,1])
             else:
@@ -123,7 +126,10 @@ def main():
                     if isinstance(obj[key],dict): obj[key].pop('emitter',None)
             for idx,(x,y) in enumerate([(2.2,20.5),(2.2,22.0),(4.3,20.5),(4.3,22.0)]):
                 z=20.70
-                obj[f'halogen_reflector_{idx}']={'type':'ply','filename':str(mesh.resolve()),'to_world':mi.ScalarTransform4f.translate([x,y,z]),'bsdf':{'type':'twosided','material':{'type':'roughconductor','material':'Al','alpha':.13}}}
+                metal={'type':'conductor','material':'none'} if a.model=='physical' else {'type':'roughconductor','material':'Al','alpha':.13}
+                obj[f'halogen_reflector_{idx}']={'type':'ply','filename':str(mesh.resolve()),'to_world':mi.ScalarTransform4f.translate([x,y,z]),'bsdf':{'type':'twosided','material':metal}}
+                if a.model=='physical':
+                    obj[f'halogen_back_{idx}']={'type':'disk','to_world':mi.ScalarTransform4f.translate([x,y,z+.039]) @ mi.ScalarTransform4f.scale(.006),'bsdf':{'type':'twosided','material':{'type':'diffuse','reflectance':{'type':'uniform','value':0}}}}
                 # Tiny visible glowing helix: separately added visual energy,
                 # not the source of the measured-profile projection.
                 for j in range(20):
@@ -133,16 +139,19 @@ def main():
                     # The complete ideal cylinders add about 0.276 lm per
                     # fixture (0.2% of 138 lm); they are visual proxies, not
                     # a calibrated model of the hot filament's radiance.
-                    glow=dict(spectrum); glow['values']=', '.join(str(float(v*3.7)) for v in values)
+                    area=2*np.pi*.00025*20*np.sqrt((2*.002*np.sin(np.pi/5))**2+.00055**2)
+                    scale=a.source_lm/(312.26364*np.pi*area) if a.model=='physical' else 3.7
+                    glow=dict(spectrum); glow['values']=', '.join(str(float(v*scale)) for v in values)
                     obj[f'filament_{idx}_{j}']={'type':'cylinder','p0':pos0,'p1':pos1,'radius':.00025,'bsdf':{'type':'diffuse','reflectance':{'type':'uniform','value':0}},'emitter':{'type':'area','radiance':glow}}
-                obj[f'halogen_spot_{idx}']={'type':'spot','to_world':mi.ScalarTransform4f.look_at(origin=[x,y,z-.002],target=[x,y,z-1],up=[0,1,0]),'cutoff_angle':cutoff,'beam_width':beam,'intensity':spectrum,'texture':{'type':'bitmap','filename':str((a.output/'distribution.exr').resolve()),'raw':True}}
-            print('halogen114: measured GU10 azimuth-averaged far-field profile, spectrum',a.spectrum,'geometric approximation',flush=True)
+                if a.model=='measured-profile':
+                    obj[f'halogen_spot_{idx}']={'type':'spot','to_world':mi.ScalarTransform4f.look_at(origin=[x,y,z-.002],target=[x,y,z-1],up=[0,1,0]),'cutoff_angle':cutoff,'beam_width':beam,'intensity':spectrum,'texture':{'type':'bitmap','filename':str((a.output/'distribution.exr').resolve()),'raw':True}}
+            print('halogen source model',a.model,'spectrum',a.spectrum,'integrator',a.integrator,flush=True)
         return original(obj,*args,**kwargs)
     mi.load_dict=load
     sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--seed',str(a.seed),'--output',str(a.output)]
     runpy.run_path(str(ROOT/'office_mixed_lighting.py'),run_name='__main__')
     source={'gamma-chart':'Gamma GU10 spectrum chart digitized at 10 nm; relative only, absolute scale not validated','measured':'Dedolight Aspheric2 TU L1 3400K Flood; separate product','blackbody':'ideal blackbody 2620K; surrogate'}[a.spectrum]
-    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','cutoff_deg':cutoff,'transition_start_deg':beam,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'approximate visible geometry; spotlight is separate point emitter','dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
+    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'ideal mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
 
 
 if __name__=='__main__': main()

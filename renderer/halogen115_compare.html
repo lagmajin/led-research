@@ -1,0 +1,5 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>ハロゲンの光追跡と実測配光</title>
+<style>body{background:#171b20;color:#eee;font:16px sans-serif;margin:2em}button{font-size:16px;padding:.6em;margin:.2em}img{width:100%;height:auto}small{color:#cbd0d8}</style>
+<h1>ハロゲンスポット：光追跡と実測配光</h1><p>同じオフィス・固定露出。物理モデルは仮定したコイルと完全鏡面から前方追跡。実測配光モデルは前回の点スポットで、積分法や材質も違います。</p>
+<button onclick="pic.src='denoised.png'">フィラメント＋反射鏡（光追跡）</button><button onclick="pic.src='../output114-final/denoised.png'">実測配光の点スポット</button><button onclick="pic.src='raw.png'">光追跡：未デノイズ</button><button onclick="pic.src='../output115-close-path/denoised.png'">器具の近接画像（別積分器）</button><button onclick="pic.src='../output115-trace-final/angular.png'">配光の比較</button>
+<p><img id="pic" src="denoised.png" alt="比較画像"></p><p><small>光量は前半球の全光束で揃えています。光線追跡の反射鏡とフィラメント寸法・反射率は未実測。分光は測定図からの近似です。デノイズは細部を変える場合があり、近接画像には強い点状ノイズが残ります。</small></p></html>
