@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 113 | [ハロゲンの方位別配光](experiments/incandescent/113-halogen-azimuth/note.md) | 方位平均は各方向の照度を保つか | A + B + D + E | 仮想例では平均半値角で平均比±18.675629%、総光束は一致 |
+| 113 | [OLED角度依存と近接照度](experiments/oled/113-independent-test/note.md) | 正面輝度と総光束から近接照度が決まるか | A + B + D + E | 仮想例では距離が半径と等しいとき照度差25% |
 | 112 | [光源別・散乱回数別の分光パス](experiments/simulation/112-spectral-light-path/note.md) | 光源と経路を分けた寄与を足し戻せるか | A + C | 固定深さでは線形加算できるが差分に負の標本誤差が出る |
 | 112 | [OLEDの輝度勾配](experiments/oled/112-independent-test/note.md) | 同じ光束でも近接照度が変わるか | A + B + D + E | 高さが半幅と等しく片側へ半幅ずれると照度差±22.917961% |
 | 110 | [混合光と製品状態の波長抽選](experiments/simulation/110-mixed-wavelength/note.md) | 光源構成と経年光束で分散はどう変わるか | A + C + D + E | 混合光の水面は通常比0.827356287、環境光のみの空は強い重点で10.695654692倍 |
