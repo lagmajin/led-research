@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "spp": 4096,
+    "channels": 39,
+    "render_seconds": 184.39119790005498,
+    "raw_pass_bytes": 1293926912,
+    "mean_cube_bytes": 323481728
+  },
+  "partition_relative_rms": 6.880698323762198e-08,
+  "regions": {
+    "water": {
+      "pixels": 70911,
+      "spectral_Y": 3.754374029808412e-05,
+      "hdr_Y": 3.7284447768874636e-05,
+      "difference": 2.592925292094862e-07,
+      "combined_stderr": 2.3318441229240095e-07
+    },
+    "blue": {
+      "pixels": 4770,
+      "spectral_Y": 3.38414119501521e-05,
+      "hdr_Y": 3.38378952058436e-05,
+      "difference": 3.5167443085027555e-09,
+      "combined_stderr": 3.8970055982700856e-08
+    },
+    "sky": {
+      "pixels": 92849,
+      "spectral_Y": 1.8592957954798102e-05,
+      "hdr_Y": 1.859312540355743e-05,
+      "difference": -1.6744875932955578e-10,
+      "combined_stderr": 8.242943062143457e-10
+    },
+    "sodium_face": {
+      "pixels": 292,
+      "spectral_Y": 1.3534188546337842,
+      "hdr_Y": 1.3569951872636619,
+      "difference": -0.0035763326298776654,
+      "combined_stderr": 0.0019176161244994622
+    },
+    "white_face": {
+      "pixels": 665,
+      "spectral_Y": 1.0815376212694796,
+      "hdr_Y": 1.0815807062060039,
+      "difference": -4.308493652427359e-05,
+      "combined_stderr": 0.00013334835125604051
+    }
+  },
+  "sodium_shape": {
+    "bands": 13,
+    "render_peak_nm": 590,
+    "source_peak_nm": 590,
+    "normalized_L1": 0.002793218534524626
+  },
+  "led_shape": {
+    "bands": 21,
+    "render_peak_nm": 460,
+    "source_peak_nm": 460,
+    "normalized_L1": 0.0005508555976924
+  }
+}

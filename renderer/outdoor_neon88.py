@@ -30,6 +30,7 @@ p.add_argument('--sodium109',action='store_true')
 p.add_argument('--puddle109',action='store_true')
 p.add_argument('--mix110',choices=['environment','mixed'])
 p.add_argument('--probe110',action='store_true')
+p.add_argument('--spectral110',action='store_true')
 p.add_argument('--health110',choices=['fresh','clean200a','dirty200a'],default='fresh')
 p.add_argument('--sox110',choices=['new','nominal5000'],default='new')
 p.add_argument('--sampling110',choices=['baseline','focused','balanced','broad'],default='baseline')
@@ -50,6 +51,7 @@ if (a.mix98 or a.design98) and not a.globe98:p.error('requires --globe98')
 if (a.sodium109 or a.puddle109 or a.mix110) and a.sodium108!='sodium':p.error('109/110 requires --sodium108 sodium')
 if (a.sampling110!='baseline' or a.probe110) and not a.mix110:p.error('sampling110/probe110 requires --mix110')
 if a.mix110 and a.sodium109:p.error('mix110 uses sampling110')
+if a.spectral110 and (not a.mix110 or a.sampling110!='baseline' or a.sodium109):p.error('spectral110 requires mix110 and baseline sampling; specfilm has its own wavelength proposal')
 if (a.health110!='fresh' or a.sox110!='new') and a.mix110!='mixed':p.error('health110 and sox110 require --mix110 mixed')
 if a.sodium108:a.no_neon=True
 if a.globe98:
@@ -70,6 +72,7 @@ if a.globe95:
 if a.panels94:
  if a.spatial94 or a.guide93:p.error('keep light selection comparisons on original fixture')
  a.opal=True
+if a.spectral110 and not a.batch:a.batch=32 if a.spp%32==0 else a.spp
 if a.batch and (a.batch<0 or a.spp%a.batch):p.error('batch must divide spp')
 
 if a.opal:a.artisan=True
@@ -264,6 +267,9 @@ if a.sodium108:
  if a.mix110:
   import mixture110
   mixture110.apply(scene,a.mix110,a.health110,a.sox110)
+ if a.spectral110:
+  import spectral110
+  band_metadata=spectral110.configure(scene)
  if a.mix110 and a.sampling110!='baseline':
   import sodium109_sensor
   sodium109_sensor.register(mi,base_mix={'focused':.25,'balanced':.5,'broad':.75}[a.sampling110])
@@ -274,6 +280,7 @@ if a.sodium108:
   sodium109_sensor.wrap_sensor(scene)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
 if a.sodium108:sodium108.prepare(s)
+if a.spectral110:spectral110.metadata(s,band_metadata,a.output)
 if a.probe110:
  mixture110.probe(s,a.output,a.width,a.height)
  sys.exit(0)
@@ -314,12 +321,12 @@ if a.bench:
  sys.exit(0)
 for i in range(a.passes):
  start=time.perf_counter()
- img=fixed(mi,s,a,i,shelf_crop) if a.shelf100 in ("focus","independent") else render(mi,s,a,i)
+ img=spectral110.render(mi,s,a,i) if a.spectral110 else (fixed(mi,s,a,i,shelf_crop) if a.shelf100 in ("focus","independent") else render(mi,s,a,i))
  times.append(time.perf_counter()-start)
  assert np.isfinite(img).all()
  np.save(a.output/f'pass-{a.seed+i}.npy',img)
  print('pass',i,'time',times[-1],'mean',img.mean((0,1)),flush=True)
- if a.passes==1:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
+ if a.passes==1 and not a.spectral110:write_png(a.output/'preview.png',encode(np.maximum(img,0),1000.))
 (a.output/'profile.json').write_text(json.dumps({'shelf100':a.shelf100,'batch':a.batch,'lens':a.lens,'opal':a.opal,'artisan':a.artisan,'straight':a.straight,'bright_ends':a.bright_ends,'bottles':a.bottles,'counter':a.counter,'bar':a.bar,'cycles':a.cycles,'cafe':a.cafe or a.bar,'geometry':'authored facade, window, puddle geometry' ,'materials':'Poly Haven CC0 brick_wall_02/asphalt_02 maps; wetness assumed','spectrum':'Getty neon reference, relative only','puddles_enabled':not a.no_puddles,'neon_enabled':not a.no_neon,'assumed_total_neon_lm':target_flux,'emissive_area_m2':area,'sky':'Poly Haven cobblestone_street_night HDRI scaled 0.000034 (art-directed, not calibrated)','width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
 
 if 'thread95' in globals():
@@ -329,7 +336,7 @@ if 'thread95' in globals():
 
 if a.sodium108:
  (a.output/'profile.json').write_text(json.dumps({
-  'mode':a.sodium108,'spectral_importance':bool(a.sodium109 or a.sampling110!='baseline'),'mix110':a.mix110,'sampling110':a.sampling110,'health110':a.health110,'sox110':a.sox110,'spectrum':('night environment only' if a.mix110=='environment' else 'LICA LPS and AcuVivid measured spectra' if a.mix110=='mixed' else 'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured'),
+  'mode':a.sodium108,'spectral_importance':bool(a.spectral110 or a.sodium109 or a.sampling110!='baseline'),'spectral_sampling':('specfilm_srf_mixture' if a.spectral110 else 'latent_mixture' if a.sodium109 or a.sampling110!='baseline' else 'hdrfilm_default'),'mix110':a.mix110,'sampling110':a.sampling110,'spectral110':a.spectral110,'health110':a.health110,'sox110':a.sox110,'spectrum':('night environment only' if a.mix110=='environment' else 'LICA LPS and AcuVivid measured spectra' if a.mix110=='mixed' else 'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured'),
   'luminaire':'Chalmit GR 100, approximate geometry',
   'photometry':'one approximate polar section, rotational symmetry assumed, normalized to 70 percent of assumed 12250 lm',
   'source_data_and_luminaire_same_sample':False,'street_height_m':5.8,

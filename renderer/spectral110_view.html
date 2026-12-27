@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<title>波長ごとの分光パス</title>
+<style>
+body{background:#121415;color:#eee;font:15px system-ui;margin:0}header{position:sticky;top:0;background:#26292c;padding:10px;z-index:1}
+select,button{padding:7px;color:white;background:#3a4045;border:0;border-radius:3px;margin-right:6px}a{color:#ddd}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,1fr);gap:10px;padding:10px}
+img{width:100%;display:block;cursor:crosshair}canvas{width:100%;background:#1d2024}small,p{color:#ddd}p{margin:8px 0}
+@media(max-width:900px){main{display:block}}
+</style>
+<header><strong>分光デバッグ</strong>　
+<select id="band"></select><a id="exr" href="#">選択バンドの線形EXR</a><br>
+<small>画像とグラフは三角感度の積分を幅で割った相対値。EXRは積分値。画像は全波長で同じ対数表示。画像をクリックすると20×20画素の平均スペクトルを表示します。</small></header>
+<main><div><img id="view" alt="選択した分光パス"></div>
+<div><select id="region"><option value="block">クリック位置 20×20画素</option><option value="sodium_face">ナトリウム灯面</option><option value="white_face">白色灯面</option><option value="blue">青色板</option><option value="water">水面</option><option value="sky">空</option></select>
+<select id="range"><option value="coarse">380〜780 nm・20 nm間隔</option><option value="fine">584〜596 nm・1 nm間隔</option></select>
+<canvas id="plot" width="640" height="340"></canvas><p id="info"></p>
+<small>グラフの縦軸は選択領域の最大値で自動調整。値は相対放射輝度で絶対較正ではありません。1 nmの値もその中心をもつ三角感度の平均です。灯面を選ぶと、入力された測定SPDの形状を最大値で揃えて破線で重ねます。</small></div></main>
+<script src="spectral-data.js"></script>
+<script>
+const D=window.SPECTRAL110,band=document.getElementById('band'),region=document.getElementById('region'),range=document.getElementById('range'),view=document.getElementById('view'),exr=document.getElementById('exr');
+let gx=48,gy=27;
+for(const n of D.names.filter(x=>x.startsWith('band')||x.startsWith('fine'))){const o=document.createElement('option');o.value=n;o.textContent=n.replace('band','広域 ').replace('fine','細部 ')+' nm';band.append(o)}
+for(const [v,s] of [['xyz-reconstructed','XYZから変換したRGB'],['reference-rgb','通常レンダリングのRGB']]){const o=document.createElement('option');o.value=v;o.textContent=s;band.append(o)}
+band.value='fine590'
+function current(){return region.value==='block'?D.probe[gy][gx]:D.regions[region.value].mean}
+function draw(){
+ let selected=band.value;
+ view.src=selected+'.png';exr.hidden=selected==='xyz-reconstructed'||selected==='reference-rgb';exr.href=selected+'.exr';
+ const vals=current(),keys=D.names.filter(x=>x.startsWith(range.value==='fine'?'fine':'band'));
+ const x=keys.map(k=>Number(k.slice(4)));const y=keys.map(k=>{let i=D.names.indexOf(k);return Math.max(0,vals[i]/D.areas_nm[i])});
+ const ymax=Math.max(...y,1e-30),c=document.getElementById('plot'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ ctx.fillStyle='#1d2024';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#888';ctx.beginPath();ctx.moveTo(48,20);ctx.lineTo(48,300);ctx.lineTo(620,300);ctx.stroke();
+ ctx.strokeStyle='#f6c65c';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<x.length;i++){let px=48+(x[i]-x[0])/(x.at(-1)-x[0])*572,py=300-y[i]/ymax*275;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+ if(D.source_reference[region.value]){let ref=keys.map(k=>{let i=D.names.indexOf(k);return D.source_reference[region.value][i]/D.areas_nm[i]});let maxRef=Math.max(...ref,1e-30);ctx.strokeStyle='#74c4ff';ctx.setLineDash([7,5]);ctx.beginPath();for(let i=0;i<x.length;i++){let px=48+(x[i]-x[0])/(x.at(-1)-x[0])*572,py=300-ref[i]/maxRef*275;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();ctx.setLineDash([])}
+ ctx.fillStyle='#ddd';ctx.font='16px sans-serif';ctx.fillText(x[0]+' nm',48,325);ctx.fillText(x.at(-1)+' nm',545,325);ctx.fillText(ymax.toExponential(3),55,18);ctx.fillText('0',25,304);
+ const label=region.value==='block'?('画像ブロック '+gx+', '+gy):region.options[region.selectedIndex].text;
+ document.getElementById('info').textContent=label+' ／ 最大 '+ymax.toExponential(4)+'（相対値/nm）／ ブロックは左上から数えます。'
+}
+view.onclick=e=>{const r=view.getBoundingClientRect();gx=Math.min(95,Math.max(0,Math.floor((e.clientX-r.left)/r.width*96)));gy=Math.min(53,Math.max(0,Math.floor((e.clientY-r.top)/r.height*54)));region.value='block';draw()}
+band.onchange=region.onchange=range.onchange=draw
+draw()
+</script></html>
