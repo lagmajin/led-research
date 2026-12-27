@@ -286,6 +286,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 194 | [キセノンの群内変動](experiments/discharge/194-xenon-common/note.md) | 群数と裾確率 | A+B+D | 4096群で独立閾値と一致 |
 | 195 | [安定時の席間比](experiments/radiometry/195-ratio/note.md) | 共通方位と席別倍率 | A+B+D+E | 別日安定時7241→4039 lx、席別倍率2397 lx |
 | 195 | [キセノンの群間相関](experiments/discharge/195-xenon-block/note.md) | 4096群の隣接相関 | A+B+D | 相関0.8で独立閾値は不適 |
+| 196 | [角度応答と非負性](experiments/radiometry/196-response/note.md) | 席間差を分離 | A+B+D+E | 席2で7/10が直達だけで実測超過 |
+| 196 | [非対称キセノン変動](experiments/discharge/196-xenon-chain/note.md) | 共分散一致の限界 | A+B+D | 相関0.999で下側確率0.002819 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
