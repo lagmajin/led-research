@@ -12,13 +12,17 @@ from day141 import solar
 archive = np.loadtxt(out / "archive.csv", delimiter=",")
 split = __name__ == "__main__" and "--split-regions" in sys.argv
 half = __name__ == "__main__" and "--half-depth" in sys.argv
-angular = __name__ == "__main__" and "--angular" in sys.argv
+event_only = __name__ == "__main__" and "--event" in sys.argv
+neighbors = event_only or __name__ == "__main__" and "--neighbors" in sys.argv
+angular = neighbors or __name__ == "__main__" and "--angular" in sys.argv
 sync = __name__ == "__main__" and "--sync" in sys.argv
 forward = angular or sync or __name__ == "__main__" and "--forward" in sys.argv
 if sum((half, split, forward)) > 1 or (angular and sync):
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "210-angular"
+    "211-neighbors"
+    if neighbors
+    else "210-angular"
     if angular
     else "209-sync"
     if sync
@@ -36,6 +40,24 @@ for day, t, dni, *_ in archive:
         keys.append(
             [len(keys), day, t / 60, *solar(t / 60, date=f"2020-03-{int(day):02}")]
         )
+if event_only:
+    keys = [row for row in keys if row[1:3] == [13, 16.8]]
+if neighbors:
+    from day140_fetch import root, extract, json, concurrent
+
+    needed = {(day, round(h * 60) + dt) for _, day, h, *_ in keys for dt in [-6, 6]}
+    files = {}
+    for name, meta in json.loads((root / "index.json").read_text()).items():
+        if "/DL_NL_Sky_2003" not in name or not name.endswith(".hdr"):
+            continue
+        fields = name.split("/")[-1].split("_")
+        hour, minute, second = map(int, fields[4][:8].split("-"))
+        stamp = (int(fields[3][-2:]), round(hour * 60 + minute + second / 60))
+        if stamp in needed:
+            files[stamp] = (name, meta)
+    assert files.keys() == needed
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        list(pool.map(extract, files.values()))
 from inspect import getclosurevars
 from day143 import patches
 
@@ -193,6 +215,49 @@ for key in (
                     diff * sky_lux / (np.pi * (old.W @ diff))
                 )
                 sky.update()
+                if neighbors:
+                    color = getclosurevars(u).nonlocals["color"]
+                    event = day == 13 and h == 16.8
+                    saved = scales.copy()
+                    for delta in [-6, 0, 6] if event else [-6, 6]:
+                        grid = (
+                            base
+                            if not delta
+                            else old.prev.sky(
+                                day, h + delta / 60, exclude=True, center=tuple(center)
+                            )
+                        )
+                        mu = (np.arange(len(grid))[:, None] + 0.5) / len(grid)
+                        phi = (
+                            (np.arange(grid.shape[1])[None, :] + 0.5)
+                            * 2
+                            * np.pi
+                            / grid.shape[1]
+                        )
+                        dot = mu * w[2] + np.sqrt(1 - mu**2) * (
+                            np.cos(phi) * w[0] + np.sin(phi) * w[1]
+                        )
+                        ring = (dot >= np.cos(np.deg2rad(20))) & (
+                            dot < np.cos(np.deg2rad(8))
+                        )
+                        for adjusted in [1, 0] if event else [1]:
+                            scales = saved if adjusted else np.ones(2)
+                            for mask in [0, 1] if event else [0]:
+                                layer = grid * ring if mask else grid
+                                color.values = mi.Float(layer.astype("f").ravel())
+                                for seed in range(187, 203 if event else 189):
+                                    rows.append(
+                                        [
+                                            idx,
+                                            delta,
+                                            adjusted,
+                                            mask,
+                                            seed,
+                                            2 * np.mean(layer * mu),
+                                            *old.prev.meter(sc, 65536, seed)[:, 1],
+                                        ]
+                                    )
+                    continue
                 if angular:
                     color = getclosurevars(u).nonlocals["color"]
                     for mode in (
@@ -309,7 +374,14 @@ for key in (
                         ]
                     )
         np.savetxt(
-            out / (f"b{key}.csv" if meters else f"d{key}.csv"),
+            out
+            / (
+                "event.csv"
+                if event_only
+                else f"b{key}.csv"
+                if meters
+                else f"d{key}.csv"
+            ),
             rows,
             delimiter=",",
         )
