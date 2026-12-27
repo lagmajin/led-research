@@ -25,6 +25,7 @@ p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width heigh
 p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
 p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
 p.add_argument('--mix98',action='store_true')
+p.add_argument('--sodium108',choices=['sodium','white'])
 p.add_argument('--glass104',action='store_true')
 p.add_argument('--close104',action='store_true')
 p.add_argument('--wood104',action='store_true')
@@ -39,6 +40,7 @@ p.add_argument('--wide99',action='store_true')
 p.add_argument('--design98',action='store_true')
 a=p.parse_args()
 if (a.mix98 or a.design98) and not a.globe98:p.error('requires --globe98')
+if a.sodium108:a.no_neon=True
 if a.globe98:
  if a.globe97 or a.fixture96:p.error('98 uses the calibrated spectral preset')
  a.globe97=a.globe98
@@ -244,7 +246,12 @@ if a.study100:
  from reflect100 import run
  run(mi,scene,a,T)
  sys.exit(0)
+if a.sodium108:
+ import sodium108
+ sodium108.register(mi)
+ sodium108.apply(scene,mi,T,a.sodium108)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
+if a.sodium108:sodium108.prepare(s)
 if a.probe103:
  from facet103 import diagnostic
  diagnostic(s,a.output)
@@ -290,3 +297,12 @@ if 'thread95' in globals():
  stop95.set()
  thread95.join()
  (a.output/'memory95.json').write_text(json.dumps(dict(peak=max(samples95),count=len(samples95))))
+
+if a.sodium108:
+ (a.output/'profile.json').write_text(json.dumps({
+  'mode':a.sodium108,'spectrum':'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured',
+  'luminaire':'Chalmit GR 100, approximate geometry',
+  'photometry':'one approximate polar section, rotational symmetry assumed, normalized to 70 percent of assumed 12250 lm',
+  'source_data_and_luminaire_same_sample':False,'street_height_m':5.8,
+  'nightfill':'Poly Haven HDR scaled 0.000006; assumed',
+  'width':a.width,'height':a.height,'spp':a.spp,'passes':a.passes,'seed':a.seed,'setup_s':setup,'render_s':times},indent=2),encoding='utf8')
