@@ -242,6 +242,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 172 | [キセノンの遅延観測](experiments/discharge/172-xenon-lag/note.md) | 保持率を識別できるか | A+B+D | 合成定常条件で早期終了により期待閃光約29〜32%減 |
 | 173 | [入射方向と日射変動](experiments/radiometry/173-direction/note.md) | 角度だけで説明できるか | A+B+D+E | 近い32組中20組が共通応答の上限超過 |
 | 173 | [キセノンの初期分布](experiments/discharge/173-xenon-start/note.md) | 初期分布を消せるか | A+B+D | 遅延の無作為化で期待閃光16.67%減 |
+| 174 | [日射変動の光路別寄与](experiments/radiometry/174-paths/note.md) | 時間補正が効く光路は何か | A+B+D+E | 直射305、反射58、天空12 lx改善、遮蔽時は反射が悪化 |
+| 174 | [キセノンの遅延選択](experiments/discharge/174-xenon-selection/note.md) | 全体が公平なら十分か | A+B+D | 初期状態別49/51%で誤認証ほぼ100%、間引きで0.041% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
