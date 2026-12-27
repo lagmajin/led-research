@@ -180,6 +180,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 141 | [キセノンの同期誤差](experiments/discharge/141-xenon-sync/note.md) | 発光時刻ずれを許容できるか | A+B+C+D | 合成6ゲートで±31.25 µs内の偏りを解消 |
 | 142 | [屋外測光と天空HDR](experiments/radiometry/142-outdoor/note.md) | 室内校正なしで照度を再現できるか | A+B+D+E | 別日21点でMAE 562.19→319.46 lx、色度差は悪化 |
 | 142 | [キセノン同期ジッタ](experiments/discharge/142-xenon-jitter/note.md) | 同じ標準偏差でも窓幅は同じか | A+B+C+D+E | 最適半幅は分布により15.625と46.875 µs |
+| 143 | [天空の方向分光](experiments/radiometry/143-patches/note.md) | 午前の西窓の青みと照度を分離できるか | A+B+D+E | 高度別分光と経験補正で午前MAE 375.18→65.42 lx |
+| 143 | [キセノンのゲート分割](experiments/discharge/143-xenon-dual/note.md) | 飽和と読出し雑音を両立できるか | A+B+C+D | 合成条件で6→7読出し、最大偏り5.05→0% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

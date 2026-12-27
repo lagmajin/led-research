@@ -55,20 +55,21 @@ def register(mi, sky_factor=None, plugin='office_directional_window', asymmetric
         def __init__(self,props):
             mi.Emitter.__init__(self,props);self.nested=props['nested_emitter'];self.m_flags=self.nested.flags()
         def prepare_window(self,scene): self._scene=scene;self.nested.set_scene(scene)
-        def factor(self,w):
+        def factor(self,w,wl):
+            if hasattr(sky_factor,"spectral"):return sky_factor.spectral(w,wl)
             if sky_factor is not None: return sky_factor(w)
             # Glazing plane in CAD has outward normal (-1,+0.014,0).
             normal=mi.Vector3f(-1.,.01396,0.);mu=dr.abs(dr.dot(w,normal))/np.sqrt(1+.01396**2)
             angle=dr.acos(dr.clip(mu,0.,1.))*(180./np.pi);k=dr.zeros(mi.UInt32,dr.width(angle))
             for cutoff in cuts:k+=mi.UInt32(angle>=cutoff)
             return dr.select(mu>1e-6,dr.gather(mi.Float,vals,k)/base,0.)
-        def eval(self,si,active):return self.nested.eval(si,active)*self.factor(-si.wi if asymmetric else si.wi)
+        def eval(self,si,active):return self.nested.eval(si,active)*self.factor(-si.wi if asymmetric else si.wi,si.wavelengths)
         def sample_direction(self,it,sample,active):
-            ds,weight=self.nested.sample_direction(it,sample,active);return ds,weight*self.factor(ds.d)
-        def eval_direction(self,it,ds,active):return self.nested.eval_direction(it,ds,active)*self.factor(ds.d)
+            ds,weight=self.nested.sample_direction(it,sample,active);return ds,weight*self.factor(ds.d,it.wavelengths)
+        def eval_direction(self,it,ds,active):return self.nested.eval_direction(it,ds,active)*self.factor(ds.d,it.wavelengths)
         def pdf_direction(self,it,ds,active):return self.nested.pdf_direction(it,ds,active)
         def sample_ray(self,time,sample1,sample2,sample3,active):
-            ray,weight=self.nested.sample_ray(time,sample1,sample2,sample3,active);return ray,weight*self.factor(ray.d)
+            ray,weight=self.nested.sample_ray(time,sample1,sample2,sample3,active);return ray,weight*self.factor(ray.d,ray.wavelengths)
         def bbox(self):return self.nested.bbox()
         def to_string(self):return 'DirectionalWindowEnvironment[Task70 no blinds visible Klems]'
     mi.register_emitter(plugin,lambda props:DirectionalWindowEnvironment(props))
