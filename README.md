@@ -226,6 +226,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 164 | [キセノン混合間隔](experiments/discharge/164-xenon-spacing/note.md) | 群間隔を混ぜて節約できるか | A+B+D | 合成条件で閃光5540→5288回 |
 | 165 | [HDRと机の位置ずれ](experiments/radiometry/165-hdr/note.md) | 位置ずれで照度と明暗比が両立するか | A+B+D+E | 11日席1±20%で明暗比は最低13.73%不足 |
 | 165 | [キセノン保持率の上限](experiments/discharge/165-xenon-margin/note.md) | 保持率に幅があっても節約できるか | A+B+D | 合成0〜60%で総閃光7424→6944回 |
+| 166 | [天板の光沢と昼光](experiments/radiometry/166-gloss/note.md) | 光沢で机と照度を説明できるか | A+B+C+D+E | 帯の誤差0.704→0.272 EV、照度は悪化 |
+| 166 | [キセノンの保持率変動](experiments/discharge/166-xenon-drift/note.md) | 平均保持率で保証できるか | A+B+D | 平均60%でも誤合格6.16%の反例 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
