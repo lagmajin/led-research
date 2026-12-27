@@ -151,6 +151,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
+| 106 | [重なる遮蔽物と可視率](experiments/simulation/106-overlap-shadow/note.md) | 個別可視率の積で照度が求まるか | A + D + E | 半円の遮蔽2つで個別積0.25でも真値0〜0.5 |
+| 106 | [ネオン管の端部暗部](experiments/neon/106-independent-test/note.md) | 同じ光束の一様管は近接照度を保つか | A + E | 仮定した暗部で中央+24.6330%、管端付近−72.3638% |
 | 105 | [面の発光むら](experiments/emission/105-panel-profile/note.md) | 同一光束の近接照度 | A + E | 距離/半径1で中央寄り+22.741%、周辺寄り−22.741% |
 | 105 | [二灯の位相と露光](experiments/emission/105-light-test/note.md) | 有限露光で平均は一定か | A + D + E | 仮定した100 Hz二灯の1 ms露光は42.618937〜357.381063 lx |
 | 103 | [店舗の微細反射と撮影光学](experiments/simulation/103-facets/note.md) | 実測PSFの後に反射点は残るか | B + C + E | 天板の反射は残るが、棚の瓶はノイズ推定が大きい |
