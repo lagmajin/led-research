@@ -174,6 +174,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 138 | [キセノン不等幅ゲート](experiments/discharge/138-xenon-unequal-gates/note.md) | 読み出し4回の配分 | A+C+D | 合成条件で時定数ずれ検出率6.41→30.55% |
 | 139 | [ネオン管と窓の昼光](experiments/neon/139-tube-lab/note.md) | 相互遮蔽・反射、管端と窓透過 | A+B+D+E | 外部176.191 lm、実測配光は未確認。窓直射と天空を分離 |
 | 139 | [キセノン背景ドリフト](experiments/discharge/139-xenon-drift/note.md) | 一次背景補正が有利になる条件 | A+C+D | 4ゲートの線形背景変化12.89 lx超で有利 |
+| 140 | [西窓と分光昼光](experiments/radiometry/140-daylight/note.md) | 屋外測定から室内の日変化を予測できるか | A+B+D+E | 303点で照度MAE 127.042 lx、290点で平均Δu′v′0.006459 |
+| 140 | [キセノン発光前ゲート](experiments/discharge/140-xenon-background-gate/note.md) | 背景専用ゲートは有効か | A+C+D | 合成条件で理論標準偏差61.732%→0.241% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

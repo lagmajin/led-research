@@ -48,7 +48,7 @@ def spectrum(mi, scale):
     assert np.all(np.isfinite(result)) and np.all(result>=0)
     return {'type':'regular','wavelength_min':380.,'wavelength_max':730.,'values':', '.join(map(str,result))}
 
-def register(mi):
+def register(mi, sky_factor=None, plugin='office_directional_window'):
     import drjit as dr
     vals=mi.Float(np.loadtxt(CSV,delimiter=',',skiprows=1)[:,2]);base=float(np.loadtxt(CSV,delimiter=',',skiprows=1)[0,2]);cuts=EDGES[1:-1]
     class DirectionalWindowEnvironment(mi.Emitter):
@@ -56,6 +56,7 @@ def register(mi):
             mi.Emitter.__init__(self,props);self.nested=props['nested_emitter'];self.m_flags=self.nested.flags()
         def prepare_window(self,scene): self._scene=scene;self.nested.set_scene(scene)
         def factor(self,w):
+            if sky_factor is not None: return sky_factor(w)
             # Glazing plane in CAD has outward normal (-1,+0.014,0).
             normal=mi.Vector3f(-1.,.01396,0.);mu=dr.abs(dr.dot(w,normal))/np.sqrt(1+.01396**2)
             angle=dr.acos(dr.clip(mu,0.,1.))*(180./np.pi);k=dr.zeros(mi.UInt32,dr.width(angle))
@@ -70,7 +71,7 @@ def register(mi):
             ray,weight=self.nested.sample_ray(time,sample1,sample2,sample3,active);return ray,weight*self.factor(ray.d)
         def bbox(self):return self.nested.bbox()
         def to_string(self):return 'DirectionalWindowEnvironment[Task70 no blinds visible Klems]'
-    mi.register_emitter('office_directional_window',lambda props:DirectionalWindowEnvironment(props))
+    mi.register_emitter(plugin,lambda props:DirectionalWindowEnvironment(props))
 
 def prepare_scene(scene):
     for emitter in scene.emitters():

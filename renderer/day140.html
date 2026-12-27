@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>140 · 西窓の昼光</title>
+<style>/*STYLE*/
+img{width:100%;display:block}button{font:inherit;background:#233240;color:white;border:0;padding:7px 10px;margin:3px;cursor:pointer}button.active{background:#6cd8ca;color:#14252d}article{margin:12px 0}svg{max-height:230px}#time{font-size:22px}p{color:#b4c5d3}</style>
+<header><div><small>LIGHT LAB　 /　140　　EINDHOVEN　51.45° N</small><h1>西窓の昼光</h1></div><span>2020.03.05　CET<br>1920 × 1080　固定露出</span></header>
+<div id="views"></div><p id="note"></p><a id="link"><img id="photo" alt="アイントホーフェン試験室の分光レンダリング"></a>
+<article><div class="pair"><h2>鉛直照度　lx</h2><select id="seat" aria-label="測定席"><option>席1・窓側</option><option>席2・中央</option><option>席3・奥</option></select></div>
+<div class="pair"><b id="time"></b><b id="ref"></b><em id="pred"></em></div>
+<svg viewBox="0 0 940 208" id="chart"></svg><label>測定時刻　6分間隔<input id="index" type="range" min="0" max="100" value="40"></label>
+<p id="meter"></p><p>下の測定値と計算値は曇天の実測条件のみ。時刻スライダーはグラフの測点を選択します。上の画像はボタンで切り替えます。</p>
+</article><footer><a href="https://doi.org/10.5281/zenodo.5919054">Clotilde Pierson (2022) · CC BY 4.0</a>　 /　KNMI 370　 /　測定室のCADを変換。実写ではありません。</footer>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id)
+function update(){
+ const n=$('seat').selectedIndex,k=+$('index').value,r=data[k],m=1+4*n,p=13+3*n
+ const peak=Math.ceil(Math.max(...data.map(d=>Math.max(d[m],d[p+1])))/100)*100
+ const X=i=>58+i*8.5,Y=v=>175-160*v/peak
+ let s=''
+ for(let i=0;i<=4;i++){const v=i*peak/4;s+='<path stroke="#384954" d="M58 '+Y(v)+'H908"/><text x="50" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>'}
+ for(let i=0;i<=100;i+=10)s+='<text x="'+X(i)+'" y="199" text-anchor="middle">'+(8+i/10)+'時</text>'
+ for(const [j,c] of [[m,'#68daca'],[p+1,'#ffbf73']])s+='<polyline fill="none" stroke-width="2.5" stroke="'+c+'" points="'+data.map((d,i)=>X(i)+','+Y(d[j])).join(' ')+'"/>'
+ $('chart').innerHTML=s+'<path stroke="white" d="M'+X(k)+' 10V175"/>'
+ $('time').textContent=Math.floor(r[0])+':'+String(k%10*6).padStart(2,'0')
+ $('ref').textContent='実測　'+r[m].toFixed(1)+' lx'
+ $('pred').textContent='計算　'+r[p+1].toFixed(1)+' lx'
+ function uv(j){let [x,y,z]=r.slice(j,j+3),d=x+15*y+3*z;return d?[4*x/d,9*y/d].map(x=>x.toFixed(4)).join(', '):'—'}
+ $('meter').textContent='色度 u′v′　実測 '+uv(m+1)+'　計算 '+uv(p)+'　 /　散乱日射 '+r[22].toFixed(1)+' W/m²'
+}
+for(const v of ['sky8','sky10','sky12','sky15','sky16','sky17','mixed16','sun16']){
+ let b=document.createElement('button'),h=+v.match(/\d+/)[0],real=v.startsWith('sky')
+ b.textContent=real?h+':00':v==='sun16'?'16時・仮想晴天':'16時・仮想雲量50%'
+ b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')
+ $('photo').src=$('link').href=v+'.png';$('note').textContent=real?'屋外の実測分光・日射を入力した曇天の予測':'仮想条件の感度比較。実測検証の対象外。'
+ $('index').value=(h-8)*10;update()}
+ $('views').append(b);if(v==='sky12')b.click()
+}
+document.oninput=update
+</script></html>
