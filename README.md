@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 118 | [有界GPUループと確率打ち切り](experiments/incandescent/118-bounded-loop/note.md) | 固定展開をループに変えて経路を保てるか | A + B + C + E | 12条件のGPU追跡でビット一致、追跡部分の中央値0.053494→0.008093秒 |
+| 118 | [OLED面内の分光むら](experiments/oled/118-independent-test/note.md) | 全光束が同じなら近接分光も同じか | A + B + D + E | 仮想帯のh/R=1、x/R=±1で検出値差±24.445824720% |
 | 117 | [反射面の区画と方位平均](experiments/incandescent/117-facet-rotation/note.md) | 方位平均から傾く向きを特定できるか | A + B + E | 光軸回転では方位平均が変わらず向きを特定できない |
 | 117 | [OLED発光欠損の近接照度](experiments/oled/117-independent-test/note.md) | 同じ総光束なら近接照度は同じか | A + B + D + E | 仮想帯状面の中央欠損でh/R=1の照度は−7.033538869% |
 | 116 | [フィラメント交差の保守球](experiments/incandescent/116-filament-culling/note.md) | 詳細交差を省いて結果を保てるか | A + B + E | 5 seedで結果一致、CPU詳細判定を19999380→1441018件 |

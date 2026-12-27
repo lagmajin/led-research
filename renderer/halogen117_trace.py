@@ -62,13 +62,18 @@ def trace_chunk(scene,mirror,pos,direction):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--rays',type=int,default=100000);p.add_argument('--seed',type=int,default=11701)
     p.add_argument('--segments',type=int,default=24);p.add_argument('--tilt-deg',type=float,default=5.)
+    p.add_argument('--loop',choices=('symbolic','legacy'),default='symbolic')
     p.add_argument('--small-radius-mm',type=float,default=6.5);p.add_argument('--output',type=Path,default=ROOT/'output117-gpu')
     a=p.parse_args()
     if a.rays<1 or a.segments<3 or not 2.5<a.small_radius_mm<20:p.error('invalid geometry')
     a.output.mkdir(parents=True,exist_ok=True);mi.set_variant('cuda_ad_spectral')
     start=time.perf_counter();scene,mirror=build_scene(a.output/'mirror.ply',a.segments,a.tilt_deg,a.small_radius_mm/1000);setup=time.perf_counter()-start
     start=time.perf_counter();pos,direction=sample_rays(a.rays,a.seed,a.tilt_deg);sampling=time.perf_counter()-start
-    start=time.perf_counter();dirs,depth,remaining=trace_chunk(scene,mirror,pos,direction);elapsed=time.perf_counter()-start
+    if a.loop=='symbolic':
+        from halogen118_trace import trace_chunk as runner
+    else:
+        runner=trace_chunk
+    start=time.perf_counter();dirs,depth,remaining=runner(scene,mirror,pos,direction);elapsed=time.perf_counter()-start
     wave=np.arange(380.,731.);sp=h.gamma_chart_spectrum(wave)
     cmf=np.loadtxt(ROOT.parent/'experiments/simulation/57-cie-multibounce/CIE_xyz_1931_2deg.csv',delimiter=',')
     phot=sp*np.interp(wave,cmf[:,0],cmf[:,2]);rho=h.nist_al_reflectance(wave);den=np.trapezoid(phot,wave)
@@ -77,7 +82,7 @@ def main():
     hist=np.histogram(theta,bins=fit.ANGLES,weights=weight)[0];escaped=weight.sum()/a.rays
     model=hist/fit.OMEGA/a.rays*(flux/escaped);rmse=fit.score(model,ref,np.arange(36));odd=fit.score(model,ref,np.arange(1,36,2))
     np.savetxt(a.output/'angular.csv',np.column_stack(((fit.ANGLES[:-1]+fit.ANGLES[1:])/2,model,ref)),delimiter=',',header='theta_deg,model_cd,measured_cd',comments='')
-    result={'rays':a.rays,'seed':a.seed,'segments':a.segments,'tilt_deg':a.tilt_deg,'small_radius_mm':a.small_radius_mm,'setup_s':setup,'sample_cpu_s':sampling,'trace_wall_s_including_jit':elapsed,'escaped_count':len(dirs),'remaining_count':remaining,'weighted_escape':float(escaped),'source_lm':float(flux/escaped),'full_rmse':rmse,'odd_rmse':odd}
+    result={'rays':a.rays,'seed':a.seed,'segments':a.segments,'tilt_deg':a.tilt_deg,'small_radius_mm':a.small_radius_mm,'loop':a.loop,'setup_s':setup,'sample_cpu_s':sampling,'trace_wall_s_including_jit':elapsed,'escaped_count':len(dirs),'remaining_count':remaining,'weighted_escape':float(escaped),'source_lm':float(flux/escaped),'full_rmse':rmse,'odd_rmse':odd}
     print(json.dumps(result,indent=2),flush=True);(a.output/'result.json').write_text(json.dumps(result,indent=2),encoding='utf8')
 
 if __name__=='__main__':main()

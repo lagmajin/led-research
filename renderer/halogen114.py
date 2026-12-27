@@ -99,9 +99,11 @@ def main():
     p.add_argument('--mirror',choices=('gray','nist-al'),default='gray')
     p.add_argument('--mirror-facets',type=int,default=512,help='assumed number of azimuth mirror facets')
     p.add_argument('--tilt-deg',type=float,default=0.,help='assumed filament rotation about x, degrees')
+    p.add_argument('--sampler',choices=('independent','ldsampler','multijitter'),default='independent')
+    p.add_argument('--rr-depth',type=int,default=5,help='Russian roulette starts at this path depth')
     a = p.parse_args()
     if not 2.5<a.inner_top_mm<20 or not 0<a.reflectance<=1 or a.source_lm<=0:p.error('invalid assumed geometry or reflectance')
-    if a.mirror_facets<8 or a.mirror_facets>1024 or abs(a.tilt_deg)>15:p.error('invalid facet count or filament tilt')
+    if a.mirror_facets<8 or a.mirror_facets>1024 or abs(a.tilt_deg)>15 or a.rr_depth<1:p.error('invalid facet count, filament tilt, or roulette depth')
     theta, intensity, wave, spd = measured_inputs()
     mi.set_variant('cuda_ad_spectral')
     a.output.mkdir(parents=True, exist_ok=True)
@@ -134,6 +136,7 @@ def main():
     def load(obj,*args,**kwargs):
         if isinstance(obj,dict) and obj.get('type')=='scene':
             obj['integrator']['type']=a.integrator
+            obj['integrator']['rr_depth']=a.rr_depth
             if a.camera=='office':
                 obj['sensor']['to_world']=mi.ScalarTransform4f.look_at(origin=[5.5,19.4,19.65],target=[2.7,21.4,20.1],up=[0,0,1])
             else:
@@ -168,10 +171,10 @@ def main():
             print('halogen source model',a.model,'spectrum',a.spectrum,'integrator',a.integrator,flush=True)
         return original(obj,*args,**kwargs)
     mi.load_dict=load
-    sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--seed',str(a.seed),'--output',str(a.output)]
+    sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--sampler',a.sampler,'--seed',str(a.seed),'--output',str(a.output)]
     runpy.run_path(str(ROOT/'office_mixed_lighting.py'),run_name='__main__')
     source={'gamma-chart':'Gamma GU10 spectrum chart digitized at 10 nm; relative only, absolute scale not validated','measured':'Dedolight Aspheric2 TU L1 3400K Flood; separate product','blackbody':'ideal blackbody 2620K; surrogate'}[a.spectrum]
-    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror_facets':a.mirror_facets,'tilt_deg':a.tilt_deg,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
+    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'sampler':a.sampler,'rr_depth':a.rr_depth,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror_facets':a.mirror_facets,'tilt_deg':a.tilt_deg,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
 
 
 if __name__=='__main__': main()
