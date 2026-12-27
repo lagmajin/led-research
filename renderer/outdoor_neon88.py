@@ -26,6 +26,8 @@ p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
 p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
 p.add_argument('--mix98',action='store_true')
 p.add_argument('--sodium108',choices=['sodium','white'])
+p.add_argument('--sodium109',action='store_true')
+p.add_argument('--puddle109',action='store_true')
 p.add_argument('--glass104',action='store_true')
 p.add_argument('--close104',action='store_true')
 p.add_argument('--wood104',action='store_true')
@@ -40,6 +42,7 @@ p.add_argument('--wide99',action='store_true')
 p.add_argument('--design98',action='store_true')
 a=p.parse_args()
 if (a.mix98 or a.design98) and not a.globe98:p.error('requires --globe98')
+if (a.sodium109 or a.puddle109) and a.sodium108!='sodium':p.error('109 requires --sodium108 sodium')
 if a.sodium108:a.no_neon=True
 if a.globe98:
  if a.globe97 or a.fixture96:p.error('98 uses the calibrated spectral preset')
@@ -250,8 +253,16 @@ if a.sodium108:
  import sodium108
  sodium108.register(mi)
  sodium108.apply(scene,mi,T,a.sodium108)
+ if a.sodium109:
+  import sodium109_sensor
+  sodium109_sensor.register(mi)
+  sodium109_sensor.wrap_sensor(scene)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
 if a.sodium108:sodium108.prepare(s)
+if a.puddle109:
+ import sodium109_sensor
+ sodium109_sensor.puddle_mask(s,a.output,a.width,a.height)
+ sys.exit(0)
 if a.probe103:
  from facet103 import diagnostic
  diagnostic(s,a.output)
@@ -300,7 +311,7 @@ if 'thread95' in globals():
 
 if a.sodium108:
  (a.output/'profile.json').write_text(json.dumps({
-  'mode':a.sodium108,'spectrum':'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured',
+  'mode':a.sodium108,'spectral_importance':a.sodium109,'spectrum':'LICA LPS measured' if a.sodium108=='sodium' else 'AcuVivid measured',
   'luminaire':'Chalmit GR 100, approximate geometry',
   'photometry':'one approximate polar section, rotational symmetry assumed, normalized to 70 percent of assumed 12250 lm',
   'source_data_and_luminaire_same_sample':False,'street_height_m':5.8,
