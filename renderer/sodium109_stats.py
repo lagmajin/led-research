@@ -42,5 +42,5 @@ if DEST.exists():
     previous = json.loads(DEST.read_text(encoding="utf8"))
     if "srf_trial" in previous:
         result["srf_trial"] = previous["srf_trial"]
-DEST.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
+DEST.write_bytes((json.dumps(result, indent=2) + "\n").encode("utf8"))
 print("wrote", DEST)
