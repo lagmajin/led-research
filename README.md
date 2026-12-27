@@ -266,6 +266,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 184 | [単一装置の校正休止](experiments/discharge/184-xenon-span/note.md) | 休止をどこに置くか | A+B+D+E | 幅0.25で中央校正の条件付き検出力81.26% |
 | 185 | [副像候補と照度](experiments/radiometry/185-ghost/note.md) | 放射方向に動くか | A+B+D+E | 直交差中央値1.58 px、置換で3席MAE悪化 |
 | 185 | [キセノン校正後の待機](experiments/discharge/185-xenon-gap/note.md) | 待機で最適位置が変わるか | A+B+D+E | 待機0.5で12区間後の検出力70.90% |
+| 186 | [固定境界と副像](experiments/radiometry/186-rim/note.md) | 暗部境界に沿うか | A+B+D+E | 27件とも内側、距離中央値9.15 px。空マスク再利用で25%減 |
+| 186 | [キセノン校正後の過渡応答](experiments/discharge/186-xenon-delay/note.md) | 直後の変動を扱えるか | A+B+D+E | 待機0.25、時定数0.125で検出力64.42→68.37% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
