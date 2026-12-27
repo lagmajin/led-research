@@ -149,6 +149,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 75 | [蛍光灯とネオンの円筒管](experiments/simulation/75-tube-render/note.md) | 有限管形状と同一試料の配光・分光を扱えるか | A + C + E | 仮定の円筒を各16384 sppで描画、同一個体の実測配光は未確認 |
 | 76 | [管端・発光むらとHDR](experiments/simulation/76-tube-hdr/note.md) | 有限管のむらを保ち明部を表示できるか | A + C + E | 区間規格化で光束を揃え、線形EXRとSDR圧縮を生成 |
 | 77 | [管の画素フィルターとCC0家具](experiments/simulation/77-antialias-assets/note.md) | 管のジャギー・素材の向きとUVを検証できるか | A + C + E | Gaussianの0.5 cycles/px利得0.169286864、UV反転後に元GLBと一致 |
+| 103 | [店舗の微細反射と撮影光学](experiments/simulation/103-facets/note.md) | 実測PSFの後に反射点は残るか | B + C + E | 天板の反射は残るが、棚の瓶はノイズ推定が大きい |
+| 103 | [反射と周辺光源](experiments/vision/103-glare/note.md) | 光子を合算すると何を失うか | A + B + D + E | 仮想光源と反射点の距離の違いが消える |
 | 102 | [Warm Barの材質と光学](experiments/simulation/102-warm-bar/note.md) | 実写環境で深度と材質の影響を分けられるか | B + C + E | 深度16→48で平均Y差0.05%未満、液体吸収除去は瓶で+3.45%。回折と散乱を分離 |
 | 102 | [木目と細い反射](experiments/vision/102-reflection/note.md) | 仮想観察者の検出は木目方向で変わるか | A + B + D + E | 木目と反射の方向が一致すると検出指標が下がる例 |
 | 101 | [実写HDRと表示変換](experiments/simulation/101-interior/note.md) | 室内の明暗差はどこで縮むか | B + E | Warm Barで6.15段から現行3.60段、比較案4.52段 |

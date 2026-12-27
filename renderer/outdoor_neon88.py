@@ -25,6 +25,8 @@ p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width heigh
 p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
 p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
 p.add_argument('--mix98',action='store_true')
+p.add_argument('--probe103',action='store_true')
+p.add_argument('--glint103',action='store_true')
 p.add_argument('--shelf100',choices=['fold','focus','independent'],help='Angled shelf diffusers, optionally add 4 stratified (focus) or independent spp per 4 base spp on the shelf')
 p.add_argument('--control100', action='store_true')
 p.add_argument('--study100',action='store_true')
@@ -219,12 +221,20 @@ if a.shelf100:
   if a.batch not in (0,4) or a.spp<=0 or a.spp%4 or a.spp*a.passes>=4000000:p.error('focus uses 4 spp batches, fewer than 4M base samples')
   a.batch=4
   shelf_crop=crop_sensor(mi,scene,"independent" if a.shelf100=="independent" else "stratified")
+if a.glint103:
+ if not a.shelf100:p.error('glint103 requires --shelf100')
+ from facet103 import apply as facets103
+ facets103(scene)
 if a.study100:
  if a.wide99 or a.lens or a.probe99 or a.bottles or (a.width,a.height)!=(1920,1080):p.error('100 requires standard FHD counter')
  from reflect100 import run
  run(mi,scene,a,T)
  sys.exit(0)
 t0=time.perf_counter();s=mi.load_dict(scene);setup=time.perf_counter()-t0;times=[]
+if a.probe103:
+ from facet103 import diagnostic
+ diagnostic(s,a.output)
+ sys.exit(0)
 if a.cached93:
  from guide93 import cached
  cached(mi,s,a.output)
