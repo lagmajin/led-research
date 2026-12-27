@@ -95,7 +95,7 @@ N = 128
 M = 360
 
 
-def sky(day, h, rotation=-69, mask=8):
+def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360):
     def time_delta(f):
         a, b, c = map(int, f.name.split("_")[4].split(".")[0].split("-"))
         return abs(a * 3600 + b * 60 + c - h * 3600)
@@ -106,16 +106,18 @@ def sky(day, h, rotation=-69, mask=8):
     assert raw.shape == (676, 901)
     mu = (np.arange(N)[:, None] + 0.5) / N
     phi = (np.arange(M)[None, :] + 0.5) * 2 * np.pi / M
-    radius = 360 * np.sqrt(1 - mu)
+    radius = radius_px * np.sqrt(1 - mu)
     angle = phi + np.radians(rotation)
-    x = 468 + radius * np.cos(angle)
-    y = 350 + radius * np.sin(angle)
+    x = center[0] + radius * np.cos(angle)
+    y = center[1] + radius * np.sin(angle)
     grid = cv2.remap(raw, x.astype("f"), y.astype("f"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     s = data(day, h)[2]
     t = np.sqrt(1 - mu**2)
     cosine = t * (np.cos(phi) * s[0] + np.sin(phi) * s[1]) + mu * s[2]
     valid = grid > 0
-    if day == 12 and h in (9, 12, 14):
+    if exclude is None:
+        exclude = day == 12 and h in (9,12,14)
+    if exclude:
         valid &= cosine < np.cos(np.radians(mask))
     # Replace missing horizon and solar cap by the median at that elevation.
     bins = np.nanmedian(np.where(valid, grid, np.nan), axis=1)
@@ -137,7 +139,7 @@ class Sky:
         return dr.select(w.z > 0, dr.gather(mi.Float, self.values, i * M + j), 0.0)
 
 
-def prepare(tag, meters=True):
+def prepare(tag, meters=True, *, inputs=data, sky_map=None, customize=None):
     dist = Sky()
     plugin = "sky141_" + tag + str(int(meters))
     register(mi, dist, plugin, asymmetric=True)
@@ -150,6 +152,8 @@ def prepare(tag, meters=True):
             buildings=tag != "noBuildings",
         )
 
+        if customize is not None:
+            customize(obj)
         if tag != "base":
             obj["sky"]["type"] = plugin
 
@@ -158,11 +162,11 @@ def prepare(tag, meters=True):
     sun = mi.traverse(next(e for e in sc.emitters() if e.id() == "sun"))
 
     def update(day, h, gain=1.0):
-        diffuse, beam, w = data(day, h)
+        diffuse, beam, w = inputs(day, h)
         if tag in ("split", "splitGain"):
             diffuse, beam = split(diffuse, beam, w)
         if tag != "base":
-            dist.values = mi.Float(sky(day, h).astype("f").ravel())
+            dist.values = mi.Float((sky if sky_map is None else sky_map)(day, h).astype("f").ravel())
         sk["radiance.values"] = mi.Float(diffuse * gain / np.pi)
         sk.update()
         sun["irradiance.values"] = mi.Float(np.maximum(1e-16, beam))
