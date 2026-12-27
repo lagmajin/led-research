@@ -28,10 +28,10 @@ def intensity_np(v, theta_deg, phi_deg):
     p=np.abs((phi+180)%360-180); p=np.minimum(p,180-p)/90
     return ((1-p)*a+p*b)/v[0,0]
 
-def register():
+def register(profile=None, name='office_measured_area', upward=False, cutoff=90.):
     import mitsuba as mi
     import drjit as dr
-    vals=read_profile(); v0=mi.Float(vals[0]/vals[0,0]); v1=mi.Float(vals[1]/vals[0,0])
+    vals=read_profile() if profile is None else profile; v0=mi.Float(vals[0]/vals[0,0]); v1=mi.Float(vals[1]/vals[0,0])
     class MeasuredArea(mi.Emitter):
         def __init__(self, props):
             mi.Emitter.__init__(self,props)
@@ -42,7 +42,7 @@ def register():
             self._shape=self.get_shape()
             self.nested_emitter.set_shape(self._shape)
         def angular_factor(self, w):
-            mu=dr.maximum(-w.z,0.)
+            mu=dr.maximum(w.z if upward else -w.z,0.)
             # The source table is zero above 75 degrees, so no grazing singularity.
             gamma=dr.acos(dr.clip(mu,0.,1.))*(180./np.pi)
             g=dr.clip(gamma*2.,0.,180.)
@@ -51,7 +51,7 @@ def register():
             b=dr.gather(mi.Float,v1,j)*(1-f)+dr.gather(mi.Float,v1,j+1)*f
             frac=dr.atan2(dr.abs(w.y),dr.abs(w.x))*(2./np.pi)
             # mu<epsilon evaluates to zero; no unintended backside emission.
-            return dr.select(mu>1e-6,((1-frac)*a+frac*b)/dr.maximum(mu,1e-6),0.)
+            return dr.select(mu>max(1e-6,float(np.cos(np.deg2rad(cutoff)))),((1-frac)*a+frac*b)/dr.maximum(mu,1e-6),0.)
         def eval(self, si, active):
             return self.nested_emitter.eval(si,active)*self.angular_factor(si.to_world(si.wi))
         def sample_direction(self, it, sample, active):
@@ -67,8 +67,8 @@ def register():
         def bbox(self):
             return self.nested_emitter.bbox()
         def to_string(self):
-            return 'MeasuredArea[Task70 LDT; C0 world X]'
-    mi.register_emitter('office_measured_area',lambda props:MeasuredArea(props))
+            return f'MeasuredArea[{name}]'
+    mi.register_emitter(name,lambda props:MeasuredArea(props))
 
 def prepare_scene(scene):
     for emitter in scene.emitters():

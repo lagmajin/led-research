@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>125 水銀灯</title>
+<style>body{background:#191919;color:white;text-align:center}img{width:min(1920px,100%)}button{padding:10px;margin:8px}button[aria-pressed=true]{background:orange}</style>
+<button>1 透明形</button><button>2 蛍光形</button> 22,000 lm × 4 ／ 2048 spp ／ 同一露出
+<br><img alt="高天井倉庫">
+<script>
+function show(i){
+document.querySelector('img').src='output125/'+['clear','deluxe'][i]+'.png';
+document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+document.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(j));
+onkeydown=e=>{if(e.key==='1'||e.key==='2')show(+e.key-1)};
+show(0);
+</script>
