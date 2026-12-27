@@ -300,6 +300,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 201 | [キセノンの連続保持率](experiments/discharge/201-xenon-risk/note.md) | 最悪RMSE | A+B+D | 1024群で17.3455 |
 | 202 | [共通透過の円盤境界](experiments/radiometry/202-cone/note.md) | 方向別透過の限界 | A+B+D+E | 背景±25%でも21件全て範囲外 |
 | 202 | [キセノンの独立列](experiments/discharge/202-xenon-range/note.md) | 倍率の転換 | A+B+D | 1024群で130列から転換 |
+| 203 | [窓面の通過位置](experiments/radiometry/203-footprint/note.md) | 両席の領域は重なるか | A+B+D+E | 外面の境界箱は最小0.281 m離れる |
+| 203 | [キセノンの連続列](experiments/discharge/203-xenon-model/note.md) | 列間相関 | A+B+D | 2048群の転換1351→1773列 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
