@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>ハロゲン画像サンプル数比較</title>
+<style>body{background:#161616;color:#ddd;font:16px sans-serif;max-width:1200px;margin:auto}img{width:100%}button{padding:.5em;margin:.3em}.warn{color:#ffcf85}</style>
+<h1>ハロゲン画像：サンプル数の比較</h1>
+<p>同じ器具、露出、1920×1080。前半16,384 sppと、独立した16,384 sppを追加した32,768 sppを比較。デノイズは表示用。</p>
+<button onclick="im.src='output120-final/16384-denoised.png'">16,384 spp デノイズ</button><button onclick="im.src='output120-final/32768-denoised.png'">32,768 spp デノイズ</button><button onclick="im.src='output120-final/16384-raw.png'">16,384 spp 未処理</button><button onclick="im.src='output120-final/32768-raw.png'">32,768 spp 未処理</button>
+<button onclick="im.src='output120-path/preview.png'">camera path 256 spp</button><button onclick="im.src='output120-ptracer256/preview.png'">ptracer 256 spp</button>
+<img id="im" src="output120-final/32768-denoised.png" alt="ハロゲン照明のフルHD画像">
+<p class="warn">粒子追跡はカメラ側のガラス越しの経路が欠落し得ます。ノイズを減らしてもその欠落は修復されません。camera path 256 spp はサンプル不足で高輝度の点が多く、真値の画像ではありません。内部形状とカプセルは仮定です。</p></html>

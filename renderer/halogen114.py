@@ -114,11 +114,12 @@ def main():
     # Odd resolution gives an exact texel at the optical axis; a 1024² map
     # smears the steep first interval and underestimates the peak.
     size=2049; cutoff=76.; beam=75.
-    q=(np.arange(size)+.5)/size*2-1
-    xx,yy=np.meshgrid(q,q)
-    angle=np.rad2deg(np.arctan(np.sqrt(xx*xx+yy*yy)*np.tan(np.deg2rad(cutoff))))
-    profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
-    mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
+    if a.model=='measured-profile':
+        q=(np.arange(size)+.5)/size*2-1
+        xx,yy=np.meshgrid(q,q)
+        angle=np.rad2deg(np.arctan(np.sqrt(xx*xx+yy*yy)*np.tan(np.deg2rad(cutoff))))
+        profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
+        mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
     mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=a.mirror_facets if a.model=='physical' else 64,inner_top=a.inner_top_mm/1000)
     if a.capsule or a.leads:
         import halogen119_geometry

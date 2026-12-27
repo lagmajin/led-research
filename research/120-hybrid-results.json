@@ -1,0 +1,188 @@
+{
+  "rays": 100000,
+  "events": 128,
+  "runs": [
+    {
+      "seed": 12051,
+      "table": {
+        "wall_s": 0.09640989999752492,
+        "escape": 0.5479501298298428,
+        "rms": 0.2531941968214501,
+        "remaining": 66,
+        "fallback": null
+      },
+      "hybrid": {
+        "wall_s": 0.05813349992968142,
+        "escape": 0.5473736735990179,
+        "rms": 0.25427244101512336,
+        "remaining": 62,
+        "fallback": {
+          "fallback_rays": 438,
+          "fallback_events": 18104,
+          "table_rows": 16
+        }
+      }
+    },
+    {
+      "seed": 12052,
+      "hybrid": {
+        "wall_s": 0.05451449996326119,
+        "escape": 0.548873320944668,
+        "rms": 0.25301708886107427,
+        "remaining": 65,
+        "fallback": {
+          "fallback_rays": 418,
+          "fallback_events": 18279,
+          "table_rows": 16
+        }
+      },
+      "table": {
+        "wall_s": 0.039358000038191676,
+        "escape": 0.5488777059016479,
+        "rms": 0.2531993484844517,
+        "remaining": 65,
+        "fallback": null
+      }
+    },
+    {
+      "seed": 12053,
+      "table": {
+        "wall_s": 0.03955860005225986,
+        "escape": 0.5470092641574684,
+        "rms": 0.26492142122445334,
+        "remaining": 60,
+        "fallback": null
+      },
+      "hybrid": {
+        "wall_s": 0.0558829999063164,
+        "escape": 0.5470615331517968,
+        "rms": 0.26357528794672547,
+        "remaining": 52,
+        "fallback": {
+          "fallback_rays": 433,
+          "fallback_events": 17765,
+          "table_rows": 16
+        }
+      }
+    },
+    {
+      "seed": 12054,
+      "hybrid": {
+        "wall_s": 0.05275589996017516,
+        "escape": 0.5496844884398188,
+        "rms": 0.2586295703629258,
+        "remaining": 52,
+        "fallback": {
+          "fallback_rays": 459,
+          "fallback_events": 18721,
+          "table_rows": 16
+        }
+      },
+      "table": {
+        "wall_s": 0.04192970006261021,
+        "escape": 0.5489869344157702,
+        "rms": 0.2592184887332484,
+        "remaining": 61,
+        "fallback": null
+      }
+    },
+    {
+      "seed": 12055,
+      "table": {
+        "wall_s": 0.035107600037008524,
+        "escape": 0.5486267412076081,
+        "rms": 0.25366454166279884,
+        "remaining": 68,
+        "fallback": null
+      },
+      "hybrid": {
+        "wall_s": 0.059919900028035045,
+        "escape": 0.5488110400768766,
+        "rms": 0.25462806758309847,
+        "remaining": 63,
+        "fallback": {
+          "fallback_rays": 452,
+          "fallback_events": 18915,
+          "table_rows": 16
+        }
+      }
+    },
+    {
+      "seed": 12056,
+      "hybrid": {
+        "wall_s": 0.05331880005542189,
+        "escape": 0.5526113262171808,
+        "rms": 0.2511234637231186,
+        "remaining": 52,
+        "fallback": {
+          "fallback_rays": 471,
+          "fallback_events": 18151,
+          "table_rows": 16
+        }
+      },
+      "table": {
+        "wall_s": 0.04630779998842627,
+        "escape": 0.5528120121839066,
+        "rms": 0.25244627175729495,
+        "remaining": 69,
+        "fallback": null
+      }
+    },
+    {
+      "seed": 12057,
+      "table": {
+        "wall_s": 0.041258999961428344,
+        "escape": 0.5506168617451354,
+        "rms": 0.2536832655754744,
+        "remaining": 56,
+        "fallback": null
+      },
+      "hybrid": {
+        "wall_s": 0.04847619996871799,
+        "escape": 0.5508112436545248,
+        "rms": 0.2543088222942661,
+        "remaining": 61,
+        "fallback": {
+          "fallback_rays": 467,
+          "fallback_events": 18622,
+          "table_rows": 16
+        }
+      }
+    },
+    {
+      "seed": 12058,
+      "hybrid": {
+        "wall_s": 0.05467300000600517,
+        "escape": 0.5485878228771065,
+        "rms": 0.25293903608278073,
+        "remaining": 58,
+        "fallback": {
+          "fallback_rays": 435,
+          "fallback_events": 18163,
+          "table_rows": 16
+        }
+      },
+      "table": {
+        "wall_s": 0.04539620003197342,
+        "escape": 0.5485323839893448,
+        "rms": 0.25298728285877914,
+        "remaining": 55,
+        "fallback": null
+      }
+    }
+  ],
+  "median_time_ratio": 1.2312753724550864,
+  "time_ratios": [
+    0.6029826805252765,
+    1.3850932443305592,
+    1.4126637401852136,
+    1.2581988395194592,
+    1.706750104389669,
+    1.151399981617522,
+    1.1749242592897735,
+    1.2043519053907137
+  ],
+  "mean_paired_escape_difference": 5.0301941283262264e-05,
+  "paired_escape_difference_se": 0.00012792932781092187,
+  "limitations": "Distinct PRNG streams; timings include RNG generation, GPU tracing, readback; exclude scene and initial ray creation."
+}

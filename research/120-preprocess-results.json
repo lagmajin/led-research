@@ -1,0 +1,14 @@
+{
+  "old_profile_build_seconds": [
+    0.18406439991667867,
+    0.1852982999989763,
+    0.20473800005856901,
+    0.19364129996392876,
+    0.2125677999574691
+  ],
+  "old_profile_median_s": 0.19364129996392876,
+  "old_exr_bytes": 11195136,
+  "new_physical_profile_builds": 0,
+  "new_physical_profile_file_bytes": 0,
+  "scope": "CPU texture construction and EXR write only; not a GPU render speedup."
+}

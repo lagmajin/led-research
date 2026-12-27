@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 120 | [カメラ側のガラスと光路分割](experiments/simulation/120-glass-path-classes/note.md) | 可視光源だけ補えば欠落は解消するか | A + B + C + D | カメラと拡散面の間のガラス経路は別に残る |
+| 120 | [OLEDの走査位相とローリングシャッター](experiments/oled/120-independent-test/note.md) | 時間平均で各行の露光を置換できるか | A + B + D + E | 同期した仮想例では縞がなくても平均1.206748336 |
 | 119 | [石英ガラス板の界面反射](experiments/incandescent/119-silica-fresnel/note.md) | 透明な板として両面を省けるか | A + B + C + E | 理想垂直入射の550 nm透過率0.932451271、光子抽選でも検証 |
 | 119 | [傾いたOLED円板と遠方近似](experiments/oled/119-independent-test/note.md) | 傾斜による近接照度の誤差は | A + B + D + E | h/R=2、30°で遠方近似は14.564370291%過大 |
 | 118 | [有界GPUループと確率打ち切り](experiments/incandescent/118-bounded-loop/note.md) | 固定展開をループに変えて経路を保てるか | A + B + C + E | 12条件のGPU追跡でビット一致、追跡部分の中央値0.053494→0.008093秒 |
