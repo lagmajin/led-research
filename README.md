@@ -246,6 +246,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 174 | [キセノンの遅延選択](experiments/discharge/174-xenon-selection/note.md) | 全体が公平なら十分か | A+B+D | 初期状態別49/51%で誤認証ほぼ100%、間引きで0.041% |
 | 175 | [太陽像と日射急変](experiments/radiometry/175-core/note.md) | 翌分混合を止められるか | A+B+D+E | 13日除外で弱時のみ8°判定は1027→1021 lx |
 | 175 | [キセノンの選択確率誤差](experiments/discharge/175-xenon-margin/note.md) | 閾値で補えるか | A+B+D | ±0.001で最小検出力84.3% |
+| 176 | [複数席の共通変動](experiments/radiometry/176-seats/note.md) | 隣席で直射を推定できるか | A+B+D+E | 校正後の両席非負で2307→1153 lx、部分・不可視で悪化 |
+| 176 | [キセノンの誤差配分](experiments/discharge/176-xenon-budget/note.md) | 校正と認証の配分 | A+B+D | 400万回、校正枠10%で検出力下限85.23% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
