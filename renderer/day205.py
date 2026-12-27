@@ -12,9 +12,18 @@ from day141 import solar
 archive = np.loadtxt(out / "archive.csv", delimiter=",")
 split = __name__ == "__main__" and "--split-regions" in sys.argv
 half = __name__ == "__main__" and "--half-depth" in sys.argv
-if half and split:
+forward = __name__ == "__main__" and "--forward" in sys.argv
+if sum((half, split, forward)) > 1:
     raise ValueError("choose one experiment")
-out = out.parent / ("207-half" if half else "206-split" if split else "205-depth")
+out = out.parent / (
+    "208-days"
+    if forward
+    else "207-half"
+    if half
+    else "206-split"
+    if split
+    else "205-depth"
+)
 keys = []
 for day, t, dni, *_ in archive:
     if 810 <= t <= 1014 and dni > 300:
@@ -92,10 +101,16 @@ def fit(target):
 
 
 for key in (
-    ["mid", "sky0", "sky50", "sky100"] if half else [1, 2, 0] if split else [0, -50, 50]
+    [0, 50, 100]
+    if forward
+    else ["mid", "sky0", "sky50", "sky100"]
+    if half
+    else [1, 2, 0]
+    if split
+    else [0, -50, 50]
 ):
     sky_only = half and key != "mid"
-    margin = 50 if split or half else key
+    margin = 50 if split or half or forward else key
     for meters in [True] if sky_only else [False, True]:
         sc, u = setup(0.08, meters)
         with TemporaryDirectory() as temp:
@@ -110,15 +125,18 @@ for key in (
         for row in keys:
             idx, day, h = int(row[0]), int(row[1]), row[2]
             w = np.array(row[3:6])
-            target = np.median(tau[date != day], axis=0)
+            training = date <= 12 if forward else date != day
+            target = np.median(tau[training], axis=0)
 
-            lo = hits[date != day, :, :, 5:7].min((0, 2))
-            hi = hits[date != day, :, :, 7:9].max((0, 2))
+            lo = hits[training, :, :, 5:7].min((0, 2))
+            hi = hits[training, :, :, 7:9].max((0, 2))
             lo -= margin / 1000
             hi += margin / 1000
             scales = fit(target)
             if split:
                 scales[(np.array([1, 2]) & key) == 0] = 1
+            if forward:
+                scales[1] = 1 + key / 100 * (scales[1] - 1)
             if half:
                 fraction = int(key[3:]) / 100 if sky_only else 0.5
                 scales[1] = 1 + fraction * (scales[1] - 1)
