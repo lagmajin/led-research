@@ -45,11 +45,11 @@ def aperture(n):
     return np.c_[r * np.cos(a), r * np.sin(a)][rng.permutation(n)]
 
 
-def run(n=8192):
+def run(n=8192, *, cases=None, target=out):
 
     L = limb(n)
     uv = aperture(n)
-    for kind, width, frame in [
+    for kind, width, frame in cases or [
         ("nom", 0, False),
         ("thin", -5, False),
         ("wide", 5, False),
@@ -59,6 +59,8 @@ def run(n=8192):
         if n != 8192 and kind != "nom":
             continue
         sc, u = prepare(width, frame=frame)
+        if cases is not None:
+            u(16,9)
         rows = []
         for row in data[::3]:
             day, h = int(row[0]), row[1]
@@ -106,7 +108,7 @@ def run(n=8192):
                     )
                 else:
                     rows.append([one(8)])
-        np.savetxt(out / ((kind if n == 8192 else "fine") + ".csv"), rows, delimiter=",", fmt="%.11g")
+        np.savetxt(target / ((kind if n == 8192 else "fine") + ".csv"), rows, delimiter=",", fmt="%.11g")
         print(kind, flush=True)
         del sc, u
 
