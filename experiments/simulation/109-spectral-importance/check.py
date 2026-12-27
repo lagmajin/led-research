@@ -111,3 +111,7 @@ print(
 assert abs(d.mean()) < 5 * d.std(ddof=1) / 2
 assert se_rms(g["water"]) < se_rms(b["water"])
 assert se_rms(m["cases"]["guided_time"]["water"]) < se_rms(b["water"])
+
+print("abandoned_srf_trial_spp256_640x360_rgb_mean")
+for name in ("srf_source_only", "baseline_with_sky"):
+    print(name, *(f"{x:.9g}" for x in m["srf_trial"][name]))
