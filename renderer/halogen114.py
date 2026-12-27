@@ -1,0 +1,148 @@
+"""Indoor GU10 study: measured angular data + independently measured tungsten SPD.
+
+Run from repo root. The existing office entry point is left unchanged: its scene
+dictionary is augmented at load time. The point spot is an intentional far-field
+approximation; the drawn filament and reflector do not produce its measured beam.
+"""
+from pathlib import Path
+import argparse
+import csv
+import hashlib
+import io
+import json
+import runpy
+import sys
+import urllib.request
+import zipfile
+
+import numpy as np
+import office_realistic  # makes the local Mitsuba installation available
+import mitsuba as mi
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / 'local-data' / 'halogen114'
+DATA.mkdir(parents=True, exist_ok=True)
+
+
+def fetch(name, url, digest):
+    path = DATA / name
+    if not path.exists():
+        path.write_bytes(urllib.request.urlopen(url, timeout=60).read())
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f'Unexpected source: {path}'
+    return path
+
+
+def measured_inputs():
+    ldt = fetch('gamma-gu10.ldt', 'https://www.olino.org/wp-content/uploads/2009/02/gamma_35w_gu10_halogen_eulumdat_c0_90degcw.ldt', 'b9f15f65630e8c25573d8c907137216419254c24961cd502da28b2da768076a1')
+    archive = fetch('oftp-v2.zip', 'https://www.hdm-stuttgart.de/open-film-tools/english/cinelight_spectra/OFTP_full-sample-package_v2.zip', '0e47c994eca27e32217ba81705efd057b25ff9bf835bdd252540394d9fa30934')
+    lines = [x.strip() for x in ldt.read_text().splitlines() if x.strip()]
+    assert lines[8] == 'Gamma 35W GU10 Halogen' and int(lines[5]) == 37
+    theta = np.array(lines[67:104], dtype=float)
+    candela_per_klm = np.array(lines[104:141], dtype=float)
+    assert np.allclose(theta, np.arange(0, 90.01, 2.5)) and float(lines[28]) == 138
+    with zipfile.ZipFile(archive) as z:
+        rows = list(csv.reader(io.StringIO(z.read('Dedolight_TU_v2.csv').decode('utf-8-sig')), delimiter=';'))
+    wavelengths = np.asarray(rows[0][1:], dtype=float)
+    row = next(r for r in rows if r[0] == 'Dedolight_Aspheric2_TU_L1_3400K_Flood')
+    values = np.asarray(row[1:len(wavelengths)+1], dtype=float)
+    assert len(wavelengths) == 101 and np.all(np.isfinite(values)) and np.all(values >= 0)
+    return theta, candela_per_klm, wavelengths, values
+
+
+def reflector_mesh(path):
+    # A 50 mm OD, 42 mm aperture, 56 mm long rotational shell based on LDT
+    # outside dimensions; the unmeasured internal cone profile is assumed.
+    n = 64
+    rings = [(.011, .056), (.025, .045), (.025, .001), (.021, 0), (.006, .039)]
+    vertices = [(r*np.cos(t), r*np.sin(t), z) for r, z in rings for t in np.arange(n)*2*np.pi/n]
+    faces = []
+    for k in range(len(rings)-1):
+        for i in range(n):
+            j = (i+1) % n; a=k*n+i; b=k*n+j; c=(k+1)*n+i; d=(k+1)*n+j
+            faces.extend([(a,c,b),(b,c,d)])
+    with path.open('w', newline='\n') as f:
+        f.write(f'ply\nformat ascii 1.0\nelement vertex {len(vertices)}\nproperty float x\nproperty float y\nproperty float z\nelement face {len(faces)}\nproperty list uchar int vertex_indices\nend_header\n')
+        for v in vertices: f.write('%g %g %g\n' % v)
+        for face in faces: f.write('3 %d %d %d\n' % face)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--width', type=int, default=1920); p.add_argument('--height', type=int, default=1080)
+    p.add_argument('--spp', type=int, default=512); p.add_argument('--passes', type=int, default=4)
+    p.add_argument('--seed', type=int, default=11401); p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--spectrum', choices=('gamma-chart', 'measured', 'blackbody'), default='gamma-chart')
+    p.add_argument('--camera', choices=('office','close'), default='office')
+    a = p.parse_args()
+    theta, intensity, wave, spd = measured_inputs()
+    mi.set_variant('cuda_ad_spectral')
+    a.output.mkdir(parents=True, exist_ok=True)
+    # The spot projects a texture onto a plane at z=1. Cutoff 76° and a
+    # one-degree transition are applied explicitly; 76–90° is omitted.
+    # Odd resolution gives an exact texel at the optical axis; a 1024² map
+    # smears the steep first interval and underestimates the peak.
+    size=2049; cutoff=76.; beam=75.
+    q=(np.arange(size)+.5)/size*2-1
+    xx,yy=np.meshgrid(q,q)
+    angle=np.rad2deg(np.arctan(np.sqrt(xx*xx+yy*yy)*np.tan(np.deg2rad(cutoff))))
+    profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
+    mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
+    mesh=a.output/'reflector.ply'; reflector_mesh(mesh)
+    w=np.arange(380.,731.)
+    if a.spectrum=='gamma-chart':
+        from PIL import Image
+        chart=fetch('gamma-spectrum.png','https://www.olino.org/wp-content/uploads/2009/02/gamma_35w_gu10_halogen_powerspectrum.png','d7f3784212870fef6b3f05387822a205a9a3ae6df0f0a5e183f350082c2df96a')
+        image=np.asarray(Image.open(chart).convert('RGB'))
+        points=np.arange(390.,771.,10.); extracted=[]
+        for nm in points:
+            x=int(round(81+(nm-380)*694/400))
+            pixels=np.where(np.all(image[38:383,x-2:x+3]<35,axis=2))[0]+38
+            assert len(pixels)>0
+            extracted.append((382-float(np.median(pixels)))*.024/344)
+        values=np.interp(w,points,extracted)
+    elif a.spectrum=='measured':
+        values=np.interp(w,wave,spd)
+    else:
+        lam=w*1e-9; values=1/(lam**5*np.expm1(1.438776877e-2/(lam*2620)))
+    cmf=np.loadtxt(ROOT.parent/'experiments/simulation/57-cie-multibounce/CIE_xyz_1931_2deg.csv',delimiter=',')
+    V=np.interp(w,cmf[:,0],cmf[:,2]); values=values/np.trapezoid(values*V,w)
+    # 312.26364 cd converted by 683 lm/W and renderer's CIE Y normalization.
+    # The office is legacy relative-unit content, so exposure and scene lux
+    # are not certified even when the direct point-light conversion is used.
+    values*=312.26364/683.0/0.009367658735689113
+    spectrum={'type':'regular','wavelength_min':380.,'wavelength_max':730.,'values':', '.join(str(float(v)) for v in values)}
+    original=mi.load_dict
+    def load(obj,*args,**kwargs):
+        if isinstance(obj,dict) and obj.get('type')=='scene':
+            if a.camera=='office':
+                obj['sensor']['to_world']=mi.ScalarTransform4f.look_at(origin=[5.5,19.4,19.65],target=[2.7,21.4,20.1],up=[0,0,1])
+            else:
+                obj['sensor']['to_world']=mi.ScalarTransform4f.look_at(origin=[2.2,20.46,20.32],target=[2.2,20.5,20.73],up=[0,1,0]);obj['sensor']['fov']=25.
+            for key in list(obj):
+                if key.startswith('tube') or key=='desk_lamp_emitter':
+                    if isinstance(obj[key],dict): obj[key].pop('emitter',None)
+            for idx,(x,y) in enumerate([(2.2,20.5),(2.2,22.0),(4.3,20.5),(4.3,22.0)]):
+                z=20.70
+                obj[f'halogen_reflector_{idx}']={'type':'ply','filename':str(mesh.resolve()),'to_world':mi.ScalarTransform4f.translate([x,y,z]),'bsdf':{'type':'twosided','material':{'type':'roughconductor','material':'Al','alpha':.13}}}
+                # Tiny visible glowing helix: separately added visual energy,
+                # not the source of the measured-profile projection.
+                for j in range(20):
+                    t0=j*2*np.pi/5; t1=(j+1)*2*np.pi/5
+                    pos0=[x+.002*np.cos(t0),y+.002*np.sin(t0),z+.022+j*.00055]
+                    pos1=[x+.002*np.cos(t1),y+.002*np.sin(t1),z+.022+(j+1)*.00055]
+                    # The complete ideal cylinders add about 0.276 lm per
+                    # fixture (0.2% of 138 lm); they are visual proxies, not
+                    # a calibrated model of the hot filament's radiance.
+                    glow=dict(spectrum); glow['values']=', '.join(str(float(v*3.7)) for v in values)
+                    obj[f'filament_{idx}_{j}']={'type':'cylinder','p0':pos0,'p1':pos1,'radius':.00025,'bsdf':{'type':'diffuse','reflectance':{'type':'uniform','value':0}},'emitter':{'type':'area','radiance':glow}}
+                obj[f'halogen_spot_{idx}']={'type':'spot','to_world':mi.ScalarTransform4f.look_at(origin=[x,y,z-.002],target=[x,y,z-1],up=[0,1,0]),'cutoff_angle':cutoff,'beam_width':beam,'intensity':spectrum,'texture':{'type':'bitmap','filename':str((a.output/'distribution.exr').resolve()),'raw':True}}
+            print('halogen114: measured GU10 azimuth-averaged far-field profile, spectrum',a.spectrum,'geometric approximation',flush=True)
+        return original(obj,*args,**kwargs)
+    mi.load_dict=load
+    sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--seed',str(a.seed),'--output',str(a.output)]
+    runpy.run_path(str(ROOT/'office_mixed_lighting.py'),run_name='__main__')
+    source={'gamma-chart':'Gamma GU10 spectrum chart digitized at 10 nm; relative only, absolute scale not validated','measured':'Dedolight Aspheric2 TU L1 3400K Flood; separate product','blackbody':'ideal blackbody 2620K; surrogate'}[a.spectrum]
+    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','cutoff_deg':cutoff,'transition_start_deg':beam,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'approximate visible geometry; spotlight is separate point emitter','dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
+
+
+if __name__=='__main__': main()
