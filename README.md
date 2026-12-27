@@ -306,6 +306,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 204 | [キセノンの収録間隔](experiments/discharge/204-xenon-link/note.md) | 列間相関と固定時間 | A+B+D | 2048群で休止により固定時間分散2.27倍 |
 | 205 | [吸収スペクトルと領域幅](experiments/radiometry/205-depth/note.md) | 灰色と境界の影響 | A+B+D+E | 灰色との差7.30 lx、領域拡大との差180.68 lx |
 | 205 | [キセノンの休止条件](experiments/discharge/205-xenon-gap/note.md) | 休止時の相関 | A+B+D | 2048群で探索4097→57候補 |
+| 206 | [吸収領域の分離](experiments/radiometry/206-split/note.md) | 片側の影響と加算 | A+B+D+E | 非直達の順序平均は−8.07と+33.92 lx |
+| 206 | [キセノン休止後のずれ](experiments/discharge/206-xenon-pause/note.md) | 更新確率の許容域 | A+B+D | 2048群で±0.00446 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

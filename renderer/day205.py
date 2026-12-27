@@ -1,4 +1,5 @@
 import os
+import sys
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 from day170 import setup, change, configure, m, d, np, old, mi, n, uv, L, exp as prior
@@ -9,7 +10,8 @@ out = prior.parent / "188-series"
 from day141 import solar
 
 archive = np.loadtxt(out / "archive.csv", delimiter=",")
-out = out.parent / "205-depth"
+split = __name__ == "__main__" and "--split-regions" in sys.argv
+out = out.parent / ("206-split" if split else "205-depth")
 keys = []
 for day, t, dni, *_ in archive:
     if 810 <= t <= 1014 and dni > 300:
@@ -86,7 +88,8 @@ def fit(target):
     return high
 
 
-for margin in [0, -50, 50]:
+for key in [1, 2, 0] if split else [0, -50, 50]:
+    margin = 50 if split else key
     for meters in [False, True]:
         sc, u = setup(0.08, meters)
         with TemporaryDirectory() as temp:
@@ -108,6 +111,8 @@ for margin in [0, -50, 50]:
             lo -= margin / 1000
             hi += margin / 1000
             scales = fit(target)
+            if split:
+                scales[(np.array([1, 2]) & key) == 0] = 1
             sp, diff = d.atmosphere(d.nm, w[2], 0)
             _, D, B = old.record("SkyIrradiance", day, h)
             sky_lux, beam = old.perez(
@@ -204,7 +209,7 @@ for margin in [0, -50, 50]:
                         ]
                     )
         np.savetxt(
-            out / (f"b{margin}.csv" if meters else f"d{margin}.csv"),
+            out / (f"b{key}.csv" if meters else f"d{key}.csv"),
             rows,
             delimiter=",",
         )
