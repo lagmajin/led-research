@@ -1,0 +1,68 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>136 · 仮想測光実験室</title>
+<style>
+*{box-sizing:border-box}body{background:#10161c;color:#edf4f6;font:15px/1.65 system-ui;margin:auto;max-width:1240px;padding:3vw;font-variant-numeric:tabular-nums}
+header,section,.pair{display:flex;align-items:baseline;gap:1rem;justify-content:space-between;flex-wrap:wrap}h1{font-size:30px;margin:0}h2{font-size:17px;margin:0 0 12px}small,p,a,label{color:#b4c3ce}small{letter-spacing:1px}small,b,a{color:#68daca}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{padding:20px;background:#19232d;border:1px solid #30404c;border-radius:12px;min-width:0}
+section{margin:16px 0}section article{flex:1;min-width:210px}strong{display:block;font:500 30px/1.5 system-ui}svg{width:100%;display:block}text{fill:#adbfcc;font-size:12px}
+input{width:100%;accent-color:#65dbca}select{color:#fff;background:#22313d;padding:6px;border:1px solid #506572;border-radius:4px}em{color:#ffbf73;font-style:normal}p{margin:6px 0 12px;font-size:14px}footer{margin-top:20px}.wide{grid-column:1/-1}
+@media(max-width:760px){main{grid-template-columns:1fr}section article{min-width:140px}article{padding:14px}strong{font-size:23px}h1{font-size:24px}}
+</style>
+<header><div><small>LIGHT LAB　 /　136</small><h1>仮想測光実験室</h1></div><div>SIRS AcuVivid　ACUVIVID-24CV55-4016<br><small>UL　11714176.22　 /　18 LEDs</small></div></header>
+<section>
+<article>分光からの光束<strong id="flux"></strong><small>積分球報告値　329.3 lm</small></article>
+<article>配光からの光束<strong id="gon"></strong><small>配光測定報告値　328.7 lm</small></article>
+<article>色度 x, y<strong id="xy"></strong><small>CIE 1931　2°　 /　1 nm</small></article>
+</section>
+<main>
+<article><h2>分光放射束　<small>mW/nm</small></h2>
+<svg id="s" viewBox="0 0 480 198"></svg>
+<label>波長　<b id="sp"></b><input id="wave" type="range" min="360" max="830" value="451"></label>
+<p>積分球の分光データ。配光と組み合わせる際は、光束を二重に掛けないようスペクトル形状だけを使います。</p>
+</article>
+<article><div class="pair"><h2>光度と平均輝度　<small>cd</small></h2>
+<label>方位 <select id="az"><option>C0°</option><option>C45°</option><option>C90°</option></select></label></div>
+<svg id="g" viewBox="0 0 480 198"></svg>
+<label>鉛直角　<b id="angleValue"></b><input id="ang" type="range" min="0" max="179" value="0"></label>
+<p>平均輝度は配光と発光面の投影面積から計算。0°は発光面の正面です。</p>
+</article>
+<article class="wide"><div class="pair"><h2>直下照度と横方向の分布　<small>lx</small></h2>
+<label>発光面モデル <select id="model"><option>実測配光・一様面</option><option>実測配光・両端を明るく仮定</option><option>等光束 Lambert 面</option></select></label></div>
+<div class="pair"><div>有限面の直下照度<strong id="lux"></strong></div><div>実測配光の点光源近似<strong id="far"></strong></div><div>UL 直下表の換算値<strong id="ul"></strong></div></div>
+<label>受光面までの距離　<b id="dist"></b><input id="height" type="range" min="0" max="20" value="9"></label>
+<div class="pair"><b>選択した有限面</b><em>実測配光・一様面（破線）</em></div>
+<svg id="e" viewBox="0 0 960 184"></svg>
+<p>横軸はLED長手方向の中心からの距離（cm）。直下表は遠方配光の換算結果との比較用です。有限面の空間分布は仮定で、近接実測ではありません。</p>
+</article></main>
+<footer><a href="https://sirs-e.com/wp-content/uploads/2017/04/lm79-photometric-acuvivid-5500.pdf">UL 測光報告書 ↗</a>　<small>発光面 298.45 × 12.7 mm　 /　直達光のみ</small></footer>
+<script>
+const d=/*DATA*/;
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:3})
+const total=d.xyz.reduce((a,b)=>a+b)
+put('flux',fmt(d.xyz[1])+' lm');put('gon',fmt(d.sphere)+' lm');put('xy',d.xyz.slice(0,2).map(x=>(x/total).toFixed(4)).join(', '))
+function graph(id,values,x0,x1,idx,other=[]){
+ const svg=$(id), {width:w,height:h}=svg.viewBox.baseVal
+ const max=Math.max(...values,...other)*1.06, X=i=>60+(w-90)*i/(values.length-1),Y=v=>h-29-(h-40)*v/max
+ let out=''
+ for(let n=0;n<=4;n++){
+ let y=Y(n*max/4),x=60+(w-90)*n/4
+ out+='<path stroke="#344653" d="M60 '+y+'H'+(w-30)+'"/><text x="52" text-anchor="end" y="'+(y+4)+'">'+fmt(+(n*max/4).toPrecision(3))+'</text><text x="'+x+'" y="'+(h-7)+'" text-anchor="middle">'+(x0+(x1-x0)*n/4).toFixed(1)+'</text>'
+ }
+ function line(v,style){return '<polyline fill="none" stroke-width="2.2" '+style+' points="'+v.map((n,i)=>X(i)+','+Y(n)).join(' ')+'"/>'}
+ if(other.length)out+=line(other,'stroke="#ffbf73" stroke-dasharray="5 5"')
+ out+=line(values,'stroke="#68daca"')
+ svg.innerHTML=out+'<path stroke="#fff" stroke-opacity=".42" d="M'+X(idx)+' 10V'+(h-29)+'"/><circle cx="'+X(idx)+'" cy="'+Y(values[idx])+'" r="4" fill="#fff"/>'
+}
+function draw(){
+ const i=+$('wave').value-360,j=+$('ang').value,c=$('az').selectedIndex,h=+$('height').value,a=d.source[$('model').selectedIndex]
+ graph('s',d.spd.map(x=>x*1000),360,830,i)
+ put('sp',d.nm[i]+' nm　'+fmt(1000*d.spd[i])+' mW/nm')
+ graph('g',d.cd.map(r=>r[c]),0,89.5,j)
+ put('angleValue',j/2+'°　'+fmt(d.cd[j][c])+' cd　'+fmt(d.lv[j][c])+' cd/m²')
+ put('dist',d.heights[h]+' m');put('lux',fmt(a.axis[h])+' lx');put('far',fmt(d.point[h])+' lx')
+ const fc=({9:6.91,11:3.07,13:1.73,15:1.11,16:.768,17:.564,18:.432})[h]
+ put('ul',fc?fmt(fc/.3048**2)+' lx':'—')
+ graph('e',a.lines[h],-30,30,30,d.source[0].lines[h])
+}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);draw()
+</script></html>

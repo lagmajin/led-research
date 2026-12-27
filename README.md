@@ -166,6 +166,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 134 | [キセノンの2指数減衰](experiments/discharge/134-xenon-two-decays/note.md) | 露光端と共分散の列数 | A+B+D+E | 交差なしでランク2以下、1端をまたぐ例で3 |
 | 135 | [紅茶の光路別逆分散合成](experiments/combustion/135-tea-precision/note.md) | 再描画の負担と共分散 | A+B+C+D+E | 4光路再描画は悪化、共通重みで中央平均0.17%減 |
 | 135 | [キセノンの時変分光](experiments/discharge/135-xenon-color-jitter/note.md) | 露光端と行×XYZ共分散 | A+B+D+E | 露光端1つの例でランク3→4 |
+| 136 | [LEDと仮想測光実験室](experiments/led/136-virtual-photometry/note.md) | 統一された発光体から光束・輝度・照度を検証 | A+B+D+E | 分光329.330 lm、配光328.673 lm、近接照度は一意でない |
+| 136 | [キセノン閃光のゲート測光](experiments/discharge/136-xenon-gated-photometry/note.md) | 短い観測から積算照度を復元できるか | A+B+D+E | 既知2時定数と未知背景なら無雑音3ゲートで復元 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
