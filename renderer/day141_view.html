@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>141 · 天空HDR</title>
+<style>/*STYLE*/
+figure{margin:12px 0;position:relative}img{width:100%;display:block}#after{position:absolute;inset:0}#bar{position:absolute;top:0;bottom:0;border-left:1px solid white}table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #314351}td:first-child,th:first-child{text-align:left}article{margin-top:16px;overflow:auto}tr.hi{color:#68daca}
+</style>
+<header><div><small>LIGHT LAB　/　141　　EINDHOVEN</small><h1>天空HDRと西窓の昼光</h1></div>2020年3月　CET　/　1920 × 1080</header>
+<div class="pair"><select id="when" aria-label="撮影条件"><option value="5_12">5日 12時・校正用</option><option value="12_9">12日 9時</option><option value="12_12">12日 12時</option><option value="12_14" selected>12日 14時</option><option value="12_15">12日 15時</option><option value="12_16">12日 16時</option></select>
+<select id="method" aria-label="右の画像"><option value="splitGain">HDR＋角度透過＋校正＋分光分離</option><option value="calibrated">HDR＋角度透過＋校正</option></select></div>
+<figure><img id="before" alt="従来法"><img id="after" alt="変更後"><div id="bar"></div></figure>
+<input aria-label="左右の境界" id="wipe" type="range" value="50"><div class="pair"><a id="left">左　従来法を開く</a><small>固定露出・両側ともCG</small><a id="right">右　変更後を開く</a></div>
+<article><div class="pair"><h2>鉛直照度と色度差</h2><select id="seat" aria-label="測定席"><option>席1・窓側</option><option>席2・中央</option><option>席3・奥</option></select></div>
+<p id="info"></p><table><thead><tr><th>条件</th><th>予測 lx</th><th>差 lx</th><th>Δu′v′</th></tr></thead><tbody id="rows"></tbody></table>
+<p>樹木なし・建物なしはそれぞれ角度透過モデルから外した結果。校正は5日9時・12時のみ。天空HDRは未校正のため方向分布に使用。太陽は別光源です。</p></article>
+<footer><a href="https://doi.org/10.5281/zenodo.5919054">Pierson (2022) CC BY 4.0</a>　/　CAD・分光・測光・天空画像を加工</footer>
+<script>
+const values=/*DATA*/, $=id=>document.getElementById(id)
+function uv(x,y,z){return [4*x/(x+15*y+3*z),9*y/(x+15*y+3*z)]}
+function move(){const n=$('wipe').value+'%';$('after').style.clipPath='inset(0 0 0 '+n+')';$('bar').style.left=n}
+function update(){
+ const k=$('when').value,m=$('method').value
+ $('left').href=$('before').src='base_'+k+'.png';$('right').href=$('after').src=m+'_'+k+'.png'
+ const s=values.filter(x=>x[1]+'_'+x[2]===k&&x[3]===$('seat').selectedIndex+1)
+ $('info').textContent='実測 '+s[0][4].toFixed(1)+' lx'
+ $('rows').innerHTML=s.map((x,i)=>{
+ const u=uv(...x.slice(5)),v=uv(...x.slice(8))
+ const name=['従来法','HDR','HDR＋角度透過','樹木なし','建物なし','校正','分光分離・校正なし','分光分離＋校正'][i]
+ return '<tr class="'+(i===(m==='calibrated'?5:7)?'hi':'')+'"><td>'+name+'</td><td>'+x[9].toFixed(1)+'</td><td>'+(x[9]-x[4]).toFixed(1)+'</td><td>'+Math.hypot(u[0]-v[0],u[1]-v[1]).toFixed(5)+'</td></tr>'
+ }).join('')
+}
+$('wipe').oninput=move;document.querySelectorAll('select').forEach(x=>x.onchange=update);move();update()
+</script></html>

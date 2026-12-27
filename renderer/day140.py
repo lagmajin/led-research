@@ -192,7 +192,7 @@ def weather(hour, clear=False):
     )
 
 
-def scene(hour, clear=False, depth=18, meters=False, small=False):
+def scene(hour, clear=False, depth=18, meters=False, small=False, *, modify=None):
     diffuse, beam, sun = weather(hour, clear)
     obj = dict(type="scene", integrator=dict(type="path", max_depth=depth, rr_depth=6), **geometry())
     plugin = "office_directional_window"
@@ -229,6 +229,8 @@ def scene(hour, clear=False, depth=18, meters=False, small=False):
             fov=76.0,
             film=film(480, 270) if small else film(1920, 1080),
         )
+    if modify is not None:
+        modify(obj)
     sc = mi.load_dict(obj, optimize=False)
     ow.prepare_scene(sc)
     return sc
