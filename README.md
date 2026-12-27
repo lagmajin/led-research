@@ -238,6 +238,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 170 | [キセノン検査の損益](experiments/discharge/170-xenon-cost/note.md) | 推定費を何回で回収するか | A+B+D | 合成6対共有で周期再生時9回目 |
 | 171 | [受光角と背景光](experiments/radiometry/171-yaw/note.md) | 受光面を回して別日も合うか | A+B+D+E | 13°で別12日MAE2009→1588 lx、10日で悪化 |
 | 171 | [キセノンの隠れた保持](experiments/discharge/171-xenon-hidden/note.md) | 観測から保持を識別できるか | A+B+D | 合成で見逃し率未知なら一致率だけでは識別不可 |
+| 172 | [受光応答と局所遮蔽](experiments/radiometry/172-response/note.md) | 縁を角度だけで近似できるか | A+B+C+D+E | 3 mm仮説で直射差最大944 lx、背景追跡26→2回 |
+| 172 | [キセノンの遅延観測](experiments/discharge/172-xenon-lag/note.md) | 保持率を識別できるか | A+B+D | 合成定常条件で早期終了により期待閃光約29〜32%減 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
