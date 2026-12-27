@@ -198,6 +198,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 150 | [キセノンジッタ](experiments/discharge/150-xenon-jitter/note.md) | 独立ジッタと共通ずれは等価か | A+B+C+D | 合成独立二値で30 nsまで1%以内 |
 | 151 | [席2の半影](experiments/radiometry/151-aperture/note.md) | 時計補正で影が合うか | A+B+D+E | +30秒で別6日の通過点MAEは1971→2883 lx |
 | 151 | [キセノンの相関](experiments/discharge/151-xenon-correlation/note.md) | 隣接相関だけで誤差は決まるか | A+B+C+D | 相関0.6でRMSE 1%判定が逆転 |
+| 152 | [全可視の席間比](experiments/radiometry/152-angular/note.md) | 共通の直射倍率で合うか | A+B+D+E | 席ごとに逆方向の残差。弱い直射で参照補正が悪化 |
+| 152 | [キセノンの最悪分布](experiments/discharge/152-xenon-bound/note.md) | 相関下限から積算誤差を保証できるか | A+B+C+D | 合成条件で隣接相関0.784以上なら1%以内 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
