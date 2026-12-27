@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>135　紅茶の光路</title>
+<style>body{background:#10151c;color:#eee;font:16px system-ui;margin:3vw}select,a{font:inherit;color:#efc383;background:#192330;padding:6px}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}img,canvas{width:100%;display:block;margin:12px 0}section{min-width:0}canvas{image-rendering:pixelated}</style>
+<h1>紅茶の光路　／　1920 × 1080</h1>
+<label>検証 seed <select id="seed"><option>135601</option><option>135701</option><option>135801</option><option>135301</option><option>135401</option><option>135501</option><option value="135001">135001（探索・光路別比較）</option></select></label>
+<select id="mode"><option value="raw">未除去</option><option value="photo">現像</option><option value="diff">分割差</option></select>
+<p>上は全景、下は液面付近の拡大。画像クリックで原寸。分割差は線形 Y の絶対差を共通の asinh 圧縮で表示。</p>
+<main></main>
+<h2>全景側の重み</h2><p>黒は液面専用または対象外。白は保守的な設定で6.375%以上、試作で25.5%以上。探索seedでは光路別再描画も選べます。</p>
+<img id="weights" style="max-width:640px;image-rendering:pixelated" alt="全景側の重み">
+<script>
+const seed=document.querySelector('#seed'), mode=document.querySelector('#mode')
+const prefix='output128/r135-'
+for(const key of ['X','R']){
+ const s=document.createElement('section')
+ document.querySelector('main').append(s)
+ s.innerHTML='<select></select><a><img></a><canvas width="240" height="80"></canvas>'
+ const sel=s.firstChild,img=s.querySelector('img')
+ for(const [id,label] of Object.entries({X:'修正前・液面専用',R:'修正後・保守的な逆分散',G:'試作・逆分散＋2%判定',I:'逆分散のみ',P:'4光路別再描画'}))sel.add(new Option(id+'　'+label,id))
+ sel.value=key
+ const update=()=>{
+   const final=Number(seed.value)>135501
+   for(const opt of sel.options)opt.disabled=!(final?'XR':seed.value==='135001'?'XGIP':'XG').includes(opt.value)
+   if(sel.selectedOptions[0].disabled)sel.value=final?'R':'G'
+   img.parentNode.href=img.src=prefix+seed.value+'-'+sel.value+'-'+mode.value+'.png'
+   document.querySelector('#weights').src=prefix+seed.value+(final?'-robust.png':'-weight.png')
+ }
+ img.onload=()=>s.lastChild.getContext('2d').drawImage(img,950,704,240,80,0,0,240,80)
+ for(const el of [sel,seed,mode])el.addEventListener('change',update)
+ update()
+}
+</script></html>

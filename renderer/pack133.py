@@ -6,8 +6,8 @@ import json, time, sys
 import numpy as np
 
 
-def setup(k, packed=None):
-    a = config("E")
+def setup(k, packed=None, gate=False):
+    a = config("C" if gate and k == "C" else "E")
     a.name = "r133-" + k
     a.guide_name = "guide133" + k
     a.seed = 133900
@@ -51,7 +51,7 @@ def setup(k, packed=None):
 
     if packed is not None:
         packed.replace = upload
-    else:
+    elif not gate:
         np.save(folder / f"{a.name}-ids.npy", index)
     print(k, size, a.pilot, flush=True)
 
@@ -81,6 +81,9 @@ def setup(k, packed=None):
     desc["sensor"] = dict(
         type="packed" + k, film=dict(type="hdrfilm", width=size, height=1, rfilter=dict(type="box"))
     )
+    if gate:
+        top = desc["liquid130"]
+        top["bsdf"] = dict(type="gate132", nested=top["bsdf"])
     s = mi.load_dict(desc)
     base.office_light.prepare_scene(s)
     a.times = []
