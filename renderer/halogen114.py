@@ -49,10 +49,29 @@ def measured_inputs():
     return theta, candela_per_klm, wavelengths, values
 
 
-def reflector_mesh(path, n=64):
+def gamma_chart_spectrum(w):
+    from PIL import Image
+    chart=fetch('gamma-spectrum.png','https://www.olino.org/wp-content/uploads/2009/02/gamma_35w_gu10_halogen_powerspectrum.png','d7f3784212870fef6b3f05387822a205a9a3ae6df0f0a5e183f350082c2df96a')
+    image=np.asarray(Image.open(chart).convert('RGB'))
+    points=np.arange(390.,771.,10.); extracted=[]
+    for nm in points:
+        x=int(round(81+(nm-380)*694/400))
+        pixels=np.where(np.all(image[38:383,x-2:x+3]<35,axis=2))[0]+38
+        assert len(pixels)>0
+        extracted.append((382-float(np.median(pixels)))*.024/344)
+    return np.interp(w,points,extracted)
+
+
+def nist_al_reflectance(w):
+    # SRM 2003c, Table 1, 6-degree incidence. Linear interpolation only.
+    return np.interp(w,[375,400,450,500,550,600,632.8,650,700,750],
+                     [.919,.919,.918,.916,.913,.909,.905,.903,.894,.880])
+
+
+def reflector_mesh(path, n=64, inner_top=.006):
     # A 50 mm OD, 42 mm aperture, 56 mm long rotational shell based on LDT
     # outside dimensions; the unmeasured internal cone profile is assumed.
-    rings = [(.011, .056), (.025, .045), (.025, .001), (.021, 0), (.006, .039)]
+    rings = [(.011, .056), (.025, .045), (.025, .001), (.021, 0), (inner_top, .039)]
     vertices = [(r*np.cos(t), r*np.sin(t), z) for r, z in rings for t in np.arange(n)*2*np.pi/n]
     faces = []
     for k in range(len(rings)-1):
@@ -75,7 +94,11 @@ def main():
     p.add_argument('--model', choices=('measured-profile','physical'), default='measured-profile')
     p.add_argument('--integrator', choices=('path','ptracer'), default='path')
     p.add_argument('--source-lm', type=float, default=157.5, help='physical model emitted filament flux before losses, lm')
+    p.add_argument('--inner-top-mm',type=float,default=6.,help='assumed mirror small-end radius, mm')
+    p.add_argument('--reflectance',type=float,default=1.,help='assumed gray mirror reflectance')
+    p.add_argument('--mirror',choices=('gray','nist-al'),default='gray')
     a = p.parse_args()
+    if not 2.5<a.inner_top_mm<20 or not 0<a.reflectance<=1 or a.source_lm<=0:p.error('invalid assumed geometry or reflectance')
     theta, intensity, wave, spd = measured_inputs()
     mi.set_variant('cuda_ad_spectral')
     a.output.mkdir(parents=True, exist_ok=True)
@@ -89,19 +112,10 @@ def main():
     angle=np.rad2deg(np.arctan(np.sqrt(xx*xx+yy*yy)*np.tan(np.deg2rad(cutoff))))
     profile=np.interp(angle,theta,intensity,left=intensity[0],right=0)/intensity[0]
     mi.Bitmap(profile.astype('float32')).write(str(a.output/'distribution.exr'))
-    mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=512 if a.model=='physical' else 64)
+    mesh=a.output/'reflector.ply'; reflector_mesh(mesh, n=512 if a.model=='physical' else 64,inner_top=a.inner_top_mm/1000)
     w=np.arange(380.,731.)
     if a.spectrum=='gamma-chart':
-        from PIL import Image
-        chart=fetch('gamma-spectrum.png','https://www.olino.org/wp-content/uploads/2009/02/gamma_35w_gu10_halogen_powerspectrum.png','d7f3784212870fef6b3f05387822a205a9a3ae6df0f0a5e183f350082c2df96a')
-        image=np.asarray(Image.open(chart).convert('RGB'))
-        points=np.arange(390.,771.,10.); extracted=[]
-        for nm in points:
-            x=int(round(81+(nm-380)*694/400))
-            pixels=np.where(np.all(image[38:383,x-2:x+3]<35,axis=2))[0]+38
-            assert len(pixels)>0
-            extracted.append((382-float(np.median(pixels)))*.024/344)
-        values=np.interp(w,points,extracted)
+        values=gamma_chart_spectrum(w)
     elif a.spectrum=='measured':
         values=np.interp(w,wave,spd)
     else:
@@ -126,10 +140,11 @@ def main():
                     if isinstance(obj[key],dict): obj[key].pop('emitter',None)
             for idx,(x,y) in enumerate([(2.2,20.5),(2.2,22.0),(4.3,20.5),(4.3,22.0)]):
                 z=20.70
-                metal={'type':'conductor','material':'none'} if a.model=='physical' else {'type':'roughconductor','material':'Al','alpha':.13}
+                reflect={'type':'regular','wavelength_min':380.,'wavelength_max':730.,'values':', '.join(str(float(v)) for v in nist_al_reflectance(w))} if a.mirror=='nist-al' else {'type':'uniform','value':a.reflectance}
+                metal={'type':'conductor','material':'none','specular_reflectance':reflect} if a.model=='physical' else {'type':'roughconductor','material':'Al','alpha':.13}
                 obj[f'halogen_reflector_{idx}']={'type':'ply','filename':str(mesh.resolve()),'to_world':mi.ScalarTransform4f.translate([x,y,z]),'bsdf':{'type':'twosided','material':metal}}
                 if a.model=='physical':
-                    obj[f'halogen_back_{idx}']={'type':'disk','to_world':mi.ScalarTransform4f.translate([x,y,z+.039]) @ mi.ScalarTransform4f.scale(.006),'bsdf':{'type':'twosided','material':{'type':'diffuse','reflectance':{'type':'uniform','value':0}}}}
+                    obj[f'halogen_back_{idx}']={'type':'disk','to_world':mi.ScalarTransform4f.translate([x,y,z+.039]) @ mi.ScalarTransform4f.scale(a.inner_top_mm/1000),'bsdf':{'type':'twosided','material':{'type':'diffuse','reflectance':{'type':'uniform','value':0}}}}
                 # Tiny visible glowing helix: separately added visual energy,
                 # not the source of the measured-profile projection.
                 for j in range(20):
@@ -151,7 +166,7 @@ def main():
     sys.argv=['office_mixed_lighting.py','--lamp','fluorescent','--lights','ceiling','--camera','office','--asset-pbr','--geometry-cache','--cc0-chair','--width',str(a.width),'--height',str(a.height),'--spp',str(a.spp),'--depth','16','--passes',str(a.passes),'--seed',str(a.seed),'--output',str(a.output)]
     runpy.run_path(str(ROOT/'office_mixed_lighting.py'),run_name='__main__')
     source={'gamma-chart':'Gamma GU10 spectrum chart digitized at 10 nm; relative only, absolute scale not validated','measured':'Dedolight Aspheric2 TU L1 3400K Flood; separate product','blackbody':'ideal blackbody 2620K; surrogate'}[a.spectrum]
-    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'ideal mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
+    (a.output/'halogen114.json').write_text(json.dumps({'spectrum':a.spectrum,'spectrum_source':source,'model':a.model,'integrator':a.integrator,'source_lm':a.source_lm if a.model=='physical' else None,'profile_source':'OliNo Gamma 35W GU10; measured azimuth average','profile_used_for_emission':a.model=='measured-profile','cutoff_deg':cutoff if a.model=='measured-profile' else None,'transition_start_deg':beam if a.model=='measured-profile' else None,'peak_cd_assuming_138lm':312.26364,'reflector_and_filament':'specular mirror and emissive cylinders; no measured-profile spot' if a.model=='physical' else 'approximate visible geometry; spotlight is separate point emitter','inner_top_radius_mm':a.inner_top_mm,'mirror':a.mirror,'gray_reflectance':a.reflectance if a.mirror=='gray' else None,'dimensions_mm':{'diameter':50,'length':56,'aperture':42}},indent=2),encoding='utf-8')
 
 
 if __name__=='__main__': main()

@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 116 | [フィラメント交差の保守球](experiments/incandescent/116-filament-culling/note.md) | 詳細交差を省いて結果を保てるか | A + B + E | 5 seedで結果一致、CPU詳細判定を19999380→1441018件 |
+| 116 | [OLED勾配と遮蔽](experiments/oled/116-independent-test/note.md) | 遮蔽時に輝度むらを省けるか | A + B + C + D + E | 仮想半円遮蔽で一様近似の偏り−22.522913161% |
 | 115 | [フィラメントと反射鏡の光線追跡](experiments/incandescent/115-filament-reflector/note.md) | 形状から実測配光を説明できるか | A + B + C + E | 仮想円錐・コイルは光束を揃えても実測配光と相対RMS差0.3142042687589047 |
 | 115 | [OLEDの立体角抽選](experiments/oled/115-independent-test/note.md) | 面積一様より近接照度の分散を減らせるか | A + C + E | h/R=1の仮想例で分散比0.056946735、速度未測定 |
 | 114 | [ハロゲン配光の投影](experiments/incandescent/114-spot-projection/note.md) | 角度別配光を投影テクスチャにできるか | A + B + E | 合成関数の7方向は1024²で最大絶対差0.0001227179 |

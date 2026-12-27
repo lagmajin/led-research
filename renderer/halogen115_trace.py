@@ -21,7 +21,7 @@ def filament():
     return np.stack((.002*np.cos(t),.002*np.sin(t),H-(.022+np.arange(21)*.00055)),axis=1)
 
 
-def simulate(count,seed,block_filament=True):
+def simulate(count,seed,block_filament=True,cull=False,stats=None):
     rng=np.random.default_rng(seed); pts=filament(); delta=np.diff(pts,axis=0)
     lengths=np.linalg.norm(delta,axis=1); ax=delta/lengths[:,None]
     ids=rng.choice(len(lengths),size=count,p=lengths/lengths.sum()); axis=ax[ids]
@@ -51,14 +51,26 @@ def simulate(count,seed,block_filament=True):
         block=np.full(len(active),np.inf)
         if block_filament:
             for begin,unit,length in zip(pts[:-1],ax,lengths):
-                op=p-begin; av=op@unit; dv=d@unit
-                radial=op-av[:,None]*unit; transverse=d-dv[:,None]*unit
+                if cull:
+                    center=begin+unit*(length*.5); rel=p-center
+                    limit=np.minimum(np.minimum(tw,top),np.minimum(bottom,block))
+                    nearest=np.clip(-np.sum(rel*d,axis=1),0,limit)
+                    closest=rel+nearest[:,None]*d
+                    ix=np.flatnonzero(np.sum(closest*closest,axis=1)<=(length*.5+R_FIL+1e-10)**2)
+                else:
+                    ix=np.arange(len(active))
+                if stats is not None:
+                    stats[0]+=len(active);stats[1]+=len(ix)
+                if not len(ix): continue
+                subp=p[ix] if cull else p; subd=d[ix] if cull else d; op=subp-begin; av=op@unit; dv=subd@unit
+                radial=op-av[:,None]*unit; transverse=subd-dv[:,None]*unit
                 ca=np.sum(transverse*transverse,axis=1); cb=2*np.sum(radial*transverse,axis=1); cc=np.sum(radial*radial,axis=1)-R_FIL*R_FIL
                 cd=cb*cb-4*ca*cc; good=(cd>=0)&(ca>1e-14); root=np.sqrt(np.maximum(cd,0))
                 for candidate in ((-cb-root)/(2*np.maximum(ca,1e-14)),(-cb+root)/(2*np.maximum(ca,1e-14))):
                     along=av+candidate*dv
                     valid=good&(candidate>1e-9)&(along>=0)&(along<=length)
-                    block=np.minimum(block,np.where(valid,candidate,np.inf))
+                    if cull: block[ix]=np.minimum(block[ix],np.where(valid,candidate,np.inf))
+                    else: block=np.minimum(block,np.where(valid,candidate,np.inf))
         isexit=(top<tw)&(top<bottom)&(top<block); isback=(bottom<tw)&(bottom<top)&(bottom<block)
         isabsorbed=(block<top)&(block<bottom)&(block<tw)
         exited.append(d[isexit].copy());depths.append(np.full(isexit.sum(),bounce));back+=int(isback.sum())
@@ -74,7 +86,7 @@ def simulate(count,seed,block_filament=True):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--rays',type=int,default=1000000);p.add_argument('--seeds',type=int,default=4);p.add_argument('--output',type=Path,default=ROOT/'output115-trace');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--rays',type=int,default=1000000);p.add_argument('--seeds',type=int,default=4);p.add_argument('--no-cull',action='store_true');p.add_argument('--output',type=Path,default=ROOT/'output115-trace');a=p.parse_args()
     if a.rays<1 or a.seeds<2: p.error('rays must be positive and seeds must be at least two')
     a.output.mkdir(parents=True,exist_ok=True)
     angles,table,_,_=halogen114.measured_inputs(); edges=np.linspace(0,90,37);omega=2*np.pi*(np.cos(np.deg2rad(edges[:-1]))-np.cos(np.deg2rad(edges[1:])))
@@ -85,7 +97,7 @@ def main():
     measured_bin=np.array(integral)/omega
     traces=[]; direct=[]; escaped=[]; backs=[]; blocks=[]; truncated=[]
     for i in range(a.seeds):
-        rays,depth,back,blocked,remaining,length=simulate(a.rays,11501+i)
+        rays,depth,back,blocked,remaining,length=simulate(a.rays,11501+i,cull=not a.no_cull)
         theta=np.rad2deg(np.arccos(np.clip(rays[:,2],-1,1)))
         hist=np.histogram(theta,bins=edges)[0]; h0=np.histogram(theta[depth==0],bins=edges)[0]
         traces.append(hist/len(rays)/omega);direct.append(h0/len(rays)/omega)
