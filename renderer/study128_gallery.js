@@ -6,6 +6,11 @@ const photos={
   wick:{name:'実写　Kreuzschnabel',path:'Candle_wick_and_flame_closeup.jpg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Candle_wick_and_flame_closeup.jpg">Kreuzschnabel / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>'}
 };
 const labels={
+ 'cafe-ch-test-photo':'青紫の発光帯を1/10に変更','cafe-proof-before':'表示の基準','cafe-proof-core':'光学ぼけの試験','cafe-proof-transform':'光学ぼけ＋ACES 2.0','cafe-proof-print':'光学ぼけ＋ACES 2.0＋3200 K',
+ 'time-independent':'独立乱数　80秒以内','time-ldsampler':'低偏差列　80秒以内',
+ 'cafe-unbound-photo':'深度の上限なし　1,536 spp','cafe-rr-ref-photo':'深度の上限なし　8,192 spp',
+ 'cafe-rr-ref-unsmoothed':'8,192 spp　上限なし・ノイズ処理前','depth-loss':'深度24で失う輝度の割合',
+ 'cafe-unbound-original':'従来の表示　散乱処理なし','cafe-unbound-aces-fixed':'ACES 2.0　同じ露出','cafe-unbound-aces-grey':'ACES 2.0　中間灰を揃える',
  'cafe-ref-photo':'8,192 spp　ノイズ処理後','cafe-ref-unsmoothed':'8,192 spp　未処理',
  'budget-64':'64 spp　ノイズ処理後','budget-256':'256 spp　ノイズ処理後',
  'resid-raw-1536':'1,536 spp　処理前の絶対差','resid-den-1536':'1,536 spp　処理後の絶対差',
@@ -26,6 +31,8 @@ for(const [k,p] of Object.entries(photos))labels[k]=p.name;
 const src=k=>photos[k]?'local-data/study128/'+photos[k].path:'output128/'+k+'.png';
 const groups=[
  ['食卓',[
+ ['ch','芯の紫の帯','cafe-unbound-photo','cafe-ch-test-photo','b','紫の帯が残る原因','「蝋と芯」で拡大。431 nm付近の発光強度の仮定を1/10に変更。ほかは同じ1,536 spp。白飛びは両方とも1,045画素残ります。','82 → 15 画素','芯付近で赤と青がともに緑を51階調超上回る画素。実測校正は未了。'],
+ ['proof','光学ぼけと表示','cafe-proof-before','cafe-proof-transform','split','輪郭の改善と白飛び','同じ8,192 spp。Bは630 nmの測定PSFを仮の縮尺で全色に適用し、広いハローを外してACES 2.0で表示。下の選択欄で光学ぼけだけの段階も確認できます。','16.53 → 23.05%','蝋の領域でRGB全てが245階調相当以上の割合。白飛びが増えるため標準には採用しません。'],
  ['table','仕上げの前後','cafe-photo','cafe-fine-photo','b','近くの器と布に注目','点灯、露出、構図は共通。取っ手と縁の細分化、釉薬と金彩、紅茶の液面、ナプキンとパンくずを順に変えました。左右キーでも比較できます。','1,536 spp','各画像の総サンプル数。背景と環境光はComfy Caféの実写HDR。'],
  ['edge','輪郭だけを変更','cafe-photo','cafe-edges-photo','split','取っ手の折れを減らす','元の頂点とUVを保ち、法線で補った中点を2回追加。新しい形に合わせて皿との接触位置も再計算しました。ポットの形状の細部は推定です。','29.16 → 7.29 mm','ポット本体の最長辺。陶器部分の体積変化は−0.40%。'],
  ['glaze','金彩と液面','cafe-edges-photo','cafe-glaze-photo','split','光源の映り方を変える','金属度と粗さのマップを使い、カップの内側に沿う液面の盛り上がりを加えました。表面張力は水の近似で、茶の吸収スペクトルは未測定です。','2.7 mm','液面の変化を表す毛管長の仮定。'],
@@ -40,6 +47,10 @@ const groups=[
  ['roomlens','撮像系の感度試験','cafe-fine-ideal','cafe-fine-veil','split','撮像系が変わると','Aは薄レンズまで。Bには630 nmで測った別の撮像系のPSFを全色に適用し、別機種の迷光量を参考に広域成分を混ぜました。比較用の仮定です。']
  ]],
  ['収束',[
+ ['budget80','同じ時間枠','time-independent','time-ldsampler','split','仕上げ後に順位が逆転','80秒以内で完了した描画を使用。独立乱数1,216 spp、低偏差列1,360 spp。処理前の誤差は2.02から1.74階調に低下。','1.15 → 1.43 階調','OptiX処理後の全画面平均絶対差。別の乱数の8,192 spp未処理画像が参照です。'],
+ ['depth','光路の打ち切り','cafe-fine-photo','cafe-unbound-photo','split','蝋の奥まで光が届いているか','どちらも1,536 spp。Aは深度24で打ち切り、Bは打ち切り上限を外し、確率的な継続だけを残しました。「蝋と芯」で蝋の中段を拡大できます。','0.069% / 28.57%','Aで失われた線形輝度。左の値は全画面、右は蝋の中段。別の32,768 spp部分描画では中段30.53%でした。'],
+ ['loss','失われた光の位置','cafe-unbound-photo','depth-loss','b','長い光路が効く場所','4×4画素ごとに元のHDRの輝度を合計して比較。黒は欠落なし、白は40%以上の欠落です。少数の明るい経路の影響が大きく、白い点がすべて安定した信号とは限りません。','29.15–31.81%','蝋の中段を別の乱数で32,768 spp再計算したときの打ち切りによる暗さの95%推定区間。'],
+ ['aces','表示変換の比較','cafe-unbound-original','cafe-unbound-aces-grey','split','表示変換で色が変わる','同じ線形HDRから光学処理を外して比較。BはACES 2.0のSDR 100 nit出力で、18%グレーがAと同じ表示値になるよう露出を調整しました。同じ露出も下の画像欄から選べます。','85 → 12 画素','芯の付近で、赤と青が共に緑より51階調超高い画素数。蝋の白い部分は増えます。色の正しさを保証する指標ではありません。'],
  ['many','サンプル数と仕上がり','cafe-fine-photo','cafe-ref-photo','split','サンプルを増やすと何が残るか','同じ撮影条件、別の乱数で1,536 sppと8,192 sppを描画。両方に同じノイズ処理を掛けています。蝋の根元や細い金彩を拡大して比べられます。','70.9 秒 / 357.9 秒','各描画区間の合計。GPUのほかの負荷が異なり、準備・現像は含みません。'],
  ['compare-raw','処理前を比べる','cafe-fine-unsmoothed','cafe-ref-unsmoothed','split','蝋の中のばらつき','1,536 sppと8,192 sppを同じ露出で表示。全体の差が小さくても、散乱と屈折を重ねる蝋には点状のノイズが残っています。画像はどちらも現像済みで、ノイズ除去だけを切りました。','1.86 / 21.20 階調','全体と蝋の領域での平均絶対差。明暗は8ビット表示相当に換算。'],
  ['map','誤差の位置','resid-raw-1536','resid-den-1536','split','ノイズ除去でどこが変わるか','独立な8,192 sppの未処理画像との差です。Aは1,536 sppの処理前、Bは処理後。RGBの絶対差を平均し、0階調を黒、16階調以上を白にしました。','1.86 → 1.13 階調','全画面の平均絶対差。参照自体にもノイズがあります。蝋の領域では21.20から12.40階調へ。'],
@@ -100,7 +111,7 @@ function landmarks(a,b){
  const dest=el('details');dest.replaceChildren();
  let hints=[];
  const sameSeries=re=>[a,b].every(k=>re.test(k));
- if(sameSeries(/^(cafe|budget|resid)-/)){
+ if(sameSeries(/^(cafe|budget|resid|depth|time)-/)){
   hints=[['蝋と芯',794,147,2.4],['燭台の影',951,607,3.4],['カップの縁',1088,745,2.2],['ポットの取っ手',1659,629,2.2],['皿と布',319,870,1.6]];
  }else if(sameSeries(/^macro-/))hints=[['芯の先',903,622,2.5],['発光帯',885,668,2.5],['蝋の縁',914,704,2.1]];
  else if(sameSeries(/^control-/))hints=[['左の壁',142,448,2.2],['箱の角',920,717,2.6],['天井の発光面',674,99,1.7]];

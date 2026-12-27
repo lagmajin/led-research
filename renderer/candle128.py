@@ -426,6 +426,8 @@ def build(a):
             type="hdrfilm", width=w, height=w * 9 // 16, pixel_format="rgb", rfilter=dict(type="box")
         ),
     )
+    if getattr(a, "sampler", "independent") != "independent":
+        s["sensor"]["sampler"] = dict(type=a.sampler, sample_count=a.spp)
     if a.hdri:
         panorama(s, a.hdri, a.yaw, a.lux)
     else:
@@ -544,6 +546,8 @@ def render(a):
         flame.register(model="soot" if a.source == "volume" else a.source, ch_scale=a.ch, bent=a.bent)
     s = mi.load_dict(build(a))
     office_light.prepare_scene(s)
+    if a.sampler != "independent" and s.sensors()[0].sampler().sample_count() != a.spp:
+        raise ValueError("Sampler rounded the requested spp. Choose a valid block size.")
     times = []
     setup = time.perf_counter() - start
     print(a.name, "setup", round(setup, 2), "s", flush=True)
@@ -638,7 +642,14 @@ if __name__ == "__main__":
     p.add_argument("--focus", type=float)
     p.add_argument("--ev", type=float, default=-0.5)
     p.add_argument("--white", type=float, default=3100.0)
-    p.add_argument("--depth", type=int, default=12)
+    p.add_argument(
+        "--depth", type=int, default=12, help="Use -1 to keep roulette without a hard cutoff."
+    )
+    p.add_argument(
+        "--sampler",
+        choices=["independent", "multijitter", "stratified", "ldsampler"],
+        default="independent",
+    )
     p.add_argument("--passes", action="store_true")
     p.add_argument("--preview", action="store_true")
     a = p.parse_args()
@@ -661,7 +672,7 @@ if __name__ == "__main__":
         and a.focus > 0
         and a.day >= 0
         and a.lux >= 0
-        and a.depth > 0
+        and (a.depth > 0 or a.depth == -1)
     ):
         p.error("Non-physical shooting or medium parameters.")
     if not a.name or not all(ch.isalnum() or ch in "-_" for ch in a.name):

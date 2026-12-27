@@ -31,6 +31,8 @@ def load(k):
 def case():
     train, test = "cafe-fine", "cafe-ref"
     a, b = read(train), read(test)
+    for record in (a, b):
+        record.setdefault("sampler", "independent")
     varying = ["name", "blocks", "seconds", "setup", "seed"]
     for k in set(a) | set(b):
         if k not in varying:

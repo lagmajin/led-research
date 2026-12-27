@@ -152,7 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
-| 128 | [炎の体積放射と芯の遮蔽](experiments/combustion/128-candle-study/note.md)・[実写比較とOLEDの再検証](experiments/combustion/128-candle-study/review.md) | 分光と配光が合えば形も省けるか | A+B+C+D+E | 芯と431 nm帯を分け、最大輝度誤差1.795%→0.324%。配光を保つ縮小で影幅44.64→6.48 px |
+| 128 | [炎の体積放射と芯の遮蔽](experiments/combustion/128-candle-study/note.md)・[実写比較とOLEDの再検証](experiments/combustion/128-candle-study/review.md)・[等倍検証](experiments/combustion/128-candle-study/audit.md) | 分光と配光が合えば形も省けるか | A+B+C+D+E | 芯と431 nm帯を分け、最大輝度誤差1.795%→0.324%。配光を保つ縮小で影幅44.64→6.48 px |
+| 129 | [輝線反射と飽和](experiments/discharge/129-line-saturation/note.md) | 飽和を画素積分前に移せるか | A+B+D | 被覆率6.25%で0.59375→0.15625 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
