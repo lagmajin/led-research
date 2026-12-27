@@ -28,7 +28,7 @@ def measure(src, flux):
     )
 
 
-def build():
+def build(spot=False):
     led = AcuVivid()
     flux = Lab(Fluorescent(), order=2).sphere()
     data = [
@@ -37,6 +37,19 @@ def build():
         for d in [0.8, 0]
     ]
     data.append(measure(led, led.flux))
+    if spot:
+        from .halogen import Halogen
+
+        h = Halogen()
+        data.append(measure(h, h.flux))
+        gpu = np.loadtxt(ROOT / "experiments/incandescent/138-spot-lab/gpu.csv", delimiter=",")
+        data.append(
+            [
+                gpu[(gpu[:, 0] == g) & (gpu[:, 1] == m), 4:].mean(0).tolist()
+                for g in range(2)
+                for m in range(2)
+            ]
+        )
     here = Path(__file__).parent
     base = (here / "panel.html").read_text(encoding="utf8")
     graph = base.split("/*GRAPH_BEGIN*/")[1].split("/*GRAPH_END*/")[0]
@@ -47,11 +60,15 @@ def build():
         .replace("/*GRAPH*/", graph)
         .replace("/*DATA*/", json.dumps(data, allow_nan=False))
     )
-    page = ROOT / "renderer/output137/index.html"
+    page = ROOT / ("renderer/output138" if spot else "renderer/output137") / "index.html"
     page.parent.mkdir(exist_ok=True)
     page.write_text(html, encoding="utf8")
     print(page)
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--spot", action="store_true")
+    build(parser.parse_args().spot)

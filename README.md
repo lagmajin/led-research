@@ -170,6 +170,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 136 | [キセノン閃光のゲート測光](experiments/discharge/136-xenon-gated-photometry/note.md) | 短い観測から積算照度を復元できるか | A+B+D+E | 既知2時定数と未知背景なら無雑音3ゲートで復元 |
 | 137 | [蛍光管とLEDの測光](experiments/fluorescent/137-tube-lab/note.md) | 器具配光と管端の暗さ | A+B+D+E | 器具3621.109 lm、3席目は係数0.8でも+51.130 lx |
 | 137 | [キセノンの観測雑音](experiments/discharge/137-xenon-noisy-gates/note.md) | ゲート数と検出力 | A+C+D | 試した中で4ゲートの理論SDが最小 |
+| 138 | [GU10仮想測光](experiments/incandescent/138-spot-lab/note.md) | 出射位置と方向は独立にできるか | A+B+D+E | 配光137.711 lm、位置交換比で5 cmの追跡照度+34.361% |
+| 138 | [キセノン不等幅ゲート](experiments/discharge/138-xenon-unequal-gates/note.md) | 読み出し4回の配分 | A+C+D | 合成条件で時定数ずれ検出率6.41→30.55% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |

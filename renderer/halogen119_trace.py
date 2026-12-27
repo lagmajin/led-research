@@ -32,7 +32,7 @@ def build_scene(folder,facets,tilt,small,leads,glass):
     shapes={x.id():x for x in scene.shapes()};return scene,shapes['mirror'],shapes.get('capsule')
 
 
-def trace_chunk(scene,mirror,capsule,pos,direction,random_seed=11901,max_events=64):
+def trace_chunk(scene,mirror,capsule,pos,direction,random_seed=11901,max_events=64,*,with_exit=False):
     n=len(pos);p=mi.Point3f(pos[:,0],pos[:,1],pos[:,2]);d=mi.Vector3f(direction[:,0],direction[:,1],direction[:,2])
     active=dr.full(mi.Bool,True,n);exited=dr.full(mi.Bool,False,n);mirror_depth=dr.zeros(mi.UInt32,n);glass_depth=dr.zeros(mi.UInt32,n);step=dr.zeros(mi.UInt32,n);out=dr.zeros(mi.Vector3f,n)
     # Explicit independent values for each lane and interaction, on GPU.
@@ -63,7 +63,12 @@ def trace_chunk(scene,mirror,capsule,pos,direction,random_seed=11901,max_events=
     p,d,active,exited,mirror_depth,glass_depth,step,out=dr.while_loop((p,d,active,exited,mirror_depth,glass_depth,step,out),cond,body,mode='symbolic',max_iterations=max_events)
     dr.eval(exited,active,mirror_depth,glass_depth,out);mask=np.asarray(exited)
     dirs=np.stack((np.asarray(out.x)[mask],np.asarray(out.y)[mask],np.asarray(out.z)[mask]),axis=1)
-    return dirs,np.asarray(mirror_depth)[mask],np.asarray(glass_depth)[mask],int(np.count_nonzero(np.asarray(active)))
+    result=dirs,np.asarray(mirror_depth)[mask],np.asarray(glass_depth)[mask],int(np.count_nonzero(np.asarray(active)))
+    if with_exit:
+        # p is frozen at the last vertex when the ray escapes toward z=0.
+        last=np.asarray(p).T[mask].astype(float)
+        return (*result,last[:,:2]-last[:,2:]*dirs[:,:2]/dirs[:,2:])
+    return result
 
 
 def main():

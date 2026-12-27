@@ -2,23 +2,52 @@
 <title>137 · 蛍光灯とLED</title><style>/*STYLE*/</style>
 <header><div><small>LIGHT LAB　 /　137</small><h1>蛍光灯と LED の測光比較</h1></div>
 <select id="model" aria-label="蛍光灯"><option>器具開口</option><option>裸管</option></select></header>
-<div class="pair"><b>蛍光灯　EL_NL_FL</b><em>LED　AcuVivid（破線）</em><select id="norm" aria-label="光束"><option>各 1,000 lm</option><option>元の光束</option></select></div>
+<div class="pair"><b id="first">蛍光灯　EL_NL_FL</b><em id="second">LED　AcuVivid（破線）</em><select id="norm" aria-label="光束"><option>各 1,000 lm</option><option>元の光束</option></select></div>
 <section><article>光束　lm<strong id="lm"></strong></article><article>正面平均輝度　cd/m²<strong id="lv"></strong></article><article>中央照度　lx<strong id="lux"></strong></article></section>
 <main><article><h2>光束あたりの分光分布　<small>µW / lm / nm</small></h2><svg id="s" viewBox="0 0 480 198"></svg><label>波長　<b id="nm"></b><input id="wave" type="range" min="360" max="830" value="546"></label><p id="xy"></p></article>
 <article><h2>長手方向の光度　<small>cd</small></h2><svg id="g" viewBox="0 0 480 198"></svg><label>鉛直角　<b id="deg"></b><input id="angle" type="range" min="0" max="89" value="30"></label><p>裸管はランバート円筒、器具は Philips LVW1067900 の配光。</p></article>
 <article class="wide"><h2>長手方向の照度　<small>横軸 cm　 /　縦軸 lx</small></h2><label>端部の減光率　<b id="pct"></b><input type="range" id="depth" min="0" max="80" value="80"></label><label>開口面・管軸からの距離　<b id="height"></b><input id="dist" type="range" min="0" max="5" value="1"></label>
-<svg id="e" viewBox="0 0 960 184"></svg><label>測点　<b id="pos"></b><input id="x" type="range" min="0" max="180" value="163"></label></article></main>
+<svg id="e" viewBox="0 0 960 184"></svg><label>測点　<b id="pos"></b><input id="x" type="range" min="0" max="180" value="163"></label></article><article hidden id="gpu" class="wide"><h2>GPU 光線追跡　固定発光量 234.925 lm</h2>
+<label>反射鏡の寄与 <input style="width:auto" id="mirror" type="checkbox" checked></label>　<label>ガラス <input style="width:auto" id="glass" type="checkbox" checked></label>
+<p>上段とは独立した仮想内部形状。半角5°の円板平均を比較。反射鏡オフでは鏡面に当たった光路を除外。</p>
+<div class="pair"><div>前方光束<strong id="phi"></strong></div><div>追跡した出射位置<strong id="trace"></strong></div><div>位置を入れ替え<strong id="perm"></strong></div><div>一様に再配置<strong id="shuffle"></strong></div></div></article></main>
 <footer>端部減光は両端 6 cm で最大 80% 減とした仮説。分光と器具配光の同一個体性は未確認。LED とは寸法も異なります。<br><a href="https://doi.org/10.5281/zenodo.5919054">Clotilde Pierson, 2022 · CC BY 4.0</a>　/　SIRS AcuVivid UL 11714176.22</footer>
 <script>
 const data=/*DATA*/, $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})
 /*GRAPH*/
+const spot=data.length===7
+if(spot){
+ document.title='138 · GU10'
+ document.querySelector('header small').textContent='LIGHT LAB　 /　138'
+ document.querySelector('h1').textContent='ハロゲンスポットの測光比較'
+ $('first').textContent='Gamma GU10　35 W'
+ $('model').innerHTML='<option>LED と比較</option><option>蛍光灯器具と比較</option>'
+ $('model').setAttribute('aria-label','比較対象')
+ $('depth').parentNode.hidden=true
+ $('gpu').hidden=false
+ $('dist').max=4
+ $('x').value=90
+ $('norm').selectedIndex=1
+ $('g').parentNode.querySelector('p').textContent='GU10 は方位平均配光を直径42 mmの等価開口に分配。'
+ document.querySelector('footer').insertAdjacentHTML('afterbegin','<a href="https://olino.org/blog/us/articles/2009/04/09/35w-gu10-halogen-light-spot/">OliNo GU10</a>　分光図を10 nm刻みで読み取り。<br>')
+}
 function update(){
- const j=$('model').selectedIndex*2, a={...data[j]},b=data[4],i=+$('dist').value,x=+$('x').value,t=+$('angle').value,w=+$('wave').value-360
+ const j=spot?0:$('model').selectedIndex*2, a={...data[j]},b=data[spot&&$('model').selectedIndex?0:4],i=+$('dist').value,x=+$('x').value,t=+$('angle').value,w=+$('wave').value-360
+ if(!spot){
  const d=+$('depth').value/100,k=.04/(j?1.45:1.462)
  $('pct').textContent=$('depth').value+' %'
  const mix=d/.8*(1-.8*k)/(1-d*k)
  a.curves=a.curves.slice()
  a.curves[i]=a.curves[i].map((y,n)=>mix*y+(1-mix)*data[j+1].curves[i][n])
+ } else {
+   Object.assign(a,data[5])
+   $('second').textContent=($('model').selectedIndex?'蛍光灯器具':'LED')+'（破線）'
+   const row=data[6][2*Number($('glass').checked)+Number($('mirror').checked)]
+   $('phi').textContent=fmt(row[0])+' lm'
+   $('trace').textContent=fmt(row[i+2])+' lx'
+   $('perm').textContent=fmt(row[i+12])+' lx'
+   $('shuffle').textContent=fmt(row[i+7])+' lx'
+ }
  const scale=v=>$('norm').selectedIndex?1:1000/v.flux
  function pair(id,f,label='',k=scale){$(id).innerHTML=label+fmt(f(a)*k(a))+' <em> / '+fmt(f(b)*k(b))+'</em>'}
  pair('lm',v=>v.flux);pair('lv',v=>v.lv);pair('lux',v=>v.curves[i][90])
