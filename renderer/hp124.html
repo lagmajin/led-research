@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>CIE HP 124</title>
+<style>body{background:#171717;color:#eee;font:16px sans-serif;text-align:center}button{margin:4px;padding:10px}button[aria-pressed=true]{background:#ffc05c}img{width:min(100%,1920px)}</style>
+<p>同一露出　3,000 lm × 4　256 spp　数字キー 1–5 で切替</p>
+<nav></nav><img alt="オフィスの分光レンダリング">
+<script>
+const labels=['標準高圧Na','演色改善高圧Na','メタルハライド','メタルハライド','メタルハライド'];
+function show(i){
+ document.querySelector('img').src='output124/hp'+i+'.png';
+ document.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k+1===i));
+}
+labels.forEach((s,k)=>{
+ const b=document.createElement('button');
+ b.textContent='HP'+(k+1)+' '+s;
+ b.onclick=()=>show(k+1);
+ document.querySelector('nav').append(b);
+});
+onkeydown=e=>{if(/^[1-5]$/.test(e.key))show(+e.key)};
+show(1);
+</script>

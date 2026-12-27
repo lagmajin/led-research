@@ -152,6 +152,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 104 | [天板と近接ガラス](experiments/simulation/104-close/note.md) | 木部の反射と接写でのノイズ | C + E | 木部の極端な反射を抑え、瓶は512 sppで差分ノイズが推定効果の約半分 |
 | 104 | [反射対の統合](experiments/vision/104-glint/note.md) | 一峰なら統合できるか | B + D + E | 仮想眼で一峰でも単一ガウス化の誤差は1.25 mで15.77% |
 | 111 | [分光デバッグパス](experiments/simulation/111-spectral-debug/note.md) | 画素の帯域別放射を保存しRGBと照合できるか | A + C + E | 広域帯域の和の相対RMS差6.88069832e-08、灯面の590 nmピークを確認 |
+| 124 | [高圧放電灯5種](experiments/discharge/124-hp/note.md) | 同光束で赤面は揃うか | A+D+E | HP1/2で117.031/246.793 lm |
+| 124 | [蝋燭2灯](experiments/combustion/124-flame-pair/note.md) | 中点で代用できるか | B+E | 中心1%境界0.61288112 m |
 | 123 | [カメラ光路の条件付き分割](experiments/simulation/123-conditional-splitting/note.md) | 前半を共有し後半を分割して期待値を保てるか | A + B + C + E | 固定の抽象予算で分割1/4の解析RMSE0.004471689/0.002778323 |
 | 123 | [OLEDの二成分劣化](experiments/oled/123-independent-test/note.md) | 混合劣化を単一指数で表せるか | A + B + D + E | 仮想条件2000 hで単一指数は22.761032614%過小 |
 | 122 | [同心球殻の内部反射と遮蔽](experiments/simulation/122-concentric-shell/note.md) | 中心点光源で曲面の内部反射を省けるか | A + B + C + D | 反対方向への脱出率0.063292654、遮蔽ありの脱出率0.973310768 |
