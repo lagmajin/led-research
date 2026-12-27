@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>132　紅茶の光路</title>
+<style>body{background:#10151c;color:#eee;font:16px system-ui;margin:3vw}select,a{font:inherit;color:#efc383;background:#192330;padding:6px}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}img,canvas{width:100%;display:block;margin:12px 0}section{min-width:0}canvas{image-rendering:pixelated}</style>
+<h1>紅茶の光路　／　1920 × 1080</h1>
+<select id="time"><option>30</option><option>60</option></select> 秒枠　
+<select id="mode"><option value="raw">未除去</option><option value="photo">現像</option><option value="diff">分割差</option></select>
+<p>上は全景、下は液面付近の拡大。画像クリックで原寸。分割差は線形 Y の絶対差を共通の asinh 圧縮で表示。</p>
+<main></main>
+<h2>光路別の寄与　／　左 A・右 C</h2>
+<p>上から外面反射のみ、内部反射なしの往復、通常の内部反射あり、全反射あり。共通尺度。CSV は吸収・打ち切り確率を除いた別の幾何追跡。</p>
+<main id="maps"></main>
+<script>
+const prefix='output128/r132-'
+for(const key of ['B','E']){
+ const s=document.createElement('section')
+ document.querySelector('main').append(s)
+ s.innerHTML='<select></select><a><img></a><canvas width="240" height="80"></canvas>'
+ const sel=s.firstChild,img=s.querySelector('img')
+ for(const [id,label] of Object.entries({A:'通常',B:'前回',C:'狭角',P:'通常＋広域追加',D:'狭角＋広域追加',E:'狭角＋液面集中・分光MIS'}))sel.add(new Option(id+'　'+label,id))
+ sel.value=key
+ const update=()=>{img.parentNode.href=img.src=prefix+time.value+sel.value+'-'+mode.value+'.png'}
+ img.onload=()=>s.lastChild.getContext('2d').drawImage(img,950,704,240,80,0,0,240,80)
+ for(const el of [sel,time,mode])el.addEventListener('change',update)
+ update()
+}
+for(const k of 'AC')maps.innerHTML+='<section><img src="'+prefix+'path-'+k+'.png"><a href="'+prefix+'trace-'+k+'.csv">'+k+' 光路 CSV</a></section>'
+</script></html>

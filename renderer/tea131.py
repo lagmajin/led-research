@@ -9,7 +9,9 @@ from candle128 import mi, folder
 import drjit as dr
 
 
-def register(center, level, mix):
+def register(center, level, mix, name="guide131", profile=None):
+    narrow, wide, fraction = profile or (0.00045, 0.018, 0.78)
+
     class Guide(mi.BSDF):
         def __init__(self, p):
             super().__init__(p)
@@ -35,8 +37,8 @@ def register(center, level, mix):
 
         def proposal(self, d, wo):
             z = dr.dot(d, wo)
-            return dr.select(z >= 0.99955, 0.78 / (2 * np.pi * 0.00045), 0.0) + dr.select(
-                z >= 0.982, 0.22 / (2 * np.pi * 0.018), 0.0
+            return dr.select(z >= (1 - narrow), fraction / (2 * np.pi * narrow), 0.0) + dr.select(
+                z >= (1 - wide), (1 - fraction) / (2 * np.pi * wide), 0.0
             )
 
         def sample(self, ctx, si, s, u, active=True):
@@ -45,7 +47,7 @@ def register(center, level, mix):
             b, w = self.inner.sample(
                 ctx, si, dr.clip((s - p) / (1.0 - p), 0.0, 0.99999994), u, active & ~pick
             )
-            size = dr.select(s < 0.78 * p, 0.99955, 0.982)
+            size = dr.select(s < fraction * p, (1 - narrow), (1 - wide))
             v = mi.Frame3f(d).to_world(mi.warp.square_to_uniform_cone(u, size))
             wo = dr.select(pick, v, b.wo)
             f, q = self.inner.eval_pdf(ctx, si, wo, active & pick)
@@ -73,7 +75,7 @@ def register(center, level, mix):
         def to_string(self):
             return "RefractedGuide[]"
 
-    mi.register_bsdf("guide131", lambda p: Guide(p))
+    mi.register_bsdf(name, lambda p: Guide(p))
 
 
 def build(a):
@@ -103,9 +105,10 @@ def build(a):
             from brush131 import polish
 
             polish(metal)
-    if a.mix:
-        register(center, level, a.mix)
-        cup["bsdf"] = dict(type="guide131", original=cup["bsdf"])
+    if a.mix or getattr(a, "explicit_cup", False):
+        plugin = getattr(a, "guide_name", "guide131")
+        register(center, level, a.mix, plugin, getattr(a, "profile", None))
+        cup["bsdf"] = dict(type=plugin, original=cup["bsdf"])
     if getattr(a, "macro", False):
         target = [0.141, -0.145, 0.006]
         eye = [0.155, -0.297, 0.129]
