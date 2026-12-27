@@ -95,7 +95,7 @@ N = 128
 M = 360
 
 
-def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360, horizon="median"):
+def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360, horizon="median", acceptance_model=None):
     def time_delta(f):
         a, b, c = map(int, f.name.split("_")[4].split(".")[0].split("-"))
         return abs(a * 3600 + b * 60 + c - h * 3600)
@@ -117,7 +117,7 @@ def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_
     valid = grid > 0
     if exclude is None:
         exclude = day == 12 and h in (9,12,14)
-    if exclude:
+    if exclude and acceptance_model is None:
         valid &= cosine < np.cos(np.radians(mask))
     # Replace missing horizon and solar cap by the median at that elevation.
     bins = np.nanmedian(np.where(valid, grid, np.nan), axis=1)
@@ -126,7 +126,7 @@ def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_
         z = np.arange(N)[:, None]
         upper = np.minimum.accumulate(np.where(valid, z, N)[::-1], axis=0)[::-1]
         use = (grid <= 0) & (mu < .25) & (upper < N)
-        if exclude:
+        if exclude and acceptance_model is None:
             use &= cosine < np.cos(np.radians(mask))
         neighbor = np.take_along_axis(grid, np.minimum(upper, N-1), axis=0)
         grid = np.where(use, neighbor, grid)
@@ -134,6 +134,12 @@ def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_
     elif horizon != "median":
         raise ValueError("horizon must be median or upper")
     grid = np.where(valid, grid, bins[:, None])
+    if exclude and acceptance_model is not None:
+        # Split first, then restore the measured diffuse horizontal level.
+        response = acceptance_model(np.arccos(np.clip(cosine, -1, 1)))
+        if not np.all((response >= 0) & (response <= 1)):
+            raise ValueError("invalid angular response")
+        grid *= 1 - response
     grid /= 2 * np.mean(grid * mu)
     assert np.isfinite(grid).all()
     return grid
