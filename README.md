@@ -204,6 +204,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 153 | [キセノンの合否検定](experiments/discharge/153-xenon-robust/note.md) | 全隣接相関の合否だけなら測定を減らせるか | A+B+C+D | 反転ゼロの固定回数で42→27回 |
 | 154 | [受光器の縁](experiments/radiometry/154-rim/note.md) | 席2の誤差は同軸遮光で消えるか | A+B+D+E | 2 mm仮説は弱い直射の6日全てで悪化 |
 | 154 | [キセノン逐次判定](experiments/discharge/154-xenon-sequence/note.md) | 途中で測定を打ち切れるか | A+B+C+D | 合成良品で平均512→298回 |
+| 155 | [受光器の片側遮光](experiments/radiometry/155-side/note.md) | 窓と側板は別々に扱えるか | A+B+D+E | 半影で可視率の積が最大4.33ポイント過大 |
+| 155 | [キセノンの反転見逃し](experiments/discharge/155-xenon-error/note.md) | 見逃しを含む逐次検定は可能か | A+B+C+D | 合成条件で誤合格37.58→4.05% |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
