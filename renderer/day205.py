@@ -12,11 +12,14 @@ from day141 import solar
 archive = np.loadtxt(out / "archive.csv", delimiter=",")
 split = __name__ == "__main__" and "--split-regions" in sys.argv
 half = __name__ == "__main__" and "--half-depth" in sys.argv
-forward = __name__ == "__main__" and "--forward" in sys.argv
+sync = __name__ == "__main__" and "--sync" in sys.argv
+forward = sync or __name__ == "__main__" and "--forward" in sys.argv
 if sum((half, split, forward)) > 1:
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "208-days"
+    "209-sync"
+    if sync
+    else "208-days"
     if forward
     else "207-half"
     if half
@@ -100,8 +103,29 @@ def fit(target):
     return high
 
 
+if sync:
+    from day140_fetch import root
+
+    raw = {
+        r[:16]: list(map(float, r.split(",")[1:3]))
+        for r in next(
+            root.glob("Data/Measurements/SkyIrradiance/Raw_csv-txt/DL_NL*.csv")
+        )
+        .read_text()
+        .splitlines()[1:]
+    }
+    weather = []
+    for i, day, h, *w in keys:
+        dew = old.record("DewPointTemperature", int(day), h)[0]
+        for dt in range(-4, 5):
+            t = round(h * 60) + dt
+            B, D = raw[f"{int(day):02}/03/2020 {t // 60:02}:{t % 60:02}"]
+            weather.append([i, dt, B, D, *old.perez(w[2], D, max(0, B), dew)])
+    np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
-    [0, 50, 100]
+    [100]
+    if sync
+    else [0, 50, 100]
     if forward
     else ["mid", "sky0", "sky50", "sky100"]
     if half
@@ -109,7 +133,7 @@ for key in (
     if split
     else [0, -50, 50]
 ):
-    sky_only = half and key != "mid"
+    sky_only = sync or half and key != "mid"
     margin = 50 if split or half or forward else key
     for meters in [True] if sky_only else [False, True]:
         sc, u = setup(0.08, meters)
