@@ -48,7 +48,7 @@ class Facet(mi.Texture):
         return dr.lerp(r, dr.minimum(r, 0.095), self.field(si.p)[2])
 
 
-def apply(scene):
+def apply(scene, glass_only=False):
     counts = [0, 0]
     for key, obj in scene.items():
         if not isinstance(obj, dict) or obj.get("type") != "shapegroup":
@@ -59,7 +59,7 @@ def apply(scene):
                 type="normalmap", normalmap=Facet(True), bsdf=dry["bsdf"]
             )
             counts[0] += 1
-        if key.startswith(("asset0_", "asset3_")):
+        if not glass_only and key.startswith(("asset0_", "asset3_")):
             m = obj["shape"]["bsdf"]
             while "bsdf" in m:
                 if m["type"] == "normalmap":
@@ -68,7 +68,7 @@ def apply(scene):
             if m["type"] == "principled":
                 m["roughness"] = Facet(False, m["roughness"], True)
                 counts[1] += 1
-    assert counts == [4, 4], counts
+    assert counts == [4, 0 if glass_only else 4], counts
 
 
 def diagnostic(scene, path):

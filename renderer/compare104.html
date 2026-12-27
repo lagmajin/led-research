@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<title>104 木部と瓶の反射</title>
+<style>
+body{background:#121417;color:#eee;font:15px system-ui;margin:0}
+header{position:sticky;top:0;left:0;background:#212328;padding:12px}
+select,button{background:#36383e;color:white;padding:6px;border:0;margin:3px;border-radius:3px}
+img{width:100%;cursor:zoom-in}img.zoom{width:1920px;cursor:zoom-out}
+small{color:#ceccc0}
+</style>
+<header><b>104　反射と撮影光学</b>　
+<select id="subject"><option>全景 256 spp</option><option>瓶の近接</option></select>
+<select id="material"></select>
+<select id="spp"><option>512</option><option>256</option></select>
+<select id="lens"><option value="raw">光学なし</option><option value="core">点像のみ</option><option selected value="full">点像＋内部散乱</option><option value="diff">材質差分（光学なし）</option></select>
+<button id="toggle">基準と切替 [空白]</button><br>
+<small id="info"></small></header>
+<img id="photo" alt="店舗の比較画像">
+<script>
+const [subject,material,spp,lens]=document.querySelectorAll('select')
+const photo=document.querySelector('img')
+function draw(){
+ const close=subject.selectedIndex
+ const diff=lens.value==='diff'
+ if(diff){spp.value='512';if(!material.selectedIndex)material.selectedIndex=1}
+ spp.hidden=!close;spp.disabled=diff
+ photo.src=material.value+(close?spp.value:'256')+'-'+lens.value+'.png'
+ document.querySelector('small').textContent=diff?'対象面のみ。灰色が変化なし、白が増加、黒が減少。±0.001で飽和。':'クリックで等倍。露出固定、WB 3800 K。AMICAの測定フィットを画素単位で適用。'
+}
+function setup(){
+ material.innerHTML=(subject.selectedIndex?'<option value="plain">瓶 OFF</option><option value="glass">瓶 ON</option>':'<option value="base">基準</option><option value="old">前回の木部＋瓶</option><option value="wood">新しい木部＋瓶</option>')
+ material.selectedIndex=material.length-1;draw()
+}
+let last=1
+function flip(){if(lens.value==='diff')lens.value='raw'
+if(material.selectedIndex){last=material.selectedIndex;material.selectedIndex=0}
+else material.selectedIndex=Math.min(last,material.length-1)
+draw()}
+subject.onchange=setup;material.onchange=spp.onchange=lens.onchange=draw
+photo.onclick=()=>photo.classList.toggle('zoom')
+document.querySelector('button').onclick=flip
+onkeydown=e=>{if(e.code==='Space'){e.preventDefault();flip()}}
+setup()
+</script></html>

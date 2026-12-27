@@ -25,6 +25,9 @@ p.add_argument('--fixture96',nargs=10,type=float,help='ellipse count width heigh
 p.add_argument('--globe97',choices=['full','lut','neural','corrected'])
 p.add_argument('--globe98',choices=['full','lut','neural','corrected'])
 p.add_argument('--mix98',action='store_true')
+p.add_argument('--glass104',action='store_true')
+p.add_argument('--close104',action='store_true')
+p.add_argument('--wood104',action='store_true')
 p.add_argument('--probe103',action='store_true')
 p.add_argument('--glint103',action='store_true')
 p.add_argument('--shelf100',choices=['fold','focus','independent'],help='Angled shelf diffusers, optionally add 4 stratified (focus) or independent spp per 4 base spp on the shelf')
@@ -221,6 +224,17 @@ if a.shelf100:
   if a.batch not in (0,4) or a.spp<=0 or a.spp%4 or a.spp*a.passes>=4000000:p.error('focus uses 4 spp batches, fewer than 4M base samples')
   a.batch=4
   shelf_crop=crop_sensor(mi,scene,"independent" if a.shelf100=="independent" else "stratified")
+if a.close104 or a.wood104 or a.glass104:
+ if not a.shelf100 or a.glint103:p.error('104 requires --shelf100 without --glint103')
+ if a.close104:
+  scene['sensor']['to_world']=T.look_at(origin=[-1.48,3.80,1.50],target=[-1.62,4.70,1.515],up=[0,0,1])
+  scene['sensor']['fov']=47.
+ if a.glass104:
+  from facet103 import apply as facets104
+  facets104(scene,glass_only=True)
+ if a.wood104:
+  from wood104 import apply as finish104
+  finish104(scene)
 if a.glint103:
  if not a.shelf100:p.error('glint103 requires --shelf100')
  from facet103 import apply as facets103
