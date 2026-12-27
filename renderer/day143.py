@@ -69,10 +69,10 @@ def details(obj):
         )
 
 
-def prepare(mode, meters):
+def prepare(mode, meters, *, customize=None, suffix=""):
     color = Color()
     bands = patches()
-    tag = "color143" + str(mode) + str(int(meters))
+    tag = "color143" + str(mode) + str(int(meters)) + suffix
     register(mi, color, tag, asymmetric=True)
 
     def setup(obj):
@@ -80,6 +80,8 @@ def prepare(mode, meters):
         if mode >= 2:
             details(obj)
         obj["sky"]["type"] = tag
+        if customize is not None:
+            customize(obj)
 
     sc = d.scene(12, meters=meters, modify=setup)
     sky = mi.traverse(next(e for e in sc.emitters() if e.id() == "sky").nested)
