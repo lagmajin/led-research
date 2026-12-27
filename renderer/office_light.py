@@ -28,7 +28,7 @@ def intensity_np(v, theta_deg, phi_deg):
     p=np.abs((phi+180)%360-180); p=np.minimum(p,180-p)/90
     return ((1-p)*a+p*b)/v[0,0]
 
-def register(profile=None, name='office_measured_area', upward=False, cutoff=90.):
+def register(profile=None, name='office_measured_area', upward=False, cutoff=90., modulation=None):
     import mitsuba as mi
     import drjit as dr
     vals=read_profile() if profile is None else profile; v0=mi.Float(vals[0]/vals[0,0]); v1=mi.Float(vals[1]/vals[0,0])
@@ -52,18 +52,24 @@ def register(profile=None, name='office_measured_area', upward=False, cutoff=90.
             frac=dr.atan2(dr.abs(w.y),dr.abs(w.x))*(2./np.pi)
             # mu<epsilon evaluates to zero; no unintended backside emission.
             return dr.select(mu>max(1e-6,float(np.cos(np.deg2rad(cutoff)))),((1-frac)*a+frac*b)/dr.maximum(mu,1e-6),0.)
+        def factor(self,w,uv,wavelengths):
+            value=self.angular_factor(w)
+            if modulation is None:
+                return value
+            return value*modulation(w,uv,wavelengths)
         def eval(self, si, active):
-            return self.nested_emitter.eval(si,active)*self.angular_factor(si.to_world(si.wi))
+            return self.nested_emitter.eval(si,active)*self.factor(si.to_world(si.wi),si.uv,si.wavelengths)
         def sample_direction(self, it, sample, active):
             ds,weight=self.nested_emitter.sample_direction(it,sample,active)
-            return ds,weight*self.angular_factor(-ds.d)
+            return ds,weight*self.factor(-ds.d,ds.uv,it.wavelengths)
         def eval_direction(self,it,ds,active):
-            return self.nested_emitter.eval_direction(it,ds,active)*self.angular_factor(-ds.d)
+            return self.nested_emitter.eval_direction(it,ds,active)*self.factor(-ds.d,ds.uv,it.wavelengths)
         def pdf_direction(self,it,ds,active):
             return self.nested_emitter.pdf_direction(it,ds,active)
         def sample_ray(self,time,sample1,sample2,sample3,active):
             ray,weight=self.nested_emitter.sample_ray(time,sample1,sample2,sample3,active)
-            return ray,weight*self.angular_factor(ray.d)
+            uv=self._shape.sample_position(time,sample2,active).uv if modulation is not None else None
+            return ray,weight*self.factor(ray.d,uv,ray.wavelengths)
         def bbox(self):
             return self.nested_emitter.bbox()
         def to_string(self):

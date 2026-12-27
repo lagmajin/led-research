@@ -1,0 +1,17 @@
+<!doctype html><meta charset="UTF-8"><title>OLED 127</title>
+<style>body{background:#151515;color:#eee;text-align:center;font:16px sans-serif}button{padding:10px;margin:5px}button[aria-pressed=true]{background:#ffd590}img{width:min(100%,1920px)}#detail{width:min(100%,1170px)}</style>
+<p>OLED 試験室　65 lm ／ 1024 spp ／ 同一露出</p>
+<button>1 小型 30 mm</button><button>2 均一面</button><button>3 角度色</button><button>4 角度色＋面内むら</button>
+<br><img id="room" alt="室内"><section><p>発光面　低露出・3倍拡大</p><img id="detail" alt="パネル"></section>
+<script>
+function show(i){
+ const base='output127/'+['small','uniform','angle','oled'][i];
+ document.querySelector('#room').src=base+'.png';
+ document.querySelector('section').hidden=i===0;
+ if(i) document.querySelector('#detail').src=base+'-panel.png';
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+document.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(j));
+onkeydown=e=>{if(/^[1234]$/.test(e.key))show(+e.key-1)};
+show(3);
+</script>
