@@ -28,7 +28,7 @@ def measure(src, flux):
     )
 
 
-def build(spot=False):
+def build(spot=False, neon=False):
     led = AcuVivid()
     flux = Lab(Fluorescent(), order=2).sphere()
     data = [
@@ -50,6 +50,21 @@ def build(spot=False):
                 for m in range(2)
             ]
         )
+    if neon:
+        from .neon import Neon
+        from .window import daylight
+
+        for settings in [
+            dict(bend=False, dark=False, block=False, rho=0),
+            dict(bend=False, dark=False, rho=0),
+            dict(bend=False, rho=0),
+            dict(rho=0),
+            {},
+        ]:
+            tube = Neon(**settings)
+            data.append(measure(tube, tube.flux))
+        x = np.linspace(0.25, 5, 476)
+        data.append([[r.tolist() for r in daylight(x, a)] for a in [10, 20, 30, 40, 50, 60, 70]])
     here = Path(__file__).parent
     base = (here / "panel.html").read_text(encoding="utf8")
     graph = base.split("/*GRAPH_BEGIN*/")[1].split("/*GRAPH_END*/")[0]
@@ -60,7 +75,11 @@ def build(spot=False):
         .replace("/*GRAPH*/", graph)
         .replace("/*DATA*/", json.dumps(data, allow_nan=False))
     )
-    page = ROOT / ("renderer/output138" if spot else "renderer/output137") / "index.html"
+    page = (
+        ROOT
+        / ("renderer/output139" if neon else "renderer/output138" if spot else "renderer/output137")
+        / "index.html"
+    )
     page.parent.mkdir(exist_ok=True)
     page.write_text(html, encoding="utf8")
     print(page)
@@ -70,5 +89,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--spot", action="store_true")
-    build(parser.parse_args().spot)
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--neon", action="store_true")
+    choice.add_argument("--spot", action="store_true")
+    build(**vars(parser.parse_args()))

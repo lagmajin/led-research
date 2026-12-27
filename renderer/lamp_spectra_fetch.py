@@ -3,6 +3,7 @@ from pathlib import Path
 import urllib.request, hashlib, zipfile, csv, io, xml.etree.ElementTree as ET
 import numpy as np
 root=Path(__file__).resolve().parent/'local-data'
+root.mkdir(parents=True,exist_ok=True)
 items=[('getty-neon.xlsx','https://www.getty.edu/publications/neon/_assets/downloads/neon-appendix-4-gas-identification.xlsx','d55448dfb61b67a42b85d9718f3da8afb62d8b6f4315dfa8368e9a256f508da6'),('hdm-lamps.zip','https://www.hdm-stuttgart.de/open-film-tools/english/cinelight_spectra/OFTP_full-sample-package_v2.zip','0e47c994eca27e32217ba81705efd057b25ff9bf835bdd252540394d9fa30934')]
 for name,url,sha in items:
  p=root/name

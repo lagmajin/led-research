@@ -10,12 +10,33 @@
 <svg id="e" viewBox="0 0 960 184"></svg><label>測点　<b id="pos"></b><input id="x" type="range" min="0" max="180" value="163"></label></article><article hidden id="gpu" class="wide"><h2>GPU 光線追跡　固定発光量 234.925 lm</h2>
 <label>反射鏡の寄与 <input style="width:auto" id="mirror" type="checkbox" checked></label>　<label>ガラス <input style="width:auto" id="glass" type="checkbox" checked></label>
 <p>上段とは独立した仮想内部形状。半角5°の円板平均を比較。反射鏡オフでは鏡面に当たった光路を除外。</p>
-<div class="pair"><div>前方光束<strong id="phi"></strong></div><div>追跡した出射位置<strong id="trace"></strong></div><div>位置を入れ替え<strong id="perm"></strong></div><div>一様に再配置<strong id="shuffle"></strong></div></div></article></main>
+<div class="pair"><div>前方光束<strong id="phi"></strong></div><div>追跡した出射位置<strong id="trace"></strong></div><div>位置を入れ替え<strong id="perm"></strong></div><div>一様に再配置<strong id="shuffle"></strong></div></div></article>
+<article hidden class="wide" id="sunlab">
+<div class="pair"><h2>窓からの昼光　<small>机上面の照度 lx　 /　窓からの距離 m</small></h2><label>太陽高度 <select id="alt"><option>10°</option><option>20°</option><option>30°</option><option selected>40°</option><option>50°</option><option>60°</option><option>70°</option></select></label></div>
+<p>幅2 m、高さ1.5 m、下端は机上20 cm。窓正面の直射法線照度80,000 lx、均一天空の屋外水平面照度10,000 lx。実験71の角度別透過率を使用。室内反射は含みません。</p>
+<label><input style="width:auto" id="sunon" type="checkbox" checked> 直射日光</label>　<label><input style="width:auto" id="skyon" type="checkbox" checked> 天空光</label>
+<div class="pair"><div>直射<strong id="sun"></strong></div><div>天空<strong id="sky"></strong></div><div>合計<strong id="total"></strong></div></div>
+<svg id="day" viewBox="0 0 960 184"></svg><label>窓から <b id="meters"></b><input id="desk" type="range" min="0" max="475" value="75"></label>
+</article></main>
 <footer>端部減光は両端 6 cm で最大 80% 減とした仮説。分光と器具配光の同一個体性は未確認。LED とは寸法も異なります。<br><a href="https://doi.org/10.5281/zenodo.5919054">Clotilde Pierson, 2022 · CC BY 4.0</a>　/　SIRS AcuVivid UL 11714176.22</footer>
 <script>
 const data=/*DATA*/, $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})
 /*GRAPH*/
-const spot=data.length===7
+const spot=data.length===7,neon=data.length===11
+if(neon){
+ document.title='139 · ネオンと窓の昼光'
+ document.querySelector('header small').textContent='LIGHT LAB　 /　139'
+ document.querySelector('h1').textContent='ネオン管の測光比較'
+ $('first').textContent='透明赤色ネオン　15 mm × 2 本'
+ $('model').innerHTML='<option>LED と比較</option><option>蛍光灯器具と比較</option>'
+ $('model').setAttribute('aria-label','比較対象')
+ $('depth').parentNode.innerHTML='ネオンの条件 <select id="tube"><option>直管・干渉なし</option><option>＋ 相互遮蔽</option><option>＋ 電極暗部</option><option>＋ 曲げ歪み</option><option selected>＋ 相互反射</option></select>'
+ $('sunlab').hidden=false
+ $('norm').selectedIndex=1
+ $('x').value=113
+ $('g').parentNode.querySelector('p').textContent='ネオンは管形状から計算した配光。実測角度配光は未確認。'
+ document.querySelector('footer').innerHTML='<a href="https://www.getty.edu/publications/neon/resources/">Getty ネオン参照分光</a>　/　193 lm/m 基準。歪み、暗部、拡散反射率8%は仮定。蛍光灯は Pierson (2022) CC BY 4.0、LEDは SIRS AcuVivid。'
+}
 if(spot){
  document.title='138 · GU10'
  document.querySelector('header small').textContent='LIGHT LAB　 /　138'
@@ -32,8 +53,16 @@ if(spot){
  document.querySelector('footer').insertAdjacentHTML('afterbegin','<a href="https://olino.org/blog/us/articles/2009/04/09/35w-gu10-halogen-light-spot/">OliNo GU10</a>　分光図を10 nm刻みで読み取り。<br>')
 }
 function update(){
- const j=spot?0:$('model').selectedIndex*2, a={...data[j]},b=data[spot&&$('model').selectedIndex?0:4],i=+$('dist').value,x=+$('x').value,t=+$('angle').value,w=+$('wave').value-360
- if(!spot){
+ const j=spot||neon?0:$('model').selectedIndex*2, a={...data[j]},b=data[(spot||neon)&&$('model').selectedIndex?0:4],i=+$('dist').value,x=+$('x').value,t=+$('angle').value,w=+$('wave').value-360
+ if(neon){
+   Object.assign(a,data[5+$('tube').selectedIndex])
+   $('second').textContent=($('model').selectedIndex?'蛍光灯器具':'LED')+'（破線）'
+   const [sun,sky]=data[10][$('alt').selectedIndex],k=+$('desk').value
+   const u=+$('sunon').checked,v=+$('skyon').checked,sum=sun.map((n,j)=>n*u+sky[j]*v)
+   for(const [id,z] of [['sun',u*sun[k]],['sky',v*sky[k]],['total',sum[k]]])$(id).textContent=fmt(z)+' lx'
+   $('meters').textContent=fmt(.25+k/100)+' m'
+   graph('day',sum,.25,5,k,[.001])
+ } else if(!spot){
  const d=+$('depth').value/100,k=.04/(j?1.45:1.462)
  $('pct').textContent=$('depth').value+' %'
  const mix=d/.8*(1-.8*k)/(1-d*k)

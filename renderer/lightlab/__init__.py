@@ -79,6 +79,7 @@ class Lab:
             or not np.allclose(np.linalg.norm(self.normal, axis=1), 1)
         ):
             raise ValueError("invalid surface quadrature")
+        self.visible = getattr(source, "visible", None)
         self.fast = getattr(source, "luminance", None)
 
     def luminance(self, xyz, omega):
@@ -91,6 +92,8 @@ class Lab:
         """Directional spectroradiometer, W/(sr nm)."""
         w = unit(omega)[..., None, :]
         projected = np.maximum((self.normal * w).sum(-1), 0) * self.area
+        if self.visible:
+            projected *= self.visible(w)
         le = self.source.radiance(self.pos, w, np.asarray(nm), self.state)
         return (le * projected[..., None]).sum(-2)
 
@@ -98,6 +101,8 @@ class Lab:
         """Return intensity (cd) and projected average luminance (cd/m²)."""
         w = unit(omega)[..., None, :]
         a = np.maximum((self.normal * w).sum(-1), 0) * self.area
+        if self.visible:
+            a *= self.visible(w)
         i = (self.luminance(self.pos, w) * a).sum(-1)
         ap = a.sum(-1)
         return i, np.divide(i, ap, out=np.full_like(i, np.nan), where=ap > 1e-14 * self.area.sum())
@@ -128,6 +133,8 @@ class Lab:
         delta = q[..., None, :] - self.pos
         w = unit(delta)
         source = np.maximum(0, (w * self.normal).sum(-1))
+        if self.visible:
+            source *= self.visible(w, np.linalg.norm(delta, axis=-1))
         sensor = np.maximum(0, -(w * n[..., None, :]).sum(-1))
         return (self.luminance(self.pos, w) * source * sensor * self.area / (delta * delta).sum(-1)).sum(
             -1
