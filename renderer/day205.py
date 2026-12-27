@@ -11,7 +11,10 @@ from day141 import solar
 
 archive = np.loadtxt(out / "archive.csv", delimiter=",")
 split = __name__ == "__main__" and "--split-regions" in sys.argv
-out = out.parent / ("206-split" if split else "205-depth")
+half = __name__ == "__main__" and "--half-depth" in sys.argv
+if half and split:
+    raise ValueError("choose one experiment")
+out = out.parent / ("207-half" if half else "206-split" if split else "205-depth")
 keys = []
 for day, t, dni, *_ in archive:
     if 810 <= t <= 1014 and dni > 300:
@@ -88,9 +91,12 @@ def fit(target):
     return high
 
 
-for key in [1, 2, 0] if split else [0, -50, 50]:
-    margin = 50 if split else key
-    for meters in [False, True]:
+for key in (
+    ["mid", "sky0", "sky50", "sky100"] if half else [1, 2, 0] if split else [0, -50, 50]
+):
+    sky_only = half and key != "mid"
+    margin = 50 if split or half else key
+    for meters in [True] if sky_only else [False, True]:
         sc, u = setup(0.08, meters)
         with TemporaryDirectory() as temp:
             day169_render.exp = Path(temp)
@@ -113,11 +119,16 @@ for key in [1, 2, 0] if split else [0, -50, 50]:
             scales = fit(target)
             if split:
                 scales[(np.array([1, 2]) & key) == 0] = 1
+            if half:
+                fraction = int(key[3:]) / 100 if sky_only else 0.5
+                scales[1] = 1 + fraction * (scales[1] - 1)
             sp, diff = d.atmosphere(d.nm, w[2], 0)
             _, D, B = old.record("SkyIrradiance", day, h)
             sky_lux, beam = old.perez(
                 w[2], D, max(B, 0), old.record("DewPointTemperature", day, h)[0]
             )
+            if sky_only:
+                beam = 0.0
             if meters:
                 base = old.prev.sky(day, h, exclude=True, center=tuple(center))
                 sun["to_world"] = d.T.look_at(
