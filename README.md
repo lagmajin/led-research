@@ -218,6 +218,8 @@ LED・蛍光灯・ネオン・白熱灯などの発光体を、3DCG の光源と
 | 160 | [キセノン参照器の誤差](experiments/discharge/160-xenon-reference/note.md) | 参照器の見逃しに耐えられるか | A+B+C+D | 合成で見逃し15%以内なら監査394回で誤合格5%以下 |
 | 161 | [撮像ぼけと直射](experiments/radiometry/161-blur/note.md) | 画素差で影位置を評価できるか | A+B+D+E | RGB最小で影位置悪化、背景変更だけの照度MAE下限3185 lx |
 | 161 | [キセノン校正](experiments/discharge/161-xenon-calibration/note.md) | 参照器の校正込みで節約できるか | A+B+C+D | 参照646→579回、総閃光は増加 |
+| 162 | [天空HDRと分平均](experiments/radiometry/162-sky/note.md) | 天空だけで日射を選べるか | A+B+D+E | 11日は改善、他6日で2507→2819 lx |
+| 162 | [キセノン群内抽選](experiments/discharge/162-xenon-cluster/note.md) | 見逃しの集中に耐えるか | A+B+C+D | 独立群内抽選で誤合格5%以下、総閃光1144回 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
