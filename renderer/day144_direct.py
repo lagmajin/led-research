@@ -4,12 +4,18 @@ from day144 import prev, mi, old, np, prepare, out, train, test
 from lightlab import WEIGHTS
 
 
+from functools import lru_cache
+
+@lru_cache(None)
+def table_data():
+    return np.loadtxt(prev.d.find("*Glazing.usr"), skiprows=22)
+
 def trans(mu):
     n = 1.52
     ct = np.sqrt(1 - (1 - mu**2) / n**2)
     R = 0.5 * (((mu - n * ct) / (mu + n * ct)) ** 2 + ((n * mu - ct) / (n * mu + ct)) ** 2)
     R0 = ((n - 1) / (n + 1)) ** 2
-    table = np.loadtxt(prev.d.find("*Glazing.usr"), skiprows=22)
+    table = table_data()
     T0 = np.interp(prev.d.nm, 1000 * table[:, 0], table[:, 1])
     T = ((1 - R) / (1 + R)) ** 2 * (T0 * ((1 + R0) / (1 - R0)) ** 2) ** (1 / ct)
     assert np.all((T >= 0) & (T <= 1))

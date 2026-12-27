@@ -69,7 +69,7 @@ def details(obj):
         )
 
 
-def prepare(mode, meters, *, customize=None, suffix=""):
+def prepare(mode, meters, *, customize=None, suffix="", source=old.inputs):
     color = Color()
     bands = patches()
     tag = "color143" + str(mode) + str(int(meters)) + suffix
@@ -88,10 +88,10 @@ def prepare(mode, meters, *, customize=None, suffix=""):
     sun = mi.traverse(next(e for e in sc.emitters() if e.id() == "sun"))
 
     def update(h, day=7):
-        diff, beam, w = old.inputs(day, h)
+        diff, beam, w = source(day, h)
         g, D, B = old.record("SkyIrradiance", day, h)
         a = old.prev.sky(day, h, exclude=B > 100)
-        if mode != 0:
+        if mode != 0 and not (mode == 4 and w[0] <= 0):
             fixed, b0, _ = old.prev.data(day, h)
             fixed = old.prev.split(fixed, b0, w)[0]
             f = np.clip(D / g, 0, 1)

@@ -111,7 +111,7 @@ def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_
     x = center[0] + radius * np.cos(angle)
     y = center[1] + radius * np.sin(angle)
     grid = cv2.remap(raw, x.astype("f"), y.astype("f"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-    s = data(day, h)[2]
+    s = solar(h, date=f"2020-03-{day:02}")
     t = np.sqrt(1 - mu**2)
     cosine = t * (np.cos(phi) * s[0] + np.sin(phi) * s[1]) + mu * s[2]
     valid = grid > 0
