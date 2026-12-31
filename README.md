@@ -58,6 +58,8 @@
 
 | # | 対象 | 問い | 分類 | 結論 |
 |---|---|---|---|---|
+| 214 | [LEDの物体色](experiments/led/214-object-colour/note.md) | 赤バンド追加で全色改善するか | E + D | 平均ΔE00はLuxeonで1.07921→0.56590、YAGで0.12261→0.12473 |
+| 213 | [天空の遮蔽](experiments/radiometry/213-sky-horizon/note.md) | 同じ立体角なら照度損失も同じか | A + D | 等輝度天空の半分を水平線から隠すと水平面照度損失は25〜50% |
 | 01 | [白熱灯](experiments/incandescent/01-incandescent-blackbody/note.md) | 定数放射率は色を変えるか。調光で色はどう動くか。3 波長サンプルで足りるか | A + E | 定数 ε は色度を変えない (差 5.55e-17)。調光は T = T0 p^(1/4) で赤くなる。3 波長は色度差 0.0264 で粗い |
 | 02 | [蛍光灯](experiments/fluorescent/02-fluorescent-metamerism/note.md) | XYZ を一致させた蛍光灯と黒体で物体色は同じか | D | 同じ XYZ (差 5.55e-17) でも平均 ΔE*ab 18.6、最大 31.6 ずれる (メタメリズム) |
 | 03 | [LED](experiments/led/03-led-phosphor-pwm/note.md) | 2 成分モデル・PWM 調光・波長シフト・ストークス損失 | E + A | 非対称バンド 1 本で RMS 2.6% (対称は 12.6%)。PWM は色度不変 (0)。+5 nm シフトで色度差 0.0056。損失 18.9% |
