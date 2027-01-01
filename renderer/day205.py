@@ -18,13 +18,21 @@ angular = neighbors or __name__ == "__main__" and "--angular" in sys.argv
 sync = __name__ == "__main__" and "--sync" in sys.argv
 adaptive = __name__ == "__main__" and "--adaptive" in sys.argv
 motion = adaptive or __name__ == "__main__" and "--motion" in sys.argv
+reflected = __name__ == "__main__" and "--reflected" in sys.argv
 forward = (
-    motion or angular or sync or __name__ == "__main__" and "--forward" in sys.argv
+    reflected
+    or motion
+    or angular
+    or sync
+    or __name__ == "__main__"
+    and "--forward" in sys.argv
 )
-if sum((half, split, forward)) > 1 or sum((angular, sync, motion)) > 1:
+if sum((half, split, forward)) > 1 or sum((angular, sync, motion, reflected)) > 1:
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "212-motion"
+    "215-reflected"
+    if reflected
+    else "212-motion"
     if motion
     else "211-neighbors"
     if neighbors
@@ -155,7 +163,7 @@ if sync:
     np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
     [100]
-    if angular or sync or motion
+    if reflected or angular or sync or motion
     else [0, 50, 100]
     if forward
     else ["mid", "sky0", "sky50", "sky100"]
@@ -166,7 +174,9 @@ for key in (
 ):
     sky_only = angular or sync or half and key != "mid"
     margin = 50 if split or half or forward else key
-    for meters in [False] if motion else [True] if sky_only else [False, True]:
+    for meters in (
+        [False] if motion else [True] if sky_only or reflected else [False, True]
+    ):
         sc, u = setup(0.08, meters)
         with TemporaryDirectory() as temp:
             day169_render.exp = Path(temp)
@@ -238,6 +248,27 @@ for key in (
                     diff * sky_lux / (np.pi * (old.W @ diff))
                 )
                 sky.update()
+                if reflected:
+                    for offset in [-60, 0, 50, 60]:
+                        direction = np.asarray(
+                            solar(h + offset / 3600, date=f"2020-03-{day:02}")
+                        )
+                        sun["to_world"] = d.T.look_at(
+                            origin=[0, 0, 0], target=(-direction).tolist(), up=[0, 0, 1]
+                        )
+                        sun.update()
+                        for seed in [187, 188]:
+                            rows.append(
+                                [
+                                    idx,
+                                    offset,
+                                    seed,
+                                    sky_lux,
+                                    beam,
+                                    *old.prev.meter(sc, 65536, seed)[:, 1],
+                                ]
+                            )
+                    continue
                 if neighbors:
                     color = getclosurevars(u).nonlocals["color"]
                     event = day == 13 and h == 16.8
