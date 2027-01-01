@@ -22,6 +22,7 @@ motion = adaptive or __name__ == "__main__" and "--motion" in sys.argv
 reflected = __name__ == "__main__" and "--reflected" in sys.argv
 feb_direct = __name__ == "__main__" and "--feb-direct" in sys.argv
 feb = feb_direct or __name__ == "__main__" and "--feb" in sys.argv
+diagnose = feb_direct and os.getenv("DL_HOLDOUT") == "26"
 upper = __name__ == "__main__" and "--upper" in sys.argv
 if blend and not upper:
     raise ValueError("--blend requires --upper")
@@ -48,7 +49,7 @@ if upper and (event_only or sync or reflected or motion or (angular and not neig
 if sum((half, split, forward)) > 1 or sum((angular, sync, motion, reflected)) > 1:
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "217-feb"
+    ("218-transfer" if os.getenv("DL_HOLDOUT") == "218" else "217-feb")
     if feb
     else "216-hdr"
     if upper or (neighbors and not event_only)
@@ -93,7 +94,8 @@ if feb:
         raise ValueError("run day217_spa.py first")
     if spa is not None:
         assert np.allclose(spa[:, :2], np.array(keys)[:, 1:3])
-    np.savetxt(out / "directions.csv", np.array(keys)[:, 1:], delimiter=",")
+    if not diagnose:
+        np.savetxt(out / "directions.csv", np.array(keys)[:, 1:], delimiter=",")
     dew_table = series("DewPointTemperature")
     irradiance = series("SkyIrradiance")
     raw = {
@@ -128,7 +130,8 @@ if feb:
                 *old.perez(w[2], D1, max(B1, 0), dew),
             ]
         )
-    np.savetxt(out / "weather.csv", weather, delimiter=",")
+    if not diagnose:
+        np.savetxt(out / "weather.csv", weather, delimiter=",")
 if event_only:
     keys = [row for row in keys if row[1:3] == [13, 16.8]]
 if blend:
@@ -225,7 +228,8 @@ old.prev.Absorption.eval = regional
 T = m.trans(1.0) / f0**2
 assert np.all((T > 0) & (T < 1))
 W = old.W / old.W.sum()
-np.savetxt(out / "spectrum.csv", np.c_[d.nm, W, T], delimiter=",")
+if not diagnose:
+    np.savetxt(out / "spectrum.csv", np.c_[d.nm, W, T], delimiter=",")
 
 
 def fit(target):
@@ -258,7 +262,11 @@ if sync:
             weather.append([i, dt, B, D, *old.perez(w[2], D, max(0, B), dew)])
     np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
-    ([0, 1, 2, 3, 4] if spa is not None else [0, 1, 2])
+    [5]
+    if diagnose
+    else [1, 2, 3, 4]
+    if feb and not feb_direct and out.name == "218-transfer"
+    else ([0, 1, 2, 3, 4] if spa is not None else [0, 1, 2])
     if feb
     else [100, 101]
     if upper and not neighbors
@@ -318,7 +326,7 @@ for key in (
             hi = hits[training, :, :, 7:9].max((0, 2))
             lo -= margin / 1000
             hi += margin / 1000
-            if upper or (feb and key in [1, 3, 4]):
+            if upper or (feb and key in [1, 3, 4, 5]):
                 hi[1, 1] = pane_top
             scales = fit(target)
             if split:
@@ -575,7 +583,14 @@ for key in (
                             scales[(p[:, 1] + p[:, 2] >= 7).astype(int)],
                             1.0,
                         )
-                    if feb and key == 4 and seat < 2:
+                    if diagnose and seat == 1 and day == 26 and round(h * 60) == 1002:
+                        levels, counts = np.unique(depth, return_counts=True)
+                        np.savetxt(
+                            out.parent / "218-transfer/depth26.csv",
+                            np.c_[levels, counts],
+                            delimiter=",",
+                        )
+                    if feb and key in (4, 5) and seat < 2:
                         # Effective beam-only response per seat, not physical glass.
                         depth[:] = scales[seat]
                     tr = np.zeros(n)
@@ -608,6 +623,8 @@ for key in (
                 if event_only
                 else f"b{key}.csv"
                 if meters
+                else "../218-transfer/d26.csv"
+                if diagnose
                 else f"d{key}.csv"
             ),
             rows,

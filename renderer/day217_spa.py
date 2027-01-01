@@ -4,16 +4,21 @@
 # ///
 """Run after day205.py --feb-direct using uv run --python 3.12 renderer/day217_spa.py."""
 
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from pvlib.solarposition import spa_python
 
-out = Path(__file__).resolve().parents[1] / "experiments/radiometry/217-feb"
+out = (
+    Path(__file__).resolve().parents[1]
+    / "experiments/radiometry"
+    / ("218-transfer" if os.getenv("DL_HOLDOUT") == "218" else "217-feb")
+)
 a = np.loadtxt(out / "weather.csv", delimiter=",")
 dates = pd.DatetimeIndex(
     [
-        pd.Timestamp(2020, 2, int(d), tz="Europe/Amsterdam")
+        pd.Timestamp(year=2020, month=2, day=int(d), tz="Europe/Amsterdam")
         + pd.Timedelta(minutes=round(60 * h))
         for d, h in a[:, :2]
     ]

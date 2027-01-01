@@ -1,9 +1,14 @@
 from day140_fetch import root, extract, json, concurrent
+import os
 from pathlib import Path
 import numpy as np
 
-out = Path(__file__).resolve().parents[1] / "experiments/radiometry/217-feb"
-days = [7, 17, 26]
+out = (
+    Path(__file__).resolve().parents[1]
+    / "experiments/radiometry"
+    / ("218-transfer" if os.getenv("DL_HOLDOUT") == "218" else "217-feb")
+)
+days = [5, 12, 14, 18, 19] if out.name == "218-transfer" else [7, 17, 26]
 
 
 def series(kind):
@@ -37,7 +42,7 @@ for k, v in json.loads((root / "index.json").read_text()).items():
             frames[d, t] = (k, v)
 if __name__ == "__main__":
     print(len(times), len(need), need - frames.keys(), len(meters), flush=True)
-    assert frames.keys() == need and len(meters) == 9
+    assert frames.keys() == need and len(meters) == 3 * len(days)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         list(pool.map(extract, [*meters.values(), *frames.values()]))
 
