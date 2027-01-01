@@ -13,24 +13,41 @@ archive = np.loadtxt(out / "archive.csv", delimiter=",")
 split = __name__ == "__main__" and "--split-regions" in sys.argv
 half = __name__ == "__main__" and "--half-depth" in sys.argv
 event_only = __name__ == "__main__" and "--event" in sys.argv
-neighbors = event_only or __name__ == "__main__" and "--neighbors" in sys.argv
+blend = __name__ == "__main__" and "--blend" in sys.argv
+neighbors = blend or event_only or __name__ == "__main__" and "--neighbors" in sys.argv
 angular = neighbors or __name__ == "__main__" and "--angular" in sys.argv
 sync = __name__ == "__main__" and "--sync" in sys.argv
 adaptive = __name__ == "__main__" and "--adaptive" in sys.argv
 motion = adaptive or __name__ == "__main__" and "--motion" in sys.argv
 reflected = __name__ == "__main__" and "--reflected" in sys.argv
+upper = __name__ == "__main__" and "--upper" in sys.argv
+if blend and not upper:
+    raise ValueError("--blend requires --upper")
+if upper and (event_only or sync or reflected or motion or (angular and not neighbors)):
+    raise ValueError("--upper combines only with --neighbors or --blend")
+if upper:
+    pane_top = np.loadtxt(out.parent / "203-footprint/geometry.csv", delimiter=",")[
+        2:, 2
+    ].max()
 forward = (
-    reflected
+    upper
+    or reflected
     or motion
     or angular
     or sync
     or __name__ == "__main__"
     and "--forward" in sys.argv
 )
+if blend and not upper:
+    raise ValueError("--blend requires --upper")
+if upper and (event_only or sync or reflected or motion or (angular and not neighbors)):
+    raise ValueError("--upper combines only with --neighbors")
 if sum((half, split, forward)) > 1 or sum((angular, sync, motion, reflected)) > 1:
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "215-reflected"
+    "216-hdr"
+    if upper or (neighbors and not event_only)
+    else "215-reflected"
     if reflected
     else "212-motion"
     if motion
@@ -56,6 +73,14 @@ for day, t, dni, *_ in archive:
         )
 if event_only:
     keys = [row for row in keys if row[1:3] == [13, 16.8]]
+if blend:
+    keys = [
+        row
+        for row in keys
+        if (row[1], round(row[2] * 60))
+        in [(13, 1008), (17, 948), (17, 954), (17, 960), (17, 972)]
+    ]
+    assert len(keys) == 5
 if neighbors:
     from day140_fetch import root, extract, json, concurrent
 
@@ -70,6 +95,19 @@ if neighbors:
         if stamp in needed:
             files[stamp] = (name, meta)
     assert files.keys() == needed
+    if not (event_only or blend):
+        timestamps = []
+        for idx, day, h, *_ in keys:
+            for delta in [-6, 6]:
+                stamp = round(h * 60) + delta
+                name, meta = files[day, stamp]
+                hh, mm, ss = map(int, name.split("/")[-1].split("_")[4][:8].split("-"))
+                skew = hh * 3600 + mm * 60 + ss - stamp * 60
+                assert abs(skew) <= 5
+                timestamps.append(
+                    [idx, day, stamp, delta, skew, int("XXX" in name), meta[3]]
+                )
+        np.savetxt(out / "frames.csv", timestamps, delimiter=",", fmt="%d")
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         list(pool.map(extract, files.values()))
 from inspect import getclosurevars
@@ -162,7 +200,9 @@ if sync:
             weather.append([i, dt, B, D, *old.perez(w[2], D, max(0, B), dew)])
     np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
-    [100]
+    [100, 101]
+    if upper and not neighbors
+    else [100]
     if reflected or angular or sync or motion
     else [0, 50, 100]
     if forward
@@ -172,7 +212,7 @@ for key in (
     if split
     else [0, -50, 50]
 ):
-    sky_only = angular or sync or half and key != "mid"
+    sky_only = (upper and key == 101) or angular or sync or half and key != "mid"
     margin = 50 if split or half or forward else key
     for meters in (
         [False] if motion else [True] if sky_only or reflected else [False, True]
@@ -214,10 +254,12 @@ for key in (
             hi = hits[training, :, :, 7:9].max((0, 2))
             lo -= margin / 1000
             hi += margin / 1000
+            if upper:
+                hi[1, 1] = pane_top
             scales = fit(target)
             if split:
                 scales[(np.array([1, 2]) & key) == 0] = 1
-            if forward:
+            if forward and not upper:
                 scales[1] = 1 + key / 100 * (scales[1] - 1)
             if half:
                 fraction = int(key[3:]) / 100 if sky_only else 0.5
@@ -267,6 +309,25 @@ for key in (
                                     beam,
                                     *old.prev.meter(sc, 65536, seed)[:, 1],
                                 ]
+                            )
+                    continue
+                if blend:
+                    color = getclosurevars(u).nonlocals["color"]
+                    maps = [
+                        old.prev.sky(
+                            day, h + dt0 / 60, exclude=True, center=tuple(center)
+                        )
+                        for dt0 in [-6, 6]
+                    ]
+                    weight = 0.8347161483682816 / 6  # Experiment 209
+                    for mix in [0, 0.5, 1]:
+                        layer = (1 - weight) * base + weight * (
+                            (1 - mix) * maps[0] + mix * maps[1]
+                        )
+                        color.values = mi.Float(layer.astype("f").ravel())
+                        for seed in [187, 188]:
+                            rows.append(
+                                [idx, mix, seed, *old.prev.meter(sc, 65536, seed)[:, 1]]
                             )
                     continue
                 if neighbors:
@@ -433,7 +494,13 @@ for key in (
         np.savetxt(
             out
             / (
-                "adaptive.csv"
+                "blend.csv"
+                if blend
+                else "upper-neighbors.csv"
+                if upper and neighbors
+                else "neighbors.csv"
+                if neighbors and not event_only
+                else "adaptive.csv"
                 if adaptive
                 else "event.csv"
                 if event_only
