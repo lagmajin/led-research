@@ -20,17 +20,20 @@ sync = __name__ == "__main__" and "--sync" in sys.argv
 adaptive = __name__ == "__main__" and "--adaptive" in sys.argv
 motion = adaptive or __name__ == "__main__" and "--motion" in sys.argv
 reflected = __name__ == "__main__" and "--reflected" in sys.argv
+feb_direct = __name__ == "__main__" and "--feb-direct" in sys.argv
+feb = feb_direct or __name__ == "__main__" and "--feb" in sys.argv
 upper = __name__ == "__main__" and "--upper" in sys.argv
 if blend and not upper:
     raise ValueError("--blend requires --upper")
 if upper and (event_only or sync or reflected or motion or (angular and not neighbors)):
     raise ValueError("--upper combines only with --neighbors or --blend")
-if upper:
+if upper or feb:
     pane_top = np.loadtxt(out.parent / "203-footprint/geometry.csv", delimiter=",")[
         2:, 2
     ].max()
 forward = (
-    upper
+    feb
+    or upper
     or reflected
     or motion
     or angular
@@ -45,7 +48,9 @@ if upper and (event_only or sync or reflected or motion or (angular and not neig
 if sum((half, split, forward)) > 1 or sum((angular, sync, motion, reflected)) > 1:
     raise ValueError("choose one experiment")
 out = out.parent / (
-    "216-hdr"
+    "217-feb"
+    if feb
+    else "216-hdr"
     if upper or (neighbors and not event_only)
     else "215-reflected"
     if reflected
@@ -71,6 +76,59 @@ for day, t, dni, *_ in archive:
         keys.append(
             [len(keys), day, t / 60, *solar(t / 60, date=f"2020-03-{int(day):02}")]
         )
+if feb:
+    from day217_fetch import times, series, root
+
+    if any(
+        v.startswith("--") and v not in ("--feb", "--feb-direct") for v in sys.argv[1:]
+    ):
+        raise ValueError("use --feb alone")
+    keys = [
+        [i, day, t / 60, *solar(t / 60, date=f"2020-02-{day:02}")]
+        for i, (day, t) in enumerate(times)
+    ]
+    spa_path = out / "spa.csv"
+    spa = np.loadtxt(spa_path, delimiter=",") if spa_path.exists() else None
+    if not feb_direct and spa is None:
+        raise ValueError("run day217_spa.py first")
+    if spa is not None:
+        assert np.allclose(spa[:, :2], np.array(keys)[:, 1:3])
+    np.savetxt(out / "directions.csv", np.array(keys)[:, 1:], delimiter=",")
+    dew_table = series("DewPointTemperature")
+    irradiance = series("SkyIrradiance")
+    raw = {
+        r[:16]: list(map(float, r.split(",")[1:3]))
+        for r in next(
+            root.glob("Data/Measurements/SkyIrradiance/Raw_csv-txt/DL_NL*.csv")
+        )
+        .read_text()
+        .splitlines()[1:]
+    }
+    weather = []
+    for idx, day, h, *w in keys:
+
+        def record_feb(table):
+            return table[
+                (table[:, 0] == 2) & (table[:, 1] == day) & np.isclose(table[:, 2], h)
+            ][0, 3:]
+
+        dew = record_feb(dew_table)[0]
+        _, D0, B0 = record_feb(irradiance)
+        dt = round(h * 60) + 1
+        B1, D1 = raw[f"{day:02}/02/2020 {dt // 60:02}:{dt % 60:02}"]
+        weather.append(
+            [
+                day,
+                h,
+                D0,
+                B0,
+                D1,
+                B1,
+                *old.perez(w[2], D0, B0, dew),
+                *old.perez(w[2], D1, max(B1, 0), dew),
+            ]
+        )
+    np.savetxt(out / "weather.csv", weather, delimiter=",")
 if event_only:
     keys = [row for row in keys if row[1:3] == [13, 16.8]]
 if blend:
@@ -200,7 +258,9 @@ if sync:
             weather.append([i, dt, B, D, *old.perez(w[2], D, max(0, B), dew)])
     np.savetxt(out / "weather.csv", weather, delimiter=",")
 for key in (
-    [100, 101]
+    ([0, 1, 2, 3, 4] if spa is not None else [0, 1, 2])
+    if feb
+    else [100, 101]
     if upper and not neighbors
     else [100]
     if reflected or angular or sync or motion
@@ -215,7 +275,11 @@ for key in (
     sky_only = (upper and key == 101) or angular or sync or half and key != "mid"
     margin = 50 if split or half or forward else key
     for meters in (
-        [False] if motion else [True] if sky_only or reflected else [False, True]
+        [False]
+        if motion or feb_direct or (feb and key == 4)
+        else [True]
+        if sky_only or reflected
+        else [False, True]
     ):
         sc, u = setup(0.08, meters)
         with TemporaryDirectory() as temp:
@@ -254,25 +318,35 @@ for key in (
             hi = hits[training, :, :, 7:9].max((0, 2))
             lo -= margin / 1000
             hi += margin / 1000
-            if upper:
+            if upper or (feb and key in [1, 3, 4]):
                 hi[1, 1] = pane_top
             scales = fit(target)
             if split:
                 scales[(np.array([1, 2]) & key) == 0] = 1
-            if forward and not upper:
+            if feb and key == 2:
+                scales[:] = 1
+            if forward and not upper and not feb:
                 scales[1] = 1 + key / 100 * (scales[1] - 1)
             if half:
                 fraction = int(key[3:]) / 100 if sky_only else 0.5
                 scales[1] = 1 + fraction * (scales[1] - 1)
             sp, diff = d.atmosphere(d.nm, w[2], 0)
-            _, D, B = old.record("SkyIrradiance", day, h)
-            sky_lux, beam = old.perez(
-                w[2], D, max(B, 0), old.record("DewPointTemperature", day, h)[0]
-            )
+            if feb:
+                sky_lux, beam = weather[idx][6:8]
+                if key in (3, 4):
+                    # Isolate the effect of changing the solar direction.
+                    w = spa[idx, 2:5]
+            else:
+                _, D, B = old.record("SkyIrradiance", day, h)
+                sky_lux, beam = old.perez(
+                    w[2], D, max(B, 0), old.record("DewPointTemperature", day, h)[0]
+                )
             if sky_only:
                 beam = 0.0
             if meters:
-                base = old.prev.sky(day, h, exclude=True, center=tuple(center))
+                base = old.prev.sky(
+                    day, h, exclude=True, center=tuple(center), month=2 if feb else 3
+                )
                 sun["to_world"] = d.T.look_at(
                     origin=[0, 0, 0], target=(-w).tolist(), up=[0, 0, 1]
                 )
@@ -290,6 +364,31 @@ for key in (
                     diff * sky_lux / (np.pi * (old.W @ diff))
                 )
                 sky.update()
+                if feb:
+                    color = getclosurevars(u).nonlocals["color"]
+                    for mode in range(3):
+                        if mode == 1:
+                            sun["irradiance.values"] = mi.Float(np.full_like(sp, 1e-16))
+                            sun.update()
+                        if mode == 2:
+                            later = old.prev.sky(
+                                day,
+                                h + 0.1,
+                                exclude=True,
+                                center=tuple(center),
+                                month=2,
+                            )
+                            color.values = mi.Float(later.astype("f").ravel())
+                        for seed in [187, 188]:
+                            rows.append(
+                                [
+                                    idx,
+                                    mode,
+                                    seed,
+                                    *old.prev.meter(sc, 65536, seed)[:, 1],
+                                ]
+                            )
+                    continue
                 if reflected:
                     for offset in [-60, 0, 50, 60]:
                         direction = np.asarray(
@@ -460,7 +559,7 @@ for key in (
                         )
                     return cache[depth]
 
-                for eye, normal in zip(d.eyes, d.normals):
+                for seat, (eye, normal) in enumerate(zip(d.eyes, d.normals)):
                     e = np.tile(eye, (n, 1))
                     e += 0.008 * (
                         uv[:, 0, None] * np.array([-normal[1], normal[0], 0])
@@ -476,6 +575,9 @@ for key in (
                             scales[(p[:, 1] + p[:, 2] >= 7).astype(int)],
                             1.0,
                         )
+                    if feb and key == 4 and seat < 2:
+                        # Effective beam-only response per seat, not physical glass.
+                        depth[:] = scales[seat]
                     tr = np.zeros(n)
                     for val in np.unique(depth):
                         mask = depth == val

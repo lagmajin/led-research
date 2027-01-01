@@ -95,12 +95,12 @@ N = 128
 M = 360
 
 
-def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360, horizon="median", acceptance_model=None):
+def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_px=360, horizon="median", acceptance_model=None, month=3):
     def time_delta(f):
         a, b, c = map(int, f.name.split("_")[4].split(".")[0].split("-"))
         return abs(a * 3600 + b * 60 + c - h * 3600)
 
-    file = min(root.rglob(f"DL_NL_Sky_2003{day:02}*.hdr"), key=time_delta)
+    file = min(root.rglob(f"DL_NL_Sky_20{month:02}{day:02}*.hdr"), key=time_delta)
     assert time_delta(file) <= 5
     raw = cv2.imread(str(file), -1) @ np.array([0.0722, 0.7152, 0.2126])
     assert raw.shape == (676, 901)
@@ -111,7 +111,7 @@ def sky(day, h, rotation=-69, mask=8, *, exclude=None, center=(468,350), radius_
     x = center[0] + radius * np.cos(angle)
     y = center[1] + radius * np.sin(angle)
     grid = cv2.remap(raw, x.astype("f"), y.astype("f"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-    s = solar(h, date=f"2020-03-{day:02}")
+    s = solar(h, date=f"2020-{month:02}-{day:02}")
     t = np.sqrt(1 - mu**2)
     cosine = t * (np.cos(phi) * s[0] + np.sin(phi) * s[1]) + mu * s[2]
     valid = grid > 0

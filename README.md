@@ -341,6 +341,7 @@
 | 216 | [白が同じLEDと反射色](experiments/led/216-metamer/note.md) | XYZと追加1成分 | A+B+D+E | 28材質中23材質でΔE00が1超、固定4基底で復元可能 |
 | 216 | [前後6分の天空HDR](experiments/radiometry/216-hdr/note.md) | 窓上部と反射日光の校正 | A+B+D+E | 全119時刻MAE 1049.61→963.29 lx、後半11.72%減 |
 | 217 | [実測LEDの4基底外残差](experiments/led/217-residual/note.md) | 分光と材質XYZの最小二乗 | A+B+D+E | 未使用14材質の平均ΔE00は1.80815→0.48573 |
+| 217 | [2月の未使用日](experiments/radiometry/217-feb/note.md) | 天空HDRと窓の固定補正 | A+B+D+E | 81点のMAEは固定216で829.14、SPA＋席別で648.39 lx。26日は悪化 |
 | 128 | [ブラックライトと蛍光材](experiments/discharge/128-uv-fluorescence/note.md) | UV総量で再放射を決められるか | A+B+D+E | 実測4試料でUVを落とすと想定入力の輝度を80.42–91.92%過小評価 |
 | 127 | [OLEDの角度色と半影](experiments/oled/127-panel/note.md) | 等光束で影は変わるか | A+B+E | 机上の10–90%幅が小型4 px、面光源53 px |
 | 127 | [炎の横揺れと光度](experiments/combustion/127-flame-weight/note.md) | 時間率で影を表せるか | A+B+D+E | 位相で中央の光量比30.90–69.10% |
